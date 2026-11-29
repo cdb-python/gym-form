@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.92.0">
+<meta name="version" content="v1.93.0">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -2362,6 +2362,11 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .fitmk { display: inline-block; width: 14px; height: 14px; margin-left: 5px; vertical-align: -2px; line-height: 0; color: var(--accent); }   /* Т229 (Chris 27.11 16:4x): знакът на Fit до името (копие от „Fit рецепти“) — 14 px, цветът на иконите на картите */
   .fitmk svg.ic { display: block; width: 14px; height: 14px; }
   :where(body.skin2:not(.dark)) .fitmk { color: var(--accent-dark); }   /* Т229 (Chris 27.11 16:4x): както .card.panel > .ch .ico в светлата */
+  .licmk { display: inline-block; width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; line-height: 0; color: var(--muted); }   /* Т240 (DEC-0157; Chris 29.11.2026, пробата v8): знакът на личната храна — етикетът (IC.tag), линеен, без цвят; пред името (по образеца на .fitmk) */
+  .licmk svg.ic { display: block; width: 14px; height: 14px; }
+  .fpk .fpkn .licmk { margin-right: 0; }   /* Т240: в балона за добавяне името е flex — разстоянието е на него */
+  .krow .kn .kbr { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }   /* Т240: марката под името — само когато е различна от него (licBrand) */
+  .kchip.kstar.klic svg.ic { display: block; width: 17px; height: 17px; }   /* Т240 (етап 1): чипът „Лични“ — класът и видът на ★, иконата вместо знака */
   .fpk .fpkn .fitmk { margin-left: 1px; }   /* Т229 (Chris 27.11 16:4x): в балона за добавяне името е flex с 4 px между — общо 5, както в редовете */
   /* Т223 (Chris 26.11 09:28, 09:31): „От стария режим ▾“ — под „Храненията от режима ▾“; в списъка — режимите със заглавния ред на групата (като „По рафт“ в книгата) */
   .lgbars:not(.lbars) > .lbar + .lbar, .lnoreg + .lgbars { margin-top: 8px; }
@@ -3068,6 +3073,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     fat: '<path d="M12 3.4C9 7.5 5.8 10.7 5.8 14.6a6.2 6.2 0 0 0 12.4 0c0-3.9-3.2-7.1-6.2-11.2Z"></path><path d="M14.3 12.6l-4.6 5.8"></path><circle cx="9.9" cy="13.3" r=".95"></circle><circle cx="14.1" cy="17.8" r=".95"></circle>',
     flip: '<path d="M4.5 9.5A8 8 0 0 1 19 8.6M19.5 14.5A8 8 0 0 1 5 15.4"></path><path d="M19.4 4.6v4.2h-4.2M4.6 19.4v-4.2h4.2"></path>',
     fit: '<path d="M12 20.5s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10.5c0 5.7-7 10-7 10Z"></path><path d="M8.5 11.5h2l1-2 1.5 4 1-2h1.5"></path>',
+    tag: '<g transform="translate(0.2 -1.7) rotate(45 12 12.5)"><path d="M9.4 6.2h5.2l2.1 2.6v10.6a1.8 1.8 0 0 1-1.8 1.8H9.1a1.8 1.8 0 0 1-1.8-1.8V8.8z"></path><circle cx="12" cy="9.3" r="0.9" fill="currentColor"></circle><path d="M12 9.3C11.4 6.4 12.4 4.2 14.6 3.4"></path></g>',
     bgdishes: '<path d="M5 10.6h14v6.8a2.2 2.2 0 0 1-2.2 2.2H7.2A2.2 2.2 0 0 1 5 17.4Z"></path><path d="M3 12.8h2M19 12.8h2"></path><path d="M5.4 8.4c1.8-1.3 4-2 6.6-2s4.8.7 6.6 2"></path><path d="M12 4.4v2"></path>',
     goal: '<circle cx="12" cy="12" r="8.6"></circle><circle cx="12" cy="12" r="5.2"></circle><circle cx="12" cy="12" r="1.8"></circle>',
     habits: '<path d="M4.5 9.5h11v5a5.5 5.5 0 0 1-5.5 5.5A5.5 5.5 0 0 1 4.5 14.5Z"></path><path d="M15.5 11h1.2a2.6 2.6 0 0 1 0 5.2h-1.4"></path><path d="M8 3.5c-.9 1 .9 2 0 3M11.5 3.5c-.9 1 .9 2 0 3"></path>',
@@ -7524,6 +7530,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     });
     KIT.sd = (Array.isArray(d.sd) ? d.sd : []).map(kitDishFb).filter(Boolean);   // Т157: стандартните ястия (Ф3)
     KIT.sd.forEach(function (f) { KIT.byId[f.id] = f; });
+    licPut();   // Т240: личните храни — пак в KIT.byId / KIT.un
     kitTreeData(); bgData();   // Т233 (Chris 27.11 22:3x): bgData — „Български ястия“ в книгата (групата, „Какво носи“) и в картата; Т198: папка „Група“; стандартните рецепти — вън от каталога (остават за „Комбинирай“ / „Моите ястия“ и за раздела им)
   }
   function kitDishFb(x) {   // Т157: ястие от базата → ред в кухнята (числата — на 100 г готово); произходът — животински, ако има животинска съставка
@@ -7577,6 +7584,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       kitNav(true);
       kitRender();
       fitLoad();   // Т228: каталогът „Fit рецепти“ — след базата (числата и групите на продуктите)
+      licLoad();   // Т240: личните храни — след базата (без функцията в базата — нищо, както преди)
       kitBankSync();   // Т100: „Моите ястия“ в „Храна“
       if (KIT.want && current !== "kuhnya") switchTab("kuhnya");
     }, function () { kitNav(false); });
@@ -7724,7 +7732,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       t: KIT_TAGS.map(function (t) { return { id: t[0], label: t[1], leaves: [t[0]] }; }), o: KIT_ORGS.map(function (o) { return { id: o[0], label: o[1], leaves: [o[0]] }; }) };
     return KIT_FN[b] || [];
   }
-  function kitLeafOf(f, b) { var T = kitTreeOf(); if (T) return T.leaf(f, b); return b === "m" ? (KIT.marks[f.id] ? [KIT.marks[f.id]] : []) : b === "t" ? f.tg : b === "g" ? [f.cg + "|" + f.cs] : f.o ? [f.o] : []; }   // ключовете на храната в папката
+  function kitLeafOf(f, b) { var T = kitTreeOf(); if (T) return T.leaf(f, b); return b === "m" ? (f.lic ? ["lic"] : KIT.marks[f.id] ? [KIT.marks[f.id]] : []) : b === "t" ? f.tg : b === "g" ? [f.cg + "|" + f.cs] : f.o ? [f.o] : []; }   // ключовете на храната в папката
   function kitFOk(f, b) { var s = SX.fs[b], k; if (!s.length) return true; k = kitLeafOf(f, b); for (var i = 0; i < k.length; i++) if (s.indexOf(k[i]) > -1) return true; return false; }   // в папката — ИЛИ
   function kitCatPass(f, skip) { return kitFold().every(function (fd) { return skip === fd[0] || kitFOk(f, fd[0]); }); }   // между папките — И (Т228: папките на контекста)
   function kitLeafCnt(b) { var c = {}, Q = srchQ(SX), sk = SX.so && SX.so.skip, T = kitTreeOf(); (T ? T.items() : srchItems(SX, Q, b)).forEach(function (f) { if ((!sk || !sk(f)) && kitCatPass(f, b) && srchHit(f, Q.w, Q.r)) kitLeafOf(f, b).forEach(function (k) { c[k] = (c[k] || 0) + 1; }); }); return c; }   // Т199 Е1: с търсенето на тракера
@@ -7826,7 +7834,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (S.so.mode !== "dd" && !(S.fs && S.fs.m && S.fs.m.indexOf("like") > -1)) return a.sort(function (x, y) { return x.cgi - y.cgi || kitAlpha(x, y); });   // книгата — „По рафт“; при ★ — азбучно, и с филтри (DEC-0128, Chris 26.11 10:25: „да както предлагаш“)
     return a.sort(kitAlpha);   // падащият списък и книгата в ★ — азбучно
   }
-  function srchItems(S, Q, b) {   // Т233 (Chris 27.11 22:3x): храните на каталога; в „Храни“ (книгата и логът — so.bg) — и ястията, щом се търси или е избрано в „Български ястия“ / „Моите“
+  function srchItems(S, Q, b) { var a = srchItemsKB(S, Q, b); return licIn(S) ? a.concat(LIC.foods) : a; }   // Т240: + личните храни — само в „Храни“ (книгата, логът)
+  function srchItemsKB(S, Q, b) {   // Т233 (Chris 27.11 22:3x): храните на каталога; в „Храни“ (книгата и логът — so.bg) — и ястията, щом се търси или е избрано в „Български ястия“ / „Моите“
     //   (b — броят до листата на тази папка: изборът там ги показва); без нищо — само храните, както досега
     if (!S || !S.so || !S.so.bg || !KIT.sd.length) return KIT.foods;
     var fs = S.fs || {}, on = (Q && Q.w.length > 0) || b === "g" || b === "m" || (fs.m || []).length > 0 || (fs.g || []).some(function (l) { return String(l).indexOf("bgd|") === 0; });
@@ -7946,7 +7955,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       if ((v = b.getAttribute("data-spick"))) { srchPick(S, KIT.byId[v]); return; }
       srchUse(S);
       if ((v = b.getAttribute("data-kx"))) { kitChipX(v, b.getAttribute("data-kv")); S.all = false; srchApply(S); }   // × на реда — само този избор
-      else if (b.hasAttribute("data-kfav")) { kitTreeTog("m", "like"); S.all = false; srchApply(S); }   // ★ — същото като „★ Любими“ в „Моите“
+      else if (b.hasAttribute("data-kfav")) { kitTreeTog("m", "like"); S.all = false; srchApply(S); }
+      else if (b.hasAttribute("data-klic")) { licTog(S); S.all = false; srchApply(S); }   // Т240: „Лични“ — само личните (листът „lic“ в „Моите“)   // ★ — същото като „★ Любими“ в „Моите“
       else if (b.hasAttribute("data-kall")) { S.all = true; srchList(S); }   // „Търси във всичко“ — без филтрите (изборът остава)
       else if ((v = b.getAttribute("data-ks"))) {   // ↓ / ↑ / без
         if (S.sort !== v) { S.sort = v; S.dir = -1; } else if (S.dir < 0) S.dir = 1; else { S.sort = ""; S.dir = 0; }
@@ -8155,7 +8165,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
         + us.map(function (u, i) { return '<option value="' + i + '"' + (P.unit === i ? " selected" : "") + ">" + esc(u.u) + (m === "units" && u.u === "г" && u.gr === 1 ? "" : " (" + kitG(u.gr) + " г)") + "</option>"; }).join("") + "</select>" + stSel;   // Т199 Е3: рецептата — и „г“
     var ok = fpkOk(P) ? "" : " disabled";
     return '<div class="fpk lay' + (o.log ? " fpklog" : "") + ((m === "food" || m === "units") && !o.okEmpty ? " fpkq" : "") + '" data-fpkm="' + m + '" role="group" aria-label="' + esc(f.n) + '" tabindex="-1">'
-      + '<div class="fpkh"><b class="fpkn">' + esc(f.n) + (o.mark || "") + (o.info ? infoBtn(o.info) : "") + "</b>" + (o.link ? '<button type="button" class="fpkl" data-fpkl="1">' + esc(o.link.t) + "</button>" : "") + "</div>"
+      + '<div class="fpkh"><b class="fpkn">' + (f.lic ? licMkHtml() : "") + esc(f.n) + (o.mark || "") + (o.info ? infoBtn(o.info) : "") + "</b>" + (o.link ? '<button type="button" class="fpkl" data-fpkl="1">' + esc(o.link.t) + "</button>" : "") + "</div>"
       + (o.desc ? '<div class="fpkd">' + esc(o.desc) + "</div>" : "")
       + '<div class="fpkr fpk-' + m + '"' + (m === "frac" ? ' role="group" aria-label="Колко от него"' : "") + ">" + row + "</div>"
       + '<div class="fpkc">' + fpkCalc(P) + "</div>"
@@ -8239,7 +8249,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   }
   function fstSet(id, st) {   // последното състояние на храната за човека (DB (б)): клиентът — set_food_state; огледалото на чужд — coach_set_food_state; изгледът — нищо
     var v = st || "", prev = KIT.fst[id];
-    if ((prev == null ? "" : prev) === v || !kitCanW()) return;
+    if ((prev == null ? "" : prev) === v || !kitCanW() || licIsId(id)) return;   // Т240: личната — без помненето
     KIT.fst[id] = v;
     var q;
     try { q = kitWho() === "coach" ? sb.rpc("coach_set_food_state", { p_client_id: COACH_CID, p_food_id: Number(id), p_state: v }) : wr("set_food_state", { p_token: token, p_food_id: Number(id), p_state: v }); } catch (x) { q = Promise.reject(x); }
@@ -8281,7 +8291,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     srchUse(S || KIT); S = SX;
     var ap = kitApplied(), fav = kitFavOn();
     return '<button type="button" class="kchip kfbtn" data-info="kfilt" data-kfilt="1" data-fctx="' + esc(S.sk || "book") + '" aria-haspopup="dialog" aria-expanded="false">' + (ap.length ? "Филтри · " + ap.length : "Филтри") + "</button>"
-      + '<button type="button" class="kchip kstar' + (fav ? " on" : "") + '" data-kfav="1" aria-pressed="' + fav + '" aria-label="Любими" title="Любими">★</button>' + (S.so && S.so.info ? infoBtn(S.so.info) : "")
+      + '<button type="button" class="kchip kstar' + (fav ? " on" : "") + '" data-kfav="1" aria-pressed="' + fav + '" aria-label="Любими" title="Любими">★</button>' + (licIn(S) ? licChip(S) : "") + (S.so && S.so.info ? infoBtn(S.so.info) : "")
       + ap.map(function (a) { return '<button type="button" class="kchip on ksel" data-kx="' + a[0] + '" data-kv="' + esc(a[1]) + '" aria-label="Махни: ' + esc(a[2]) + '">' + esc(a[2]) + ' <span aria-hidden="true">×</span></button>'; }).join("");
   }
   function kitTreeOpen() {   // отворените папки (f) и групи (g); първо отваряне — „Какво носи“ и „Група“ (групите — затворени); Т228: друго дърво — своето (на устройството)
@@ -8346,10 +8356,59 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     kitFiltApply(S.sk);
   }
   function kitFiltered() { return srchFiltered(KIT); }   // Т199 Е1: книгата — търсенето на тракера (srchFiltered)
+  // ════════ Т240 (DEC-0157; Chris 29.11.2026 15:09–17:49, пробата v8 — infografiki/lichni_hrani.html): „ЛИЧНИ ХРАНИ“ (етап 1) ════════
+  //   Храните на човека, които ги няма в общата база — слагаме ги ние от етикета (sql/t240_client_food.sql). Четене — след кухнята (както fitLoad):
+  //   клиентът — get_client_foods {p_token}; ?c= — coach_get_client_foods {p_client_id}; изгледът като клиент — coach_get_client_foods {p_token}.
+  //   Няма функцията (базата не е приложена), грешка, null, [] → нищо: аппът — както преди, чипът го няма. Само в „Храни“ (книгата и логът; не в
+  //   редактора на ястие — Т240б, не във Fit, не в БГ ястията). Редът: знакът-етикет пред името (IC.tag), името — дословно от етикета, марката —
+  //   под него, само когато е различна (licBrand — едно място). Търсенето — по името, скритите думи (al: „баунти“ → Bounty) и марката, по
+  //   правилата на книгата (kitNorm). Чипът „Лични“ до ★ — класът и видът на ★; листът „lic“ в папка „Моите“ (не е възел — свети сам, както ★).
+  //   Балонът — както храна от базата: грамове или мярката от етикета („1 блокче“ — KIT.un); „Запиши“ → add_food_entry с числата (lgSave) —
+  //   точно веднага. Без ★ / ✕ / ? (отметките са за общата база) и без помненето на състоянието. id — „lic:“ + id (не се бие с базата).
+  var LIC = { foods: [], L: 0 };
+  function licIsId(id) { return String(id).indexOf("lic:") === 0; }
+  function licIn(S) { return !!S && (S === KIT || S.sk === "log") && LIC.foods.length > 0; }   // само в „Храни“ — книгата и логът
+  function licMkHtml() { return '<span class="licmk" role="img" aria-label="лична храна">' + ic("tag") + "</span>"; }
+  function licBrand(f) { var b = String(f && f.b || "").trim(); return b && b.toLowerCase() !== String(f.n || "").trim().toLowerCase() ? b : ""; }   // марката под името — само когато е различна (CDB-GYM 17:49: „А“)
+  function licChip(S) { var on = (S.fs.m || []).indexOf("lic") > -1; return '<button type="button" class="kchip kstar klic' + (on ? " on" : "") + '" data-klic="1" aria-pressed="' + on + '" aria-label="Лични" title="Лични">' + ic("tag") + "</button>"; }
+  function licTog(S) { var m = S.fs.m, i = m.indexOf("lic"); if (i > -1) m.splice(i, 1); else m.push("lic"); }
+  function licPrep(x) {
+    if (!x || x.id == null || !x.n || x.kc == null || !isFinite(Number(x.kc))) return null;
+    var f = { id: "lic:" + x.id, lid: x.id, lic: true, n: String(x.n), b: String(x.b || ""), t: "food", k: "", g: "", sg: "", grp: "", r: "", o: "", bs: "", sa: "",
+      kc: Number(x.kc), p: Number(x.p) || 0, c: Number(x.c) || 0, f: Number(x.f) || 0, fi: x.fi == null ? null : Number(x.fi), po: "", ro: false, cg: "лични", cs: "", cgi: 9999,
+      un: x.un && Number(x.ug) > 0 ? [{ u: String(x.un), gr: Number(x.ug) }] : [] };
+    f.tg = kitTags(f); f._n = kitNorm(f.n);
+    f._w = (f._n + " " + (Array.isArray(x.al) ? x.al : []).map(kitNorm).join(" ") + " " + kitNorm(f.b)).split(" ").filter(Boolean)
+      .filter(function (w, i, a) { return a.indexOf(w) === i; });   // името, скритите думи, марката
+    return f;
+  }
+  function licPut() { LIC.foods.forEach(function (f) { KIT.byId[f.id] = f; KIT.un[f.id] = f.un; }); }
+  function licLoad() {
+    var n = ++LIC.L, q;
+    try { q = COACH || VIEW_AS ? sb.rpc("coach_get_client_foods", COACH ? { p_client_id: COACH_CID } : { p_token: token }) : sb.rpc("get_client_foods", { p_token: token }); } catch (x) { q = Promise.reject(x); }
+    return Promise.resolve(q).then(function (res) { return res && !res.error ? res.data : null; }, function () { return null; }).then(function (d) {
+      if (n !== LIC.L) return;
+      var a = d && typeof d === "object" && Array.isArray(d.foods) ? d.foods.map(licPrep).filter(Boolean) : [];
+      if (!a.length && !LIC.foods.length) return;   // нищо — нищо не се прерисува (без функцията в базата — както преди)
+      LIC.foods.forEach(function (f) { delete KIT.byId[f.id]; delete KIT.un[f.id]; });
+      LIC.foods = a; licPut(); licSync();
+    }).catch(function () {});
+  }
+  function licSync() {   // дойдоха личните → чипът и списъкът наново там, където търсачката вече е на екрана (книгата, логът)
+    var sx = SX;
+    [KIT, SRCH.log].forEach(function (S) {
+      if (!S || !S.si || !srchRoot(S)) return;
+      if (!LIC.foods.length && S.fs && S.fs.m) { var i = S.fs.m.indexOf("lic"); if (i > -1) S.fs.m.splice(i, 1); }
+      if (S === KIT && KIT.seg === "foods" && document.getElementById("kRows")) { srchApply(S); return; }
+      var row = document.getElementById(S.si.sel); if (row) row.innerHTML = kitCatRow(S);
+      if (S !== KIT && S.sdd) srchDdFill(S, true);
+    });
+    SX = sx;
+  }
   function kitRow(f, pick) {   // Т199 Е1: един ред за книгата и падащия списък (pick — натискането избира храната, не отваря балона ѝ)
     var mk = KIT.marks[f.id];
     return '<button type="button" class="krow" ' + (pick ? 'data-spick="' + esc(f.id) + '" data-ldrow="1" role="option"' : 'data-info="' + (f.t === "dish" ? "kbg" : "kfood") + '" data-fid="' + esc(f.id) + '" aria-haspopup="dialog" aria-expanded="false"') + ">"
-      + '<span class="kn">' + (f.fitk ? esc(f.nm) + fitMkHtml() + esc(f.n.slice(f.nm.length)) : esc(f.n)) + "</span>" + kitKvHtml(f, false)   // Т199 Е4: числата — общите (под заглавния ред с подредбата — без буквите); Т229: копие от Fit — знакът до името
+      + '<span class="kn">' + (f.lic ? licMkHtml() + esc(f.n) + (licBrand(f) ? '<span class="kbr">' + esc(licBrand(f)) + "</span>" : "") : f.fitk ? esc(f.nm) + fitMkHtml() + esc(f.n.slice(f.nm.length)) : esc(f.n)) + "</span>" + kitKvHtml(f, false)   // Т199 Е4: числата — общите (под заглавния ред с подредбата — без буквите); Т229: копие от Fit — знакът до името
       + '<span class="km' + (mk ? " k-" + mk : "") + '" aria-hidden="true">' + (mk ? KIT_SYM[mk] : "") + "</span></button>";
   }
   function kitMore() {
@@ -8426,7 +8485,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   }
   function kitPopBody(f) {
     function ln(lbl, v) { return v ? '<p><span class="kl">' + lbl + "</span> " + esc(v) + "</p>" : ""; }
-    var h = '<p class="kmeta">' + esc(kitCap(f.grp || f.k)) + (f.sg ? " › " + esc(f.sg) : "") + "</p>"   // Т154: групата › подгрупата на базата
+    var h = (f.lic ? (licBrand(f) ? '<p class="kmeta">' + esc(licBrand(f)) + "</p>" : "") : '<p class="kmeta">' + esc(kitCap(f.grp || f.k)) + (f.sg ? " › " + esc(f.sg) : "") + "</p>")   // Т240: личната — марката (ако е различна)   // Т154: групата › подгрупата на базата
       + '<div class="kst"><span></span>' + macHead("h");   // Т148: по състояние; Т199 Е4: П · В · М · ккал, ситните букви (беше ккал · П · В · М)
     kitStates(f).forEach(function (s) {
       h += '<span class="s' + (s.base ? " base" : "") + '" data-s="' + esc(s.s) + '">' + esc(kitCap(s.s)) + "</span>" + MAC4.map(function (k) {
@@ -8437,7 +8496,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     h += '<span class="k100">на 100 г</span></div>';
     var us = (KIT.un[f.id] || []).filter(function (u) { return u.gr != null && u.gr !== ""; });   // Т148: мерките с грамове
     if (us.length) h += '<p class="kunh">Мерки</p><div class="kun">' + us.map(function (u) { return "<span>" + esc(u.u) + "</span><b>" + kitG(u.gr) + " г</b>"; }).join("") + "</div>";
-    return h + (KIT_ROLE[f.r] ? '<p class="krole">' + esc(KIT_ROLE[f.r]) + "</p>" : "") + kitBtns(f);
+    return h + (KIT_ROLE[f.r] ? '<p class="krole">' + esc(KIT_ROLE[f.r]) + "</p>" : "") + (f.lic ? "" : kitBtns(f));   // Т240: личната — без ★ / ✕ / ?
   }
   function kitTbl(rows, cls) {   // Т223: cls — „kln“: линиите между продуктите (ястието; Т224 — и рецептата; Т225 — и редакторът, и рецептата от книгата); Т158: [{ n, st, g, kc, p, c, f, cls }] → таблица г · П · В · М · ккал (Т199 Е4 — ястия т. 12; беше г · ккал · П · В · М); ккал — цели, П · В · М — един знак
     function v(x, d) { return x == null || x === "" || !isFinite(Number(x)) ? "—" : d ? kitN1(kitR1(Number(x))) : kitKc(x); }
@@ -8467,7 +8526,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (same || !f) return;
     var pop = document.createElement("div");
     pop.className = "ipop kpop lay"; pop.id = "infoPop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", f.n); pop.setAttribute("data-info", "kfood"); pop.setAttribute("data-fid", String(f.id)); pop.tabIndex = -1;
-    pop.innerHTML = '<div class="iph"><b>' + esc(f.n) + '</b><button type="button" class="ipx" aria-label="Затвори">' + ic("close") + '</button></div><div class="ipbody">' + (f.t === "dish" ? kitDishPop(f) : kitPopBody(f)) + "</div>";   // Т157
+    pop.innerHTML = '<div class="iph"><b>' + (f.lic ? licMkHtml() : "") + esc(f.n) + '</b><button type="button" class="ipx" aria-label="Затвори">' + ic("close") + '</button></div><div class="ipbody">' + (f.t === "dish" ? kitDishPop(f) : kitPopBody(f)) + "</div>";   // Т157
     document.body.appendChild(pop);
     IPOP = { btn: btn, pop: pop };
     btn.setAttribute("aria-expanded", "true");
@@ -8511,7 +8570,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     return true;
   }
   function kitMark(id, list) {   // оптимистично; „не“ от базата → връща се назад
-    if (KIT.ro || !CAN_WRITE || KIT.busy[id]) return;
+    if (KIT.ro || !CAN_WRITE || KIT.busy[id] || licIsId(id)) return;   // Т240: личната — без ★ / ✕ / ?
     var prev = KIT.marks[id] || null, next = prev === list ? null : list;
     function set(v) { if (v) KIT.marks[id] = v; else delete KIT.marks[id]; }
     set(next); KIT.busy[id] = true; kitSyncMark(id);
