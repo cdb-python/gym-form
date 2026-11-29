@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.90.1">
+<meta name="version" content="v1.91.0">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -2443,6 +2443,26 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .card.panel.ldday.ldn.ldx > .ch::after { content: "▾"; }
   .card.panel.ldday.ldn.ldbk, .card.panel.ldday.ldn.ldbk > .ch { cursor: default; }   /* гърбът — натиск по него не прави нищо (само знакът обръща) */
   .ldsum.ln-b { line-height: 1.45; color: var(--ink); }
+  /* Т236б (Chris 13:4x): лицето — целта горе (.ln-b1), макросите — в <details class="ln-acc"> (двигателят на акордеоните движи височината му);
+     отстъпите — същите като в едно тяло: 10 px между двата блока (черта), 12 px отдолу (2 px — на details, за да е 12 и затворено) */
+  .card.panel.ldday.ldn > .ldsum.ln-b1 { padding-bottom: 10px; }
+  .card.panel.ldday.ldn.ldbk > .ch::after { content: "▸"; margin-left: 2px; visibility: hidden; }   /* гърбът: мястото на стрелката — запазено на всяка ширина (знакът и ⓘ не мърдат при обръщане — CDB-GYM 15:35, решение А) */
+  /* датите в заглавката на гърба (решение А, CDB-GYM 15:35 и 16:00): > 360 px „22.11 – 28.11“; ≤ 360 — 12 px и месецът веднъж „22 – 28.11“,
+     през месеци „29.11–5.12“ (на 320: 58 / 62 и 62 / 62 px) */
+  .card.panel.ldday.ldn > .ch > .sub > .ln-d1 { display: none; }
+  @media (max-width: 360px) { .card.panel.ldday.ldn.ldbk > .ch > .sub { font-size: 12px; } .card.panel.ldday.ldn > .ch > .sub > .ln-d0 { display: none; } .card.panel.ldday.ldn > .ch > .sub > .ln-d1 { display: inline; } }
+  .card.panel.ldday.ldn > details.ln-acc { display: block; padding-bottom: 2px; }
+  .card.panel.ldday.ldn > details.ln-acc > .ldsum.ln-b2 { padding-top: 0; padding-bottom: 10px; }
+  .card.panel.ldday.ldn > details.ln-acc > .ldsum.ln-b2 > .ln-blk { border-top: 1px solid var(--border); padding-top: 10px; }
+  body.skin2 .card.panel.ldday.ldn > details.ln-acc > .ldsum { padding-left: var(--pl); padding-right: var(--pr); }
+  /* Т236б (Chris 13:4x): числата и надписите — в цвета на темата, като старата карта и Т214: етикетите — като .sumr .l1 (без скин — акцентът, в скин 2 —
+     буквите на темата); грамовете — като .sumr .r2; ккал и голямото число — като .sumr .r1 (буквите); заглавката на таблицата — бледото на темата, както
+     ситните букви над числата в аппа (не --l-th / --d-th: те са за заглавка върху ивица — в тъмната Sea на картата дават 1,00 : 1) */
+  .card.panel.ldday.ldn { --lnlab: var(--accent-dark); --lnnum: var(--accent-dark); }
+  body.skin2:not(.dark):where(:not(.coach-on)) .card.panel.ldday.ldn { --lnlab: var(--l-ink); }
+  body.skin2.dark .card.panel.ldday.ldn { --lnlab: var(--d-ink); }
+  .ln-hr .ln-l, .ln-bt, .ln-lgd, .ln-sce > .ln-scm, .ln-scl > span, .ln-vd > span:not(.ln-chip), .ln-mbr > .ln-ml, .ln-tb tbody th { color: var(--lnlab); }
+  .ln-hr .ln-r, .ln-vd b, .ln-wlg > span:last-child { color: var(--ink); }
   .ln-blk { min-width: 0; }
   .ln-blk + .ln-blk, .card.ldday.ldn .ln-blk + .ldprop { border-top: 1px solid var(--border); padding-top: 10px; }
   .ln-bt { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; font-weight: 800; white-space: nowrap; }
@@ -2457,7 +2477,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .ln-sce { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; margin-bottom: 4px; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
   .ln-sce > :first-child { color: var(--lndeft); font-weight: 700; }
   .ln-sce > :last-child { text-align: right; color: var(--lnsurt); font-weight: 700; }
-  .ln-sce > .ln-scm { padding: 0 6px; text-align: center; color: var(--ink); font-weight: 600; }
+  .ln-sce > .ln-scm { padding: 0 6px; text-align: center; font-weight: 600; }
   .ln-sc { position: relative; height: 8px; border-radius: 4px; background: linear-gradient(to right, var(--lndef) 0%, var(--lndefs) 40%, var(--lnmid) 44%, var(--lnmid) 56%, var(--lnsurs) 60%, var(--lnsur) 100%); }
   .ln-sc .ln-mt { position: absolute; left: 50%; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 1px; }
   .ln-sc .ln-mk { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; box-sizing: border-box; border-radius: 50%; background: var(--card); border: 4px solid var(--ink); }
@@ -2469,9 +2489,9 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .ln-chip { flex: none; padding: 1px 8px; border-radius: 999px; background: var(--lnmid); color: var(--ink); font-size: 12px; font-weight: 800; }
   .ln-chip.ln-def { background: var(--lndefs); }
   .ln-chip.ln-sur { background: var(--lnsurs); }
-  .ln-lgd { display: flex; gap: 12px; font-size: 12.5px; font-weight: 700; white-space: nowrap; color: var(--ink); }
+  .ln-lgd { display: flex; gap: 12px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
   .ln-mbr { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 5px 10px; margin-top: 8px; }
-  .ln-mbr > .ln-ml { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .ln-mbr > .ln-ml { font-size: 12px; font-weight: 700; white-space: nowrap; }
   .ln-mb { display: flex; gap: 2px; height: 20px; margin-top: 8px; border-radius: 6px; overflow: hidden; }
   .ln-mbr > .ln-mb { margin-top: 0; }
   .ln-mb > span { display: flex; align-items: center; justify-content: center; min-width: 0; font-size: 11.5px; font-weight: 800; color: var(--lnseg); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -2508,13 +2528,18 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .ln-wsv .ln-an { stroke: var(--ink); stroke-width: 2.5; }
   .ln-wsv .ln-sp { stroke: var(--border); stroke-width: 1.5; }
   .ln-wlg { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .ln-wlg > span:last-child { color: var(--ink); font-weight: 700; }
+  .ln-wlg > span:last-child { font-weight: 700; }
   @media (max-width: 360px) {   /* тесен телефон: допълнението след „·“ и „записани“ се скриват, денят под стълба — само датата; всичко остава на един ред */
     .ln-tb tbody th .ln-sub, .ln-bt .ln-wide, .ln-col > .ln-d .ln-wd { display: none; }
     .ln-tb col.ln-ck { width: 44px; } .ln-tb col.ln-cm { width: 34px; } .ln-tb tbody td { font-size: 12.5px; } .ln-lgd { gap: 8px; font-size: 11.5px; }
   }
+  /* Т236б (5) (Chris 13:50; пробата v9): легендата над лентата — всеки надпис над своя цвят, от началото му; тесен дял — следващият се отмества */
+  .ln-lgd.ln-al { gap: 2px; }
+  .ln-lgd.ln-al > span { min-width: max-content; }
+  .ln-mbr > .ln-lgd.ln-al { margin: 0; }
+  @media (max-width: 360px) { .ln-lgd.ln-al { font-size: 10px; letter-spacing: -0.1px; } .ln-lgd.ln-al .ln-dot { width: 7px; height: 7px; margin-right: 2px; } .ln-mbr { column-gap: 6px; } .ln-mbr > .ln-ml { font-size: 11px; } }
   /* ⓘ „Защо тези числа“ (ld_nday): „Целите“ — легендата + таблица От · До · ●г ×3 · ккал (Chris 12:3x — ккал последно, удебелено) (сегашната — удебелена; бъдещата — „(предстои)“; при треньора — „предложение“) */
-  .ipop .ln-lgd { margin-top: 6px; }
+  .ipop .ln-lgd { margin-top: 6px; color: var(--ink); }
   .ln-ht { width: 100%; margin-top: 6px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   .ln-ht th, .ln-ht td { padding: 6px 0 6px 6px; text-align: right; white-space: nowrap; }
   .ln-ht th:first-child, .ln-ht td:first-child { padding-left: 0; text-align: left; }
@@ -9838,9 +9863,9 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   }
   function dayCardHtml() {   // Т200 (Chris 06:57 „картата с макросите нали е отделна и е нова?!“): „Денят“ — отделна карта, видът от пробата (dayHtml):
     //   заглавката „Денят“ · „от ДД.ММ.ГГГГ“ · ⓘ; три реда (sumRow) — „Целта“ · ккал / % · П В М (г); „На хранене“ · ккал / N хранения · П В М; „На кг“ · ккал / при X кг · П В М на кг
+    if (ldNew()) return ldnCardHtml(ftFor(foodToday()));   // Т236б (6), DEC-0156: всички с цел и пълен лог — инфографиката (и „знаещите“ с одобрена цел); иначе — както досега (долу)
     if (logMeasure()) return ldMeasHtml();   // Т232 (Chris 27.11 21:43): „знаещи“ — без цел
     var t = ftFor(foodToday()); if (!t) return "";
-    if (ldNew()) return ldnCardHtml(t);   // Т236 (DEC-0152): само своят акаунт на треньора — инфографиката; другите — както досега (долу)
     var d = t.day, m = t.meal, w = lastWeight(), wk = w && Number(w.w) > 0 ? Number(w.w) : 0, n = t.meals || (m && m.kc > 0 ? Math.round(d.kc / m.kc) : 0);
     function n0(x) { return String(Math.round(x)); }
     function n1(x) { return (Math.round(x * 10) / 10).toFixed(1).replace(".", ","); }
@@ -9861,9 +9886,9 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   //   Лицето (акордеон — добавката 11:40–11:42): затворено — „Целта за деня“ · лентата ±25 % около kc · хапчето; натиск по картата (не по ⓘ, знака, балона) —
   //   надолу легендата, лентата в % и таблицата (бута лога); втори натиск — затваря; само знакът обръща. Гърбът „Седмицата“ — винаги цял, натиск по него — нищо;
   //   обратно на лицето — затворено. LDN.x — в паметта, докато аппът е отворен (при ново отваряне — затворено). ?c= на своя — същото + „По формулата ≈ need“.
-  //   Хапчето: под 3 % от kc — „на поддръжка“ (сиво, в средата); 3–10 % — „лек …“; 10–20 % — „дефицит / излишък“; от 20 % — „голям …“; дефицит — вляво,
+  //   Хапчето (Т236б, Chris 13:4x): под 5 % от kc — „на поддръжка“ (сиво, в средата); 5–10 % — „лек …“; 10–20 % — „дефицит / излишък“; от 20 % — „голям …“; дефицит — вляво,
   //   излишък — вдясно (огледално). Без kc (няма ред / без гейт) — без лента и хапче. Макросите — П×4 · В×4 · М×9 → % (macroPct: сборът — 100).
-  function ldNew() { return !LDN.off && (COACH_SELF || COACH_OWN) && !logMeasure(); }   // ЕДИНСТВЕНИЯТ ключ на Т236 — false → всички виждат старата карта
+  function ldNew() { return !LDN.off && logFull() && !!FT && FT.day.kc > 0 && !!ftFor(foodToday()); }   // ЕДИНСТВЕНИЯТ ключ на Т236 — Т236б (6), DEC-0156: всички с цел и пълен лог (и „знаещите“); false → старата карта / „знаещи“
   var LDN = { x: false, off: false };   // x — лицето отворено (в паметта); off — само тестовете (__app.t236old: старите тестове на своя акаунт — старата карта)
   var LDN_INFO = {   // ⓘ — ДОСЛОВНО от пробата v5 (INFO.day / INFO.week); ✅ Chris (въпросник 11:3x „Да, така“) — одобрението в approvals.toml пише CDB-GYM при деплоя
     ld_nday: { t: "Защо тези числа", b: [
@@ -9886,7 +9911,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function ldnDm(k) { return fmtDate(k).slice(0, 5); }
   function ldnHr(l, r, u) { return '<div class="ln-hr"><span class="ln-l">' + l + '</span><span class="ln-r">' + (r === "" ? "" : r + (u ? "\u00a0<small>" + u + "</small>" : "")) + "</span></div>"; }
   function ldnCap(t) { return '<div class="ln-cap">' + t + "</div>"; }
-  function ldnZone(x, m) { var p = (x - m) / m * 100, a = Math.abs(p); if (a < 3) return { w: "на поддръжка", k: "mid" }; return { w: (a < 10 ? "лек " : a < 20 ? "" : "голям ") + (p < 0 ? "дефицит" : "излишък"), k: p < 0 ? "def" : "sur" }; }
+  function ldnZone(x, m) { var p = (x - m) / m * 100, a = Math.abs(p); if (a < 5) return { w: "на поддръжка", k: "mid" };   /* Т236б (Chris 13:4x): под 5 % (беше 3) */ return { w: (a < 10 ? "лек " : a < 20 ? "" : "голям ") + (p < 0 ? "дефицит" : "излишък"), k: p < 0 ? "def" : "sur" }; }
   function ldnScale(x, m, lab) {   // лентата ±25 % от „стои при“: черта в средата, точката — x; етикетът под нея — в 17–83 %
     var p = (x - m) / m * 100, pos = Math.max(3, Math.min(97, 50 + p / 25 * 50)), lp = Math.max(17, Math.min(83, pos));
     return '<div class="ln-scw"><div class="ln-sce"><span>дефицит</span><span class="ln-scm">стои при ' + fmtInt(m) + "</span><span>излишък</span></div>"
@@ -9904,16 +9929,19 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var k = [o.p * 4, o.c * 4, o.f * 9], c = ["ln-p", "ln-c", "ln-f"];
     return '<div class="ln-mb" role="img" aria-label="белтък ' + r[0] + " %, въглехидрати " + r[1] + " %, мазнини " + r[2] + ' %">' + r.map(function (x, i) { return k[i] > 0 ? '<span class="' + c[i] + '" style="flex:' + k[i].toFixed(1) + ' 1 0">' + x + "\u00a0%</span>" : ""; }).join("") + "</div>";
   }
+  function ldnLgdOver(o) {   // Т236б (5): легендата над лентата — дяловете на ldnBar (П×4 · В×4 · М×9), всеки надпис — от началото на своя цвят
+    var k = [o.p * 4, o.c * 4, o.f * 9], c = ["ln-p", "ln-c", "ln-f"], n = ["Белтък", "Въглехидрати", "Мазнини"];
+    return '<div class="ln-lgd ln-al">' + k.map(function (x, i) { return x > 0 ? '<span style="flex:' + x.toFixed(1) + ' 1 0"><i class="ln-dot ' + c[i] + '"></i>' + n[i] + "</span>" : ""; }).join("") + "</div>";
+  }
   function ldnTr(lab, sub, kc, p, c, f, cls) { return "<tr" + (cls ? ' class="' + cls + '"' : "") + "><th>" + lab + (sub ? ' <span class="ln-sub">' + sub + "</span>" : "") + "</th><td>" + p + "</td><td>" + c + "</td><td>" + f + '</td><td class="ln-k">' + kc + "</td></tr>"; }
   function ldnFace(t, open) {   // лицето: затворено — целта, лентата, хапчето; отворено — + легендата, лентата в %, таблицата (За деня · На хранене · На кг тегло)
     var d = t.day, m = t.meal, kc = ldnKc(), w = lastWeight(), wk = w && Number(w.w) > 0 ? Number(w.w) : 0, n = t.meals || (m && m.kc > 0 ? Math.round(d.kc / m.kc) : 0), R = Math.round;
     var h = '<div class="ln-blk">' + ldnHr("Целта за деня", fmtInt(d.kc), "ккал") + (kc ? ldnScale(d.kc, kc, "целта " + fmtInt(d.kc)) + ldnVerdict(d.kc, kc) : "") + "</div>";
-    if (!open) return h;
-    return h + '<div class="ln-blk">' + LDN_LGD + ldnBar(d) + '<table class="ln-tb" data-al="1">' + LDN_TH + "<tbody>"
+    return [h, '<div class="ln-blk">' + ldnLgdOver(d) + ldnBar(d) + '<table class="ln-tb" data-al="1">' + LDN_TH + "<tbody>"
       + ldnTr("За деня", "", fmtInt(d.kc), R(d.p), R(d.c), R(d.f))
       + (m ? ldnTr("На хранене", n ? "· " + n + " на ден" : "", fmtInt(m.kc), R(m.p), R(m.c), R(m.f)) : "")
       + (wk ? ldnTr("На кг тегло", "· " + ldnF1(wk) + "\u00a0кг", ldnF1(d.kc / wk), ldnF1(d.p / wk), ldnF1(d.c / wk), ldnF1(d.f / wk)) : "")   // без тегло — редът го няма
-      + "</tbody></table></div>";
+      + "</tbody></table></div>"];   // Т236б: [целта · макросите] — макросите са винаги в DOM (в <details>), видими при отворено
   }
   function ldnWsvg(W, k0, k1) {   // точките на 14-те дни (0 — преди 14 дни … 13 — вчера); средното на всяка половина — черта (предишната — само при ≥ 2 тегления)
     var v = W.filter(function (x) { return x != null; }), mn = Math.min.apply(null, v), mx = Math.max.apply(null, v), c = (mn + mx) / 2, hf = Math.max((mx - mn) / 2 + 0.2, 0.5), lo = c - hf, hi = c + hf, x0 = 12, dx = 276 / 13;
@@ -9952,7 +9980,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var lg = seg.length ? '<div class="ln-lg"><i></i><span>целта: ' + (seg.length === 1 ? fmtInt(seg[0].t) : seg.map(function (z, j) { return fmtInt(z.t) + (j < seg.length - 1 ? " до " + ldnDm(z.b) : " от " + ldnDm(z.a)); }).join(" · ")) + "</span></div>" : "";
     var h = '<div class="ln-blk"><div class="ln-bt">Калориите по дни <small>' + (a ? a.n : 0) + ' от 7 дни<span class="ln-wide"> записани</span></small></div>' + ch + lg + "</div>";
     h += '<div class="ln-blk">' + ldnHr("Средно на ден", a ? fmtInt(a.k) : "", "ккал") + (a && kc ? ldnScale(a.k, kc, "изядено " + fmtInt(a.k)) + ldnVerdict(a.k, kc) : "") + "</div>";
-    h += '<div class="ln-blk">' + LDN_LGD + '<div class="ln-mbr"><span class="ln-ml">Целта</span>' + ldnBar(T0) + (a ? '<span class="ln-ml">Изядено</span>' + ldnBar(a) : "") + "</div>"
+    h += '<div class="ln-blk"><div class="ln-mbr"><span></span>' + ldnLgdOver(T0) + '<span class="ln-ml">Целта</span>' + ldnBar(T0) + (a ? '<span class="ln-ml">Изядено</span>' + ldnBar(a) : "") + "</div>"
       + '<table class="ln-tb" data-al="1">' + LDN_TH + "<tbody>" + ldnTr("Целта", "", fmtInt(T0.kc), R(T0.p), R(T0.c), R(T0.f))
       + (a ? ldnTr("Изядено", "", fmtInt(a.k), R(a.p), R(a.c), R(a.f)) + ldnTr("Разлика", "", ldnSg(R(a.k) - R(T0.kc)), ldnSg(R(a.p) - R(T0.p)), ldnSg(R(a.c) - R(T0.c)), ldnSg(R(a.f) - R(T0.f)), "ln-dif") : "")
       + "</tbody></table></div>";   // целта — днешната
@@ -9978,16 +10006,26 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       if (!ms.length) ms.push("още тегления");
       h += '<div class="ln-blk">' + ldnHr(nwL, "", "") + ldnCap(ms.join(" · ")) + "</div>";
     }
-    return '<div class="ch ldb"><span class="ttl">Седмицата</span><span class="sub">' + esc(ldnDm(dayPlus(td, -7)) + " – " + ldnDm(dayPlus(td, -1))) + "</span>" + ldFlipBtn() + infoBtn("ld_nweek") + "</div>"
+    var dA = dayPlus(td, -7), dB = dayPlus(td, -1), dL = ldnDm(dA) + " – " + ldnDm(dB), dN = dA.slice(5, 7) === dB.slice(5, 7) ? dA.slice(8, 10) + " – " + ldnDm(dB) : ldnDm(dA) + "–" + (+dB.slice(8, 10)) + "." + dB.slice(5, 7);   // решение А (CDB-GYM 16:00): ≤ 360 px — късият вид
+    return '<div class="ch ldb"><span class="ttl">Седмицата</span><span class="sub"><span class="ln-d0">' + esc(dL) + '</span><span class="ln-d1">' + esc(dN) + "</span></span>" + ldFlipBtn() + infoBtn("ld_nweek") + "</div>"
       + '<div class="ldsum ldb ln-b">' + h + ldPropHtml(t) + "</div>";   // предложението и „Одобри“ — в края, както сега
   }
   function ldnCardHtml(t) {   // лицето (затворено / отворено — LDN.x) или гърбът (LD.bk) — едното; гърбът не пази мястото на лицето (бута надолу)
     var bk = LD.bk, x = !bk && LDN.x, cls = "card panel ldday ldn" + (bk ? " ldbk" : x ? " ldx" : "");
     if (bk) return '<div class="' + cls + '" data-key="ld_day">' + ldnBack(t) + "</div>";
     return '<div class="' + cls + '" data-key="ld_day"><div class="ch"><span class="ttl">Денят</span>' + (t.from ? '<span class="sub">от ' + esc(fmtDate(t.from)) + "</span>" : "") + ldFlipBtn() + infoBtn("ld_nday") + "</div>"
-      + '<div class="ldsum ln-b">' + ldnFace(t, x) + "</div></div>";
+      + (function (f) { return '<div class="ldsum ln-b ln-b1">' + f[0] + '</div><details class="ln-acc"' + (x ? " open" : "") + '><summary hidden></summary><div class="ldsum ln-b ln-b2">' + f[1] + "</div></details>"; })(ldnFace(t, x)) + "</div>";
   }
-  function ldnTap() { if (!ldNew() || LD.bk) return; LDN.x = !LDN.x; lgDaySync(); }   // натиск по лицето — отваря / затваря; по гърба — нищо
+  // Т236б (Chris 13:4x): натиск по лицето — отваря / затваря ПЛАВНО, през двигателя на акордеоните (accRun — ACC_MS, accEase; височината и скролът заедно,
+  //   заглавката на картата — като при другите карти); „без движение“ (REDUCE) — наведнъж. Без прерисуване; стрелката ▸ / ▾ — веднага. По гърба — нищо.
+  function ldnTap() {
+    if (!ldNew() || LD.bk) return;
+    var c = P.hrana && P.hrana.querySelector(":scope > .card.ldday.ldn"), d = c && c.querySelector(":scope > details.ln-acc");
+    LDN.x = !LDN.x;
+    if (!c || !d) { lgDaySync(); return; }
+    c.classList.toggle("ldx", LDN.x);
+    accRun([{ n: d, open: LDN.x }], LDN.x ? { open: c } : { close: c }, false);
+  }
   function ldnHistInto(pop) {   // ⓘ „Защо тези числа“ (ld_nday): „Целите“ — легендата + таблица (най-новата горе)
     var b = pop && pop.querySelector(".ipbody"), h = ftHist(); if (!b || !h || !h.length) return;
     var today = foodToday(), cur = ftFor(today), ok = h.filter(ftApproved).slice().sort(function (p, q) { return String(p.from).localeCompare(String(q.from)); }), rows = [], R = Math.round;
@@ -10092,14 +10130,19 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   }
   function ldFlipBtn() {   // Т226 (DEC-0124, Chris 26.11.2026 16:17): знакът за обръщане — двете стрелки в кръг (IC.flip); в заглавката на лицето и на гърба, вляво от ⓘ;
     //   натискането обръща картата — същото като натискане на картата (ldFlip; слушателят го вика изрично, веднъж). Само при цел (logFull — където картата се обръща). Огледалото — същото
-    return logFull() && !logMeasure() ? '<button type="button" class="flipb" data-ldflip="1" aria-label="Обърни картата">' + ic("flip") + "</button>" : "";
+    return logFull() && (!logMeasure() || ldNew()) ? '<button type="button" class="flipb" data-ldflip="1" aria-label="Обърни картата">' + ic("flip") + "</button>" : "";
   }
   function ldFlip() {   // (1) лицето ↔ гърбът; кратко завъртане (CSS; „без анимации“ — без него)
-    if (!logFull() || logMeasure()) return;   // само при цел (ftOn — пълният лог); Т232 (Chris 27.11 21:43): „знаещи“ — без обръщане
+    if (!logFull() || (logMeasure() && !ldNew())) return;   // само при цел (ftOn — пълният лог); Т232 (Chris 27.11 21:43): „знаещи“ — без обръщане; Т236б (6): новата карта — и при тях
+    var c0 = P.hrana && P.hrana.querySelector(":scope > .card.ldday");
+    if (c0 && ACC_RUN && ACC_RUN.items.some(function (it) { return c0.contains(it.n); })) accStop();   // Т236б, решение А: лицето още се отваря / затваря — краят веднага
+    if (c0) c0.classList.remove("ldanim");
+    var y0 = c0 ? c0.getBoundingClientRect().top : null;   // Т236б, решение А: къде е картата на екрана преди обръщането
     LD.bk = !LD.bk; LD.err = false;
     if (!LD.bk) LDN.x = false;   // Т236 (Chris 11:40–11:42): обратно на лицето — затворено
     lgDaySync();
     var c = P.hrana && P.hrana.querySelector(":scope > .card.ldday");
+    if (c && y0 != null) { var dy = c.getBoundingClientRect().top - y0; if (Math.abs(dy) >= 0.5) window.scrollBy(0, dy); }   // Т236б, решение А: картата — на същото място (браузърът не я изнася нагоре)
     if (c && !REDUCE) { c.classList.add("ldanim"); c.addEventListener("animationend", function () { c.classList.remove("ldanim"); }, { once: true }); }   // „без движение“ (REDUCE) — без завъртането
   }
   function ldApprove() {   // (3) „Одобри“ — САМО треньорът (?c=): coach_approve_food_target(p_client_id) → лицето; целта — наново от базата (ftLoad: историята с новия ред)
