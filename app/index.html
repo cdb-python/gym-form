@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.96.0">
+<meta name="version" content="v1.97.0">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -3044,6 +3044,36 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   html.vu details.qday.qd-meas > summary { grid-template-columns: 38px 34px minmax(0, 1fr) 58px 40px 62px 10px; }
   html.vu .qd-meas .d-src .mfrom { padding: 0 3px; }
   @media (max-width: 359px) { html.vu details.qday.qd-meas > summary { grid-template-columns: 36px 24px minmax(0, 1fr) 54px 31px 58px 10px; } html.vu .qd-meas .d-src .mfrom { padding: 0 2.5px; } }   /* 320: стълбът на източника +12 — от деня от седмицата (31 → 24; „пн“ ≈ 13 px) и разликата (36 → 31; „−1,2“ ≈ 21 px); редът остава 237 px */
+  /* ════════ Т238 Е1б (2) (DEC-0161): „Ново мерене“ по черновата v13 — САМО под html.vu ════════ */
+  html.vu .mnew .mgrp { margin: 12px 0 0; padding: 10px 0 0; border-top: 1px solid var(--border); }   /* отстоянието до линиите — еднакво при всички групи */
+  html.vu .mnew .mgh { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--accent-dark); font-size: var(--vu-f125); font-weight: var(--vu-w8); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+  html.vu .mnew details.mgrp > summary { list-style: none; cursor: pointer; margin: 0; padding: 2px 0; -webkit-tap-highlight-color: transparent; }
+  html.vu .mnew details.mgrp > summary::-webkit-details-marker { display: none; }
+  html.vu .mnew details.mgrp > summary::after { content: "\25B8"; flex: none; width: 16px; height: 16px; line-height: 16px; letter-spacing: 0; overflow: hidden; text-align: center; font-size: var(--vu-f125); color: var(--muted); transition: transform .2s; }
+  html.vu .mnew details.mgrp[open] > summary { margin-bottom: 2px; }
+  html.vu .mnew details.mgrp[open] > summary::after { transform: rotate(90deg); }
+  html.rm .mnew details.mgrp > summary::after { transition: none; }
+  html.vu .mnew .mgn { margin: 0 0 8px; color: var(--muted); font-size: var(--vu-f125); font-weight: var(--vu-w6); }
+  html.vu .mnew .mg3, html.vu .mnew .mg2 { display: grid; gap: 8px; }
+  html.vu .mnew .mg3 { grid-temvplate-columns: repeat(3, minmax(0, 1fr)); }
+  html.vu .mnew .mg2 { grid-temvplate-columns: repeat(2, minmax(0, 1fr)); }
+  html.vu .mnew .mvf { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  html.vu .mnew .mlr { display: flex; align-items: center; gap: 6px; min-width: 0; }   /* копчето + ⓘ = ширината на полето под тях */
+  html.vu .mnew .mlr > .mn { flex: 1 1 0; min-width: 0; box-sizing: border-box; margin: 0; padding: 2px 8px; border-radius: 999px; font-size: var(--vu-f125); font-weight: var(--vu-w6); line-height: 1.35; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html.vu .mnew .mvpl { padding-left: 1px; font-size: var(--vu-f125); font-weight: var(--vu-w6); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html.vu .mnew .minp { box-sizing: border-box; display: flex; align-items: center; gap: 4px; height: 34px; margin: 0; padding: 0 9px 0 10px; border: 1px solid var(--fbd); border-radius: var(--vu-r8); background: #fff; cursor: text; }   /* полето: числото + единицата вътре, вдясно — колкото е дълга думата */
+  html.vu .mnew .minp:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  html.vu .mnew .minp:has(input:disabled) { background: #f3f5f7; cursor: default; }
+  html.vu body.skin2.dark .mnew .minp { background: var(--card); }
+  html.vu .mnew .minp input { flex: 1 1 auto; min-width: 0; width: 0; height: 32px; margin: 0; padding: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: var(--vu-ffield); font-weight: var(--vu-w4); text-align: right; font-variant-numeric: tabular-nums; }
+  html.vu .mnew .minp .mu { flex: none; color: var(--muted); font-size: var(--vu-f125); line-height: 1; white-space: nowrap; pointer-events: none; }
+  html.vu .mnew .minp .mu:empty { display: none; }
+  html.vu .mnew .ibtn.mi { position: relative; flex: none; width: 14px; height: 14px; margin: 0; padding: 0; opacity: .42; }   /* ⓘ до мярката — малко и приглушено (0,42, като изключен чип); отвореното светва */
+  html.vu .mnew .ibtn.mi svg.ic { width: 14px; height: 14px; }
+  html.vu .mnew .ibtn.mi[aria-expanded="true"] { opacity: 1; }
+  html.vu .mnew .ibtn.mi::after { content: ""; position: absolute; inset: -12px; }   /* зоната за пръста — невидимо по-голяма */
+  html.vu .mnew .mgn .ibtn.mi { display: inline-flex; margin-left: 4px; vertical-align: -2px; }
+  html.vu .mnew .mwn { display: block; margin: 6px 0 8px; color: var(--muted); font-size: var(--vu-f125); }
 </style>
 <script>
 (function () {   // Т214: ивицата горе (theme-color) още при „Зарежда…“ — шапката на темата, от таблицата на цветовете; треньорът — по-долу, своята
@@ -5924,6 +5954,40 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (!rows.length) return "";
     return '<div class="mtoday"><div class="mth">Днес</div>' + rows.map(measTodayRow).join("") + "</div>";
   }
+  // Т238 Е1б (2) (DEC-0161; Chris 29.11.2026 21:40–22:14; мярката — infografiki/merki_poleta.html v13): „Ново мерене“ под html.vu.
+  //   „Основни“ — винаги отворено; „Обиколки“, „Кръвно и пулс“, „От часовника“ — акордеон (същият двигател, по един отворен — .acc, Т127);
+  //   свитото заглавие — само името и стрелката; поясненията — вътре, на първия ред, дословно; ⓘ до всяка мярка (балонът — името + MEAS_HINT);
+  //   кръвното и пулсът — едно ⓘ за групата; копчето + ⓘ = ширината на полето; копчета за „Сравнение“ — само теглото и обиколките (Т166).
+  var MERKI_B = null;   // ⓘ „Мерки“ — абзаците на стария вид (връщат се без html.vu)
+  var MERKI_VU_B3 = "Мери изправен и отпуснат, по бельо. До всяка мярка има малко ⓘ — в него пише **къде точно** се мери. Важното е да мериш **винаги на същото място и по същия начин** — тогава сравнението е честно.";   // Chris 22:1x (въпросник)
+  function vuMerkiInfo(on) {
+    if (!MERKI_B) MERKI_B = INFO.merki.b.slice();
+    INFO.merki.b = on ? MERKI_B.slice(0, 3).concat([MERKI_VU_B3], MERKI_B.slice(4)) : MERKI_B.slice();
+    MEAS_MAIN.concat(MEAS_MORE).forEach(function (f) { if (on) INFO["mh_" + f[0]] = { t: f[1], b: [MEAS_HINT[f[0]]] }; else delete INFO["mh_" + f[0]]; });
+    if (on) INFO.mh_bp = { t: "Кръвно и пулс", b: [MEAS_HINT.bp] }; else delete INFO.mh_bp;
+  }
+  function vuMerkiTop(dt, chip) {
+    function mi(k, t) { return '<button type="button" class="ibtn mi" data-info="mh_' + k + '" aria-label="Как се мери: ' + esc(t) + '" aria-haspopup="dialog" aria-expanded="false" aria-controls="infoPop">' + ic("info") + "</button>"; }
+    function inp(id, t, u, im, dis) { return '<label class="minp" for="' + id + '"><input type="text"' + (im ? ' inputmode="' + im + '"' : "") + ' id="' + id + '" autocomvplete="off" aria-label="' + esc(t) + '"' + (dis ? " disabled" : "") + '><span class="mu">' + esc(u) + "</span></label>"; }
+    function cell(f) { return '<div class="mvf"><div class="mlr">' + chip(f) + mi(f[0], f[1]) + "</div>" + inp("lg_" + f[0], f[1], f[2], "decimal", false) + "</div>"; }
+    function plain(id, t, u, im, dis) { return '<div class="mvf"><span class="mn mvpl">' + esc(t) + "</span>" + inp(id, t, u, im, dis) + "</div>"; }
+    function wf(f) { return plain("lg_" + f[0], f[1], f[2], f[0] === "sleep_h" ? "" : f[4] ? "decimal" : "numeric", !WATCH_ON); }   // думите — дословно както в аппа (Chris 23:4x), без съкращения
+    return '<div class="mcard mnew" data-key="meas">'
+      + '<div class="mhead"><b>Ново мерене' + infoBtn("merki") + '</b><span id="mDate">Днес, ' + esc(fmtDate(dt).slice(0, 5)) + "</span></div>"
+      + rstHtml()
+      + '<div class="mgrp"><div class="mgh">Основни</div><div class="mg3">' + MEAS_MAIN.map(cell).join("") + "</div></div>"
+      + '<div class="acc mgacc">'
+      + '<details class="mgrp" id="mMore"><summary class="mgh">Обиколки</summary><div class="mgn">см</div><div class="mg3">' + MEAS_MORE.map(cell).join("") + "</div></details>"
+      + '<details class="mgrp" id="mBp"><summary class="mgh">Кръвно и пулс</summary><div class="mgn">Кръвно и пулс' + mi("bp", "Кръвно и пулс") + "</div>"
+      + '<p class="ioff" id="bpOff"' + (BP_ON ? " hidden" : "") + ">Кръвното и пулсът ще се включат след обновяване.</p>"
+      + '<div class="mg3">' + plain("lg_bp_sys", "Горно", "mmHg", "numeric", !BP_ON) + plain("lg_bp_dia", "Долно", "mmHg", "numeric", !BP_ON) + plain("lg_pulse", "Пулс", "уд/мин", "numeric", !BP_ON) + "</div></details>"
+      + '<details class="mgrp mwatch" id="mWatch"><summary class="mgh">От часовника</summary>'
+      + '<p class="ioff" id="wOff"' + (WATCH_ON ? " hidden" : "") + ">Полетата от часовника ще се включат след обновяване.</p>"
+      + '<div class="mgn rows-2">Телесен състав · сутрин на гладно, след тоалетна</div><div class="mg2">' + WATCH_BODY.map(wf).join("") + "</div>"
+      + '<p class="mwn">Мазнините в кг и чистата маса ги смята апът от теглото.</p>'
+      + '<div class="mgn rows-2">Сън и възстановяване · за изминалата нощ и вчера</div><div class="mg2">' + WATCH_SLEEP.map(wf).join("") + "</div></details>"
+      + "</div>";
+  }
   function renderMerki() {
     function hint(k) { return '<span class="mhint" id="mh_' + k + '">' + esc(MEAS_HINT[k]) + "</span>"; }   // Т117: къде се мери
     function chip(f) {   // Т170: името на мярката — чип (в „Сравнение“ ли е); другите (пулсът) — както досега
@@ -5948,7 +6012,9 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       + '<div class="mwh">Телесен състав · сутрин на гладно, след тоалетна</div>' + WATCH_BODY.map(wfield).join("")
       + '<span class="mwn">Мазнините в кг и чистата маса ги смята апът от теглото.</span>'
       + '<div class="mwh">Сън и възстановяване · за изминалата нощ и вчера</div>' + WATCH_SLEEP.map(wfield).join("") + "</div></details>";
-    P.merki.innerHTML = '<div class="mcard" data-key="meas">'
+    var vuM = document.documentElement.classList.contains("vu");   // Т238 Е1б (2), DEC-0161: „Ново мерене“ по черновата v13 — само под html.vu
+    vuMerkiInfo(vuM);
+    P.merki.innerHTML = (vuM ? vuMerkiTop(dt, chip) : '<div class="mcard" data-key="meas">'
       + '<div class="mhead"><b>Ново мерене' + infoBtn("merki") + '</b><span id="mDate">Днес, ' + esc(fmtDate(dt).slice(0, 5)) + "</span></div>"
       + rstHtml()   // Т117
       + MEAS_MAIN.map(big).join("")
@@ -5958,7 +6024,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       + '<div class="mbp"><span class="mn">Кръвно</span><input type="text" inputmode="numeric" id="lg_bp_sys" aria-label="Кръвно — горно" aria-describedby="mh_bp" placeholder="горно" autocomplete="off"' + (BP_ON ? "" : " disabled") + '>'
       + '<span class="msl">/</span><input type="text" inputmode="numeric" id="lg_bp_dia" aria-label="Кръвно — долно" aria-describedby="mh_bp" placeholder="долно" autocomplete="off"' + (BP_ON ? "" : " disabled") + '><span class="mu">mmHg</span></div>'
       + '<div class="mfw"><label class="msm" for="lg_pulse"><span class="mn">Пулс</span><input type="text" inputmode="numeric" id="lg_pulse" aria-describedby="mh_bp" autocomplete="off"' + (BP_ON ? "" : " disabled") + '><span class="mu">уд/мин</span></label>' + hint("bp") + "</div>"   // Т117: за кръвното и пулса — един надпис
-      + MEAS_MORE.map(small).join("") + "</div></details>" + watch + "</div>"
+      + MEAS_MORE.map(small).join("") + "</div></details>" + watch + "</div>")
       + '<div class="mwr"><input type="text" id="m_time" class="tpin" readonly inputmode="none" autocomplete="off" value="' + nowHM() + '" aria-label="Час на мерението" aria-haspopup="dialog" aria-expanded="false"'   // Т162: нашият часовник (Т92)
       + (CAN_WRITE && MT_ON ? "" : " disabled") + '><button type="button" class="btn" id="lgBtn"' + (CAN_WRITE ? "" : " disabled") + '>Запиши</button></div><div class="ok mok" id="lgOk"></div>'
       + '<div id="mToday">' + measTodayHtml() + "</div></div>"
@@ -12060,7 +12126,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       lg: function () { return { tab: LG.tab, dd: LG.dd ? LG.dd.k : null, full: logFull(), trd: TRD, ft: FT, day: ftFor(foodToday()), today: foodToday() }; } },   // Т199 Е3
     kb: function () { return { on: KB.on, key: KB.S ? KB.S.sk : KB.el ? "field" : null, el: KB.el ? KB.el.id || KB.el.className : null, full: KB.h0, top: kbTop() }; } };   // Т201; Т202 — и другите полета
   window.__app.t238 = function () { return { on: document.documentElement.classList.contains("vu"), key: vuKey() }; };   // Т238: ключът на вида
-  window.__app.t238old = function () { VU.off = true; vuKey(); };   // Т238: старият вид на своя акаунт — само за старите тестове (vu=0)
+  window.__app.t238old = function () { VU.off = true; vuKey(); if (P.merki && P.merki.querySelector(".mnew")) renderMerki(); };   // Т238: старият вид на своя акаунт — само за старите тестове (vu=0)
   window.__app.t236 = function () { return { on: ldNew(), x: LDN.x, bk: LD.bk }; };   // Т236: ключът, лицето отворено, гърбът
   window.__app.t236old = function () { LDN.off = true; LD.bk = false; delete INFO.ld_nday; delete INFO.ld_nweek; var c = P.hrana && P.hrana.querySelector(":scope > .card.ldday"); if (c) c.__h = null; if (P.hrana) lgDaySync(); };   // Т236: само тестовете — старите тестове на своя акаунт (ldn=0) виждат старата карта
   window.__app.t236x = function (v) { LDN.x = !!v; LD.bk = false; var c = P.hrana && P.hrana.querySelector(":scope > .card.ldday"); if (c) c.__h = null; if (P.hrana) lgDaySync(); };   // Т236: само тестовете — лицето отворено (ldx=1) / затворено
