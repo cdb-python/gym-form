@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.95.0">
+<meta name="version" content="v1.96.0">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -104,7 +104,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
      Числата — на едно място (както цветовете в Т214): буквите 7 (11 · 12,5 · 14 · 15,5 · 17 · 21 · 30) · дебелините 3 (400 · 600 · 800) · ъглите 8 / 12 / 16 / хапче / кръг.
      Всяко място в стила чете var(--vu-…, старото число): без html.vu токенът липсва и остава старото — за всички други нищо не се сменя.
      Всеки сегашен размер → най-близкият от скалата; под 11 — нищо. Остават (причините — в доклада на Т238): полетата 16 px (под 16 iPhone увеличава
-     страницата, Т70); картата „Денят“ на ≤ 360 px — своите 10 / 10,5 / 12 (един ред, Т236); ъглите 10 и 14 (равно до два съседа; правило 25 държи 14),
+     страницата, Т70); ъглите 10 и 14 (равно до два съседа; правило 25 държи 14),
      до 2 px и над 20 px (форми). Дебелото 700 → 600 (равно до 600 и 800; с 800 надписите на 320 се пренасят). Отстоянията — следващ кръг (правило 25). */
   html.vu {
     --vu-f11: 11px; --vu-f125: 12.5px; --vu-f14: 14px; --vu-f155: 15.5px; --vu-f17: 17px; --vu-f21: 21px; --vu-f30: 30px; --vu-ffield: 16px;
@@ -2496,7 +2496,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   /* датите в заглавката на гърба (решение А, CDB-GYM 15:35 и 16:00): > 360 px „22.11 – 28.11“; ≤ 360 — 12 px и месецът веднъж „22 – 28.11“,
      през месеци „29.11–5.12“ (на 320: 58 / 62 и 62 / 62 px) */
   .card.panel.ldday.ldn > .ch > .sub > .ln-d1 { display: none; }
-  @media (max-width: 360px) { .card.panel.ldday.ldn.ldbk > .ch > .sub { font-size: 12px; } .card.panel.ldday.ldn > .ch > .sub > .ln-d0 { display: none; } .card.panel.ldday.ldn > .ch > .sub > .ln-d1 { display: inline; } }
+  @media (max-width: 360px) { .card.panel.ldday.ldn.ldbk > .ch > .sub { font-size: var(--vu-f11, 12px); } .card.panel.ldday.ldn > .ch > .sub > .ln-d0 { display: none; } .card.panel.ldday.ldn > .ch > .sub > .ln-d1 { display: inline; } }
   .card.panel.ldday.ldn > details.ln-acc { display: block; padding-bottom: 2px; }
   .card.panel.ldday.ldn > details.ln-acc > .ldsum.ln-b2 { padding-top: 0; padding-bottom: 10px; }
   .card.panel.ldday.ldn > details.ln-acc > .ldsum.ln-b2 > .ln-blk { border-top: 1px solid var(--border); padding-top: 10px; }
@@ -2577,13 +2577,13 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .ln-wlg > span:last-child { font-weight: var(--vu-w6, 700); }
   @media (max-width: 360px) {   /* тесен телефон: допълнението след „·“ и „записани“ се скриват, денят под стълба — само датата; всичко остава на един ред */
     .ln-tb tbody th .ln-sub, .ln-bt .ln-wide, .ln-col > .ln-d .ln-wd { display: none; }
-    .ln-tb col.ln-ck { width: 44px; } .ln-tb col.ln-cm { width: 34px; } .ln-tb tbody td { font-size: 12.5px; } .ln-lgd { gap: 8px; font-size: 11.5px; }
+    .ln-tb col.ln-ck { width: 44px; } .ln-tb col.ln-cm { width: 34px; } .ln-tb tbody td { font-size: 12.5px; } .ln-lgd { gap: 8px; font-size: var(--vu-f11, 11.5px); }
   }
   /* Т236б (5) (Chris 13:50; пробата v9): легендата над лентата — всеки надпис над своя цвят, от началото му; тесен дял — следващият се отмества */
   .ln-lgd.ln-al { gap: 2px; }
   .ln-lgd.ln-al > span { min-width: max-content; }
   .ln-mbr > .ln-lgd.ln-al { margin: 0; }
-  @media (max-width: 360px) { .ln-lgd.ln-al { font-size: 10px; letter-spacing: -0.1px; } .ln-lgd.ln-al .ln-dot { width: 7px; height: 7px; margin-right: 2px; } .ln-mbr { column-gap: 6px; } .ln-mbr > .ln-ml { font-size: 11px; } }
+  @media (max-width: 360px) { .ln-lgd.ln-al { font-size: var(--vu-f11, 10px); letter-spacing: -0.1px; } .ln-lgd.ln-al .ln-dot { width: 7px; height: 7px; margin-right: 2px; } .ln-mbr { column-gap: 6px; } .ln-mbr > .ln-ml { font-size: 11px; } }
   /* ⓘ „Защо тези числа“ (ld_nday): „Целите“ — легендата + таблица От · До · ●г ×3 · ккал (Chris 12:3x — ккал последно, удебелено) (сегашната — удебелена; бъдещата — „(предстои)“; при треньора — „предложение“) */
   .ipop .ln-lgd { margin-top: 6px; color: var(--ink); }
   .ln-ht { width: 100%; margin-top: 6px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -3014,6 +3014,36 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   html.ldd nav.tabs button { color: var(--d-bart); }
   html.ldd .mtok input { background: var(--d-field); color: var(--d-fieldt); }
   html.ldd .mtok .mterr { color: #f08a8a; }
+  /* ════════ Т238 Е1б (DEC-0161; Chris 29.11.2026 22:14–22:17): полетата за число, бутоните, заглавията на картите — САМО под html.vu (vuKey()) ════════
+     Законът „Видът и усещането“ (laws/vid_usheshtane.md § 2–3); мярката — infografiki/merki_poleta.html v13. Без html.vu — нищо не се сменя. */
+  /* (1) полето за число — 34 px, числото 16 px, обикновено; текстовите полета (Данни, търсачките, разговорът) — без промяна */
+  html.vu :is(.mbig, .msm, .mbp, .mwr, .lf .lwr) input,
+  html.vu .iform input[inputmode="decimal"],
+  html.vu .iform input[inputmode="numeric"],
+  html.vu .ded .drf input,
+  html.vu .ded input.dg,
+  html.vu .eatpop .epam input,
+  html.vu .eatpop .eptm,
+  html.vu .fpk .fpka,
+  html.vu .fpk select,
+  html.vu :is(.fpk, .trpop) .fpkt,
+  html.vu input.epg,
+  html.vu .mrow input.mfi {
+    box-sizing: border-box; height: 34px !important; min-height: 34px; padding-top: 0 !important; padding-bottom: 0 !important; font-size: var(--vu-ffield); font-weight: var(--vu-w4); line-height: normal; border-radius: var(--vu-r8); }
+  html.vu :is(.mbig, .msm) { position: relative; }   /* мерната единица — вътре в полето, вдясно */
+  html.vu :is(.mbig, .msm) > .mu { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); flex: none; font-size: var(--vu-f125); line-height: 1; pointer-events: none; }
+  html.vu :is(.mbig, .msm) > input { padding-right: 40px; text-align: right; }
+  /* (2) бутоните — 34 px навсякъде (образецът — хапчетата в „Данни“); зоната за натискане — невидимо по-голяма (::after, 4 px нагоре и надолу).
+     Иконните бутони (ⓘ, обръщането, ×, ← назад, профилът, „Изпрати“), хапчетата и кръглите чипове 34 × 34 — както са. */
+  html.vu :is(.btn, .lf .lwr button, .card .body .qa .qabtn, .eatpop .epok, .eatpop .epno, .tp .tpb, .kseg button, .ded .dgb) { position: relative; height: 34px !important; min-height: 34px; border-radius: var(--vu-r8); }
+  html.vu :is(.btn, .lf .lwr button, .card .body .qa .qabtn, .eatpop .epok, .eatpop .epno, .tp .tpb, .kseg button, .ded .dgb)::after { content: ""; position: absolute; inset: -4px 0; }
+  /* (3) заглавието на карта — един стил: нормални букви, 17 px, 600 — както „Ново мерене“; малките главни — само вътре в карта */
+  html.vu :is(.sec > h2, .now h3, .start h3, .mth, .mhead b, .card > .ch) { font-size: var(--vu-f17); font-weight: var(--vu-w6); text-transform: none; letter-spacing: 0; }
+  @media (max-width: 360px) { html.vu :is(.sec > h2, .now h3, .start h3, .mth, .mhead b, .card > .ch) { font-size: var(--vu-f155); } }   /* тесен телефон: стъпка по-малко — при 17 „Как се ползва тази страница“ се пренася на 320 (един ред, Т236) */
+  /* (5а) хронологията в „Мерки“: „часовник“ — цял (при 11 px стълбът на източника е тесен — взима от мястото на името) */
+  html.vu details.qday.qd-meas > summary { grid-template-columns: 38px 34px minmax(0, 1fr) 58px 40px 62px 10px; }
+  html.vu .qd-meas .d-src .mfrom { padding: 0 3px; }
+  @media (max-width: 359px) { html.vu details.qday.qd-meas > summary { grid-template-columns: 36px 24px minmax(0, 1fr) 54px 31px 58px 10px; } html.vu .qd-meas .d-src .mfrom { padding: 0 2.5px; } }   /* 320: стълбът на източника +12 — от деня от седмицата (31 → 24; „пн“ ≈ 13 px) и разликата (36 → 31; „−1,2“ ≈ 21 px); редът остава 237 px */
 </style>
 <script>
 (function () {   // Т214: ивицата горе (theme-color) още при „Зарежда…“ — шапката на темата, от таблицата на цветовете; треньорът — по-долу, своята
