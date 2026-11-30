@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.98.0">
+<meta name="version" content="v1.98.1">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -3074,9 +3074,12 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   html.vu .mnew .ibtn.mi[aria-expanded="true"] { opacity: 1; }
   html.vu .mnew .ibtn.mi::after { content: ""; position: absolute; inset: -12px; }   /* зоната за пръста — невидимо по-голяма */
   html.vu .mnew .mgn .ibtn.mi { display: inline-flex; margin-left: 4px; vertical-align: -2px; }
-  @media (max-width: 360px) { html.vu .mnew .mg3 { column-gap: 6px; } html.vu .mnew .mlr { gap: 4px; } html.vu .mnew .mlr > .mn { padding: 2px 5px; } html.vu .mnew .minp { padding: 0 7px 0 8px; gap: 3px; } html.vu .mnew #mBp .mg3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }   /* тесен телефон: числото и името — цели (мерено на 320); кръвното и пулсът — по два на ред */
+  @media (max-width: 360px) { html.vu .mnew .mg3 { column-gap: 6px; } html.vu .mnew .mlr { gap: 4px; } html.vu .mnew .mlr > .mn { padding: 2px 5px; } html.vu .mnew .minp { padding: 0 7px 0 8px; gap: 3px; } }   /* тесен телефон: числото и името — цели (мерено на 320 и 360); кръвното и пулсът — по три на ред (Т238е) */
   html.vu .tp .tpd { width: 44px; height: 34px; border-radius: var(--vu-r8); font-size: var(--vu-ffield); font-weight: var(--vu-w4); }   /* часовникът: кутиите „ЧЧ : ММ“ — като полето за число: 34 px, 16 / 400, ширина за 2 цифри + отстоянието (Chris 00:22) */
   html.vu .tp .tpc { font-size: var(--vu-ffield); font-weight: var(--vu-w4); }   /* двоеточието — като цифрите, по средата между кутиите */
+  html.vu .mnew .mlr > .mvpl { padding: 2px 0 2px 1px; border-radius: 0; text-align: left; }   /* Т238е: обикновеното име до ⓘ (кръвното) — без вид на копче */
+  html.vu .mnew .mvf > .mvpl { padding-top: 2px; padding-bottom: 2px; }   /* Т238е: обикновеното име — на височината на копчетата (полетата в един ред — на една линия, както в черновата) */
+  @media (max-width: 360px) { html.vu .iasub .ak { font-size: var(--vu-f125); } }   /* Т238е (360, DEC-0162): въпросите в „Данни“ — стъпка по-малко, иначе „Колко често и колко силно…“ се пренася */
   html.vu .mnew .mwn { display: block; margin: 6px 0 8px; color: var(--muted); font-size: var(--vu-f125); }
 </style>
 <script>
@@ -5974,6 +5977,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     function mi(k, t) { return '<button type="button" class="ibtn mi" data-info="mh_' + k + '" aria-label="Как се мери: ' + esc(t) + '" aria-haspopup="dialog" aria-expanded="false" aria-controls="infoPop">' + ic("info") + "</button>"; }
     function inp(id, t, u, im, dis) { return '<label class="minp" for="' + id + '"><input type="text"' + (im ? ' inputmode="' + im + '"' : "") + ' id="' + id + '" autocomplete="off" aria-label="' + esc(t) + '"' + (dis ? " disabled" : "") + '><span class="mu">' + esc(u) + "</span></label>"; }
     function cell(f) { return '<div class="mvf"><div class="mlr">' + chip(f) + mi(f[0], f[1]) + "</div>" + inp("lg_" + f[0], f[1], f[2], "decimal", false) + "</div>"; }
+    function plainI(id, t, u, im, dis, k, kt) { return '<div class="mvf"><div class="mlr"><span class="mn mvpl">' + esc(t) + "</span>" + mi(k, kt) + "</div>" + inp(id, t, u, im, dis) + "</div>"; }   // Т238е: името + ⓘ на групата (кръвното), като при другите мерки
     function plain(id, t, u, im, dis) { return '<div class="mvf"><span class="mn mvpl">' + esc(t) + "</span>" + inp(id, t, u, im, dis) + "</div>"; }
     function wf(f) { return plain("lg_" + f[0], f[1], f[2], f[0] === "sleep_h" ? "" : f[4] ? "decimal" : "numeric", !WATCH_ON); }   // думите — дословно както в аппа (Chris 23:4x), без съкращения
     return '<div class="mcard mnew" data-key="meas">'
@@ -5982,9 +5986,9 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       + '<div class="mgrp"><div class="mgh">Основни</div><div class="mg3">' + MEAS_MAIN.map(cell).join("") + "</div></div>"
       + '<div class="acc mgacc">'
       + '<details class="mgrp" id="mMore"><summary class="mgh">Обиколки</summary><div class="mgn">см</div><div class="mg3">' + MEAS_MORE.map(cell).join("") + "</div></details>"
-      + '<details class="mgrp" id="mBp"><summary class="mgh">Кръвно и пулс</summary><div class="mgn">Кръвно и пулс' + mi("bp", "Кръвно и пулс") + "</div>"
+      + '<details class="mgrp" id="mBp"><summary class="mgh">Кръвно и пулс</summary>'   // Т238е: без повторения ред — ⓘ на групата е до „Горно“
       + '<p class="ioff" id="bpOff"' + (BP_ON ? " hidden" : "") + ">Кръвното и пулсът ще се включат след обновяване.</p>"
-      + '<div class="mg3">' + plain("lg_bp_sys", "Горно", "mmHg", "numeric", !BP_ON) + plain("lg_bp_dia", "Долно", "mmHg", "numeric", !BP_ON) + plain("lg_pulse", "Пулс", "уд/мин", "numeric", !BP_ON) + "</div></details>"
+      + '<div class="mg3">' + plainI("lg_bp_sys", "Горно", "mmHg", "numeric", !BP_ON, "bp", "Кръвно и пулс") + plain("lg_bp_dia", "Долно", "mmHg", "numeric", !BP_ON) + plain("lg_pulse", "Пулс", "уд/мин", "numeric", !BP_ON) + "</div></details>"
       + '<details class="mgrp mwatch" id="mWatch"><summary class="mgh">От часовника</summary>'
       + '<p class="ioff" id="wOff"' + (WATCH_ON ? " hidden" : "") + ">Полетата от часовника ще се включат след обновяване.</p>"
       + '<div class="mgn rows-2">Телесен състав · сутрин на гладно, след тоалетна</div><div class="mg2">' + WATCH_BODY.map(wf).join("") + "</div>"
