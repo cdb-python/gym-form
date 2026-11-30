@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.98.1">
+<meta name="version" content="v1.99.0">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -10103,7 +10103,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   //   Хапчето (Т236б, Chris 13:4x): под 5 % от kc — „на поддръжка“ (сиво, в средата); 5–10 % — „лек …“; 10–20 % — „дефицит / излишък“; от 20 % — „голям …“; дефицит — вляво,
   //   излишък — вдясно (огледално). Без kc (няма ред / без гейт) — без лента и хапче. Макросите — П×4 · В×4 · М×9 → % (macroPct: сборът — 100).
   var VU = { off: false };   // Т238: off — само за старите тестове на своя акаунт (__app.t238old, както LDN.off в Т236)
-  function vuKey() { var on = !VU.off && !!(COACH_SELF || COACH_OWN); document.documentElement.classList.toggle("vu", on); return on; }   // Т238 (DEC-0154): ЕДИНСТВЕНИЯТ ключ на „Видът и усещането“ — само своят акаунт на треньора (coach_self; ?c= на своя); новото — само под html.vu
+  function vuKey() { var on = !VU.off;   /* Т238ж (Chris 29.11 03:46): за всички — клиентите и изгледите на треньора; VU.off — само старите тестове (vu=0) */ document.documentElement.classList.toggle("vu", on); return on; }   // Т238 (DEC-0154): ЕДИНСТВЕНИЯТ ключ на „Видът и усещането“ — само своят акаунт на треньора (coach_self; ?c= на своя); новото — само под html.vu
   function ldNew() { return !LDN.off && logFull() && !!FT && FT.day.kc > 0 && !!ftFor(foodToday()); }   // ЕДИНСТВЕНИЯТ ключ на Т236 — Т236б (6), DEC-0156: всички с цел и пълен лог (и „знаещите“); false → старата карта / „знаещи“
   var LDN = { x: false, off: false };   // x — лицето отворено (в паметта); off — само тестовете (__app.t236old: старите тестове на своя акаунт — старата карта)
   var LDN_INFO = {   // ⓘ — ДОСЛОВНО от пробата v5 (INFO.day / INFO.week); ✅ Chris (въпросник 11:3x „Да, така“) — одобрението в approvals.toml пише CDB-GYM при деплоя
