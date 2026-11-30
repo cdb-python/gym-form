@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.99.0">
+<meta name="version" content="v1.99.1">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -3066,6 +3066,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   html.vu .mnew .minp:has(input:disabled) { background: #f3f5f7; cursor: default; }
   html.vu body.skin2:not(.dark):where(:not(.coach-on)) .mnew .minp { background: var(--l-field); }   /* рамката — в цвета на полето на темата: самото поле го взима от скина (Т207 / Т214), рамката — същия → без ивица */
   html.vu body.skin2.dark .mnew .minp { background: var(--d-field); }
+  html.vu body.skin2.dark .mnew .minp .mu { color: var(--d-fieldt); }   /* Т238з (Т189): мерната единица — в цвета на текста на полето (токенът на темата), не приглушеното (2,46 < 4,5) */
   html.vu .mnew .minp input { flex: 1 1 auto; min-width: 0; width: 0; height: 32px; margin: 0; padding: 0; border: 0; outline: 0; background: #fff; color: var(--ink); font-family: inherit; font-size: var(--vu-ffield); font-weight: var(--vu-w4); text-align: right; font-variant-numeric: tabular-nums; }
   html.vu .mnew .minp .mu { flex: none; color: var(--muted); font-size: var(--vu-f125); line-height: 1; white-space: nowrap; pointer-events: none; }
   html.vu .mnew .minp .mu:empty { display: none; }
@@ -3080,6 +3081,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   html.vu .mnew .mlr > .mvpl { padding: 2px 0 2px 1px; border-radius: 0; text-align: left; }   /* Т238е: обикновеното име до ⓘ (кръвното) — без вид на копче */
   html.vu .mnew .mvf > .mvpl { padding-top: 2px; padding-bottom: 2px; }   /* Т238е: обикновеното име — на височината на копчетата (полетата в един ред — на една линия, както в черновата) */
   @media (max-width: 360px) { html.vu .iasub .ak { font-size: var(--vu-f125); } }   /* Т238е (360, DEC-0162): въпросите в „Данни“ — стъпка по-малко, иначе „Колко често и колко силно…“ се пренася */
+  html.vu .mnew :is(.mg3, .mg2) > .cmperr { grid-column: 1 / -1; margin: 0; }   /* Т238з (Т170): „Изборът не се записа…“ — под групата, на цял ред */
   html.vu .mnew .mwn { display: block; margin: 6px 0 8px; color: var(--muted); font-size: var(--vu-f125); }
 </style>
 <script>
@@ -5859,7 +5861,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
         return;
       }
       CMP_AGAIN = false; CMP_SEL = Object.assign({}, CMP_SAVED); cmpSync();
-      var d = CMP_AT && document.body.contains(CMP_AT) && CMP_AT.closest(".mfw");
+      var d = CMP_AT && document.body.contains(CMP_AT) && (CMP_AT.closest(".mfw") || CMP_AT.closest(".mg3, .mg2"));   // Т238з: в новата форма — групата (редът е на цял ред под нея)
       if (d) d.insertAdjacentHTML("beforeend", '<p class="cmperr" role="alert">Изборът не се записа. Опитай пак.</p>');
     });
   }
