@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.101.0">
+<meta name="version" content="v1.102.0">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -566,7 +566,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
      след избор надписът е избраното — плътно; огледалото — видим, изключен (.ro), балон не се отваря */
   .lmrow #dtBox { flex: none; display: flex; align-items: center; }   /* Т199 Е3: „margin-right: auto“ → #logMore { margin-left: auto } (до „График“ — и „Тренировка“) */
   .lmrow .lm.dtb.on { margin: -3px 0; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: #fff; text-decoration: none; }
-  .lmrow .lm.dtb.ro { cursor: not-allowed; }
+  .lmrow .lm.dtb.ro { cursor: not-allowed; opacity: 0.55; }   /* Т242 етап 4 (DEC-0174): огледалото и треньорът (?c=) — бледо, без натискане (смяната, тренировката, цикълът) */
   .dtpop .dtc { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 2px; }
   .dtchip { flex: none; height: 32px; margin: 0; padding: 0 11px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--ink); font-family: inherit; font-size: var(--vu-f14, 13.5px); font-weight: 600; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .dtchip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -2439,6 +2439,16 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   /* ════════ Т205 добавка (Chris 23.11.2026 14:58–15:07; приемането — черновата v44): а) без двойната черта под заглавката на историята
      (горната черта на първия месец — точно под чертата на заглавката); и в светлата */
   .hist > .body > .acc > .hm:first-child { border-top: 0; }
+  /* Т242 етап 4 (DEC-0174): „Цикъл“ — до тренировката, вдясно (цикъл · тренировка); смяната — вляво; двете вдясно — 12 px една от друга */
+  .lmrow #cyBox { flex: none; display: flex; align-items: center; }
+  .lmrow #cyBox:not(:empty) { margin-left: auto; }
+  .lmrow #cyBox:not(:empty) + #trBox { margin-left: 12px; }
+  /* Т242 етап 4 (DEC-0177): пазачите във формата — под „Желано тегло“ и под „Каква е целта ти?“; не спират, обясняват; ⚠ — чертата вляво в акцента */
+  .iq .igd { margin-top: 8px; padding: 8px 10px; border-left: 3px solid var(--border); border-radius: 0 10px 10px 0; background: var(--soft); color: var(--ink); font-size: var(--vu-f14, 14px); line-height: 1.45; }
+  .iq .igd:has(.igd-w) { border-left-color: var(--accent); }
+  .iq .igd > p { margin: 0; }
+  .iq .igd > p + p { margin-top: 4px; }
+  .iq .igd > .igd-q { font-weight: var(--vu-w6, 700); }
   /* Т206 (Chris 15:55: „премахваш паразитната от останалите хронологии и акордеони където има“): без двойната черта под заглавката — във ВСИЧКИ
      истории и акордеони: първото вътре не носи горна черта (заглавката вече има долна) */
   .card.panel > .body > .acc > :first-child, .card.panel > .body > :first-child { border-top-color: transparent; }
@@ -3285,6 +3295,9 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       "Тук отбелязваш, че днес тренираш, и в колко часа. Отбелязва се само днешният ден — до края му можеш да премахнеш тренировката или да смениш часа.",
       "Тренировката застава в лога на своя час, между храненията. Така се вижда какво си ял преди и след нея — важно за часовете на хранене и за белтъка около тренировката.",
       "За тренировката не се добавят калории: нуждата ти се мери от храната и теглото и вече включва движението."] },
+    cy_info: { t: "Цикъл", b: [   // Т242 етап 4 — ЧЕРНОВА на асистентката, за одобрение от Chris (approve.py: cy_info)
+      "Тук се отбелязват дните на цикъла — днешният или вчерашният. В тези дни тялото задържа малко вода и теглото може да се покачи, без това да идва от храната.",
+      "Така сметката знае откъде е покачването и не бърза да сменя целта."] },
     dt_info: { t: "График", b: [
       "Тук отбелязваш каква смяна работиш днес. Така храненията се четат по твоя ден, а не по часовника: след нощна смяна храната до 10:00 сутринта влиза в деня на смяната. Отбелязва се само днешният ден."] },
     hist_food: { t: "История на храненето", b: [
@@ -5334,7 +5347,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var n = logDays(), ft = ftOn(), full = logFull();   // Т132: целта — вместо брояча; Т199 Е3: пълният лог — целта е в „Денят“, тук — ⓘ на табовете
     var cntH = logCntHtml(n);   // Т208 (Chris 24.11 11:46): при свободен лог „N / ∞“ стои в заглавието „Днес“ вдясно и при целта (пълният лог — целта е в „Денят“)
     var chip = full ? (logFree() || logMeasure() ? cntH : "") : ft ? ftHeadHtml() : cntH;   // Т232 (Chris 27.11 21:43): „знаещи“ — „N / 21“ (после „∞“) вдясно
-    var inner = '<div class="lmrow"><span id="dtBox">' + dtBtnHtml() + '</span><span id="trBox">' + trBtnHtml() + '</span></div>'   // Т205: „Защо 21 дни?“ / „Какво следва?“ (#logMore) — в заглавието „Лог“ (logSecHtml); Т109: „График“ вляво; Т199 Е3: + „Тренировка“
+    var inner = '<div class="lmrow"><span id="dtBox">' + dtBtnHtml() + '</span><span id="cyBox">' + cyBtnHtml() + '</span><span id="trBox">' + trBtnHtml() + '</span></div>'   // Т242 етап 4: + „Цикъл“   // Т205: „Защо 21 дни?“ / „Какво следва?“ (#logMore) — в заглавието „Лог“ (logSecHtml); Т109: „График“ вляво; Т199 Е3: + „Тренировка“
       + (full ? lgTabsHtml() + '<div class="lface"><div class="lfc' + lgOff("free") + '" data-lface="free">' : "")   // Т199 Е3: „Текст“ — както досега
       + '<div class="lf lw" id="logWrite"><label for="f_text" style="position:absolute;left:-9999px">Какво и колко хапна или пи</label>'
       + '<textarea id="f_text" rows="2" placeholder="какво и колко хапна или пи"></textarea>'
@@ -5365,7 +5378,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function daysWord(n) { return n + (n === 1 ? " ден" : " дни"); }
   function foodNavSub() { var n = foodPastDays().length; return n ? daysWord(n) : "още няма"; }
   function refreshLogView() {
-    dtRender(); trRender();   // Т109: нов ден → пак „График“; Т199 Е3: и „Тренировка“
+    dtRender(); cyRender(); trRender();   // Т109: нов ден → пак „График“; Т199 Е3: и „Тренировка“; Т242 етап 4: и „Цикъл“
     ftHeadSync();   // Т132: заглавието с целта (теглото / 21-вият ден)
     if (logMeasure() && logFull()) lgDaySync();   // Т232 (Chris 27.11 21:43): „Денят“ при „знаещи“ — изяденото днес (сборът на днешните записи) на място
     var n = logDays(), key = n >= LOG_TARGET || logFree() ? "done" : "info", today = foodToday();   // Т128: днешният списък и сборът — денят на храната; Т208: свободен лог — „Какво следва?“
@@ -6110,8 +6123,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   // dobavki е в Здраве (Chris 15:21) — различно от tools/forms/intake/ (там е последен в Хранене и не се вижда). Ключът е същият → данните не се пипат.
   var INTAKE_Q = [
     ["Какво търсиш", [["zhelan_izhod", "Какво искаш да получиш?"]], "search"],   // Т48: бившата „Какво търсиш и каква е целта“ — на две
-    ["Каква е целта", [["cel", "Каква е целта ти?"], ["motivaciya", "Свободен текст за всичко останало."]], "goal"],
-    ["Основни данни", [["ime", "Име"], ["pol", "Пол"], ["godina_razhdane", "Година на раждане"], ["visochina", "Височина (см)"], ["teglo", "Тегло сега (кг)"], ["zhelano_teglo", "Желано тегло (кг)"], ["taliya", "Талия (см)"], ["hansh", "Ханш (см)"], ["teglo_trend", "Теглото ти напоследък?"], ["teglo_promyana", "Откога и какво се промени тогава?"], ["cikyl", "Цикъл (мензис)?"], ["menopauza", "Симптоми на перименопауза/менопауза?"], ["bremennost", "Бременна си, кърмиш или планираш бременност?"], ["hormonalna", "Хормонална терапия или контрацепция?"]], "basic"],
+    ["Каква е целта", [["zhelano_teglo", "Желано тегло (кг)"], ["cel", "Каква е целта ти?"], ["motivaciya", "Свободен текст за всичко останало."]], "goal"],   // Т242 етап 4 (DEC-0175, DEC-0177): желаното тегло — първо
+    ["Основни данни", [["ime", "Име"], ["pol", "Пол"], ["godina_razhdane", "Година на раждане"], ["visochina", "Височина (см)"], ["teglo", "Тегло сега (кг)"], ["taliya", "Талия (см)"], ["hansh", "Ханш (см)"], ["teglo_trend", "Теглото ти напоследък?"], ["teglo_promyana", "Откога и какво се промени тогава?"], ["cikyl", "Цикъл (мензис)?"], ["menopauza", "Симптоми на перименопауза/менопауза?"], ["bremennost", "Бременна си, кърмиш или планираш бременност?"], ["hormonalna", "Хормонална терапия или контрацепция?"]], "basic"],
     ["Ежедневие и активност", [["rabota", "Как изглежда работата/ежедневието ти?"], ["smeni", "Работиш ли на смени или променлив график?"], ["smeni_cikyl", "Какви смени и как се редуват?"], ["smeni_ritym", "Кога спиш и кога можеш да тренираш на всеки тип ден?"], ["na_krak", "Колко часа на ден прекарваш на крак / в движение?"], ["dvizhenie", "Колко се движиш през деня (крачки)?"], ["krachki_tochno", "Точен брой крачки на ден"], ["druga_aktivnost", "Друга редовна физическа активност извън залата?"], ["prekysvaniya", "Колко често прекъсваш режима/тренировките?"]], "daily"],
     ["Навици", [["pushene", "Пушиш ли?"], ["alkohol", "Алкохол?"], ["gazirani", "Газирани или сладки напитки?"], ["kafe", "Кафе?"]], "habits"],
     ["Здраве", [["oblasti", "Състояния и оплаквания"], ["drugo_sastoyanie", "Друго състояние или заболяване, което не е в списъка?"], ["lek_klas", "Приемаш ли нещо от изброеното? (класове лекарства)"], ["lek_vliyanie", "Влияе ли някое лекарство на теглото, апетита или енергията?"], ["lekarstva", "Какви лекарства приемаш в момента?"], ["dobavki", "Какви добавки или витамини пиеш в момента?"], ["prof_natovarvane", "Работата ти натоварва ли тялото по специфичен начин?"], ["drugo_vazhno", "Има ли още нещо за здравето ти, което е добре да се знае?"]], "health"],
@@ -6308,7 +6321,55 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     else if (f.t === "area") h += '<textarea class="ag" data-agmax="260" id="' + id + '" rows="2"' + (f.ph ? ' placeholder="' + esc(f.ph) + '"' : "") + dis + ">" + esc(v == null ? "" : v) + "</textarea>";
     else if (f.t === "number") h += '<input type="text" id="' + id + '" inputmode="decimal"' + (f.ph ? ' placeholder="' + esc(f.ph) + '"' : "") + ' value="' + esc(v == null ? "" : v) + '"' + dis + ">";
     else h += '<textarea class="ag ag1" rows="1" id="' + id + '"' + (f.ph ? ' placeholder="' + esc(f.ph) + '"' : "") + dis + ">" + esc(v == null ? "" : v) + "</textarea>";   // Т97: свободният текст — пренася се, полето расте
-    return h + '<div class="isv" aria-live="polite"></div></div>';
+    return h + igdBoxHtml(k) + '<div class="isv" aria-live="polite"></div></div>';   // Т242 етап 4: пазачите
+  }
+  // ════════ Т242 етап 4 (DEC-0175, DEC-0177, DEC-0190): ПАЗАЧИТЕ ВЪВ ФОРМАТА — желаното тегло × целта; не спират човека, обясняват ════════
+  //   Под „Желано тегло“: ИТМ при желаното под 18,5 · разлика над 15 % от сегашното („Реалистично ли е?“ — Chris 12:1x „Над 15 %“).
+  //   Под „Каква е целта ти?“: целта × посоката (желаното спрямо сегашното; „колкото“ — до 2,5 %, както посоката в модела v1.4.1): ✓ — едно
+  //   изречение какво значи; ⚠ — противоречието и „Кое е по-важно …?“. Сегашното — „Тегло сега“ от формата, иначе последното тегло (Мерки / лога).
+  //   Текстовете — ЧЕРНОВИ на асистентката, за одобрение от Chris. Огледалото (треньорът, „като клиента“) — същото.
+  var IGD_EQ = 0.025;
+  var IGD = {
+    bmi: "При желаното тегло индексът на телесната маса е {n} — под 18,5, границата на поднорменото тегло.",
+    big: "Желаното тегло се различава с {n} % от сегашното — голяма промяна, която отнема време. Реалистично ли е?",
+    ask: "Кое е по-важно за теб — целта или желаното тегло?",
+    cel: {   // [под сегашното, колкото, над]: [вид, текст]; „w“ — противоречие (+ въпросът)
+      "Сваляне на килограми": [["ok", "Желаното тегло е под сегашното, значи планът е за сваляне на килограми."],
+        ["w", "Целта е сваляне на килограми, а желаното тегло е почти колкото сегашното."],
+        ["w", "Целта е сваляне на килограми, а желаното тегло е над сегашното."]],
+      "Форма и тонус": [["ok", "Желаното тегло е под сегашното, значи планът е за бавно сваляне, като мускулите се пазят."],
+        ["ok", "Желаното тегло е колкото сегашното, значи планът е тялото да се промени, а килограмите да останат."],
+        ["ok", "Желаното тегло е над сегашното, значи планът е за бавно качване."]],
+      "Качване на мускулна маса": [["w", "Целта е качване на мускулна маса, а желаното тегло е под сегашното."],
+        ["ok", "Желаното тегло е колкото сегашното — мускулите може да растат и без килограми, но по-бавно; най-лесно е при начинаещите и младите."],
+        ["ok", "Желаното тегло е над сегашното, значи планът е за качване на мускулна маса."]],
+      "Изчистване (рекомпозиция)": [["ok", "Желаното тегло е под сегашното, значи планът е за бавно сваляне, докато тялото се изчиства."],
+        ["ok", "Желаното тегло е колкото сегашното, значи планът е тялото да се промени, а килограмите да останат."],
+        ["w", "Целта е изчистване, а желаното тегло е над сегашното."]],
+      "Здраве и енергия": [["ok", "Желаното тегло е под сегашното, значи планът е за бавно сваляне, а храната — за здраве и енергия."],
+        ["ok", "Желаното тегло е колкото сегашното, значи теглото остава, а храната е за здраве и енергия."],
+        ["ok", "Желаното тегло е над сегашното, значи планът е за бавно качване, а храната — за здраве и енергия."]]
+    }
+  };
+  function igdNum(v, lo, hi) { var t = String(v == null ? "" : v).trim().replace(",", "."); if (!/^\d+(\.\d+)?$/.test(t)) return null; var n = Number(t); return n >= lo && n <= hi ? n : null; }
+  function igdLines(k, d) {
+    d = d || IN.data;
+    var des = igdNum(d.zhelano_teglo, 25, 350); if (des == null) return [];
+    var lw = lastWeight(), now = igdNum(d.teglo, 25, 350) || (lw ? igdNum(lw.w, 25, 350) : null), h = igdNum(d.visochina, 100, 250), out = [];
+    if (k === "zhelano_teglo") {
+      if (h) { var bmi = des / (h / 100) / (h / 100); if (bmi < 18.5) out.push(["w", IGD.bmi.replace("{n}", num1(bmi))]); }
+      if (now && Math.abs(des - now) / now > 0.15) out.push(["w", IGD.big.replace("{n}", String(Math.round(Math.abs(des - now) / now * 100)))]);
+    } else if (k === "cel" && now && IGD.cel[d.cel]) {
+      var r = (des - now) / now, x = IGD.cel[d.cel][r < -IGD_EQ ? 0 : r > IGD_EQ ? 2 : 1];
+      out.push(x); if (x[0] === "w") out.push(["q", IGD.ask]);
+    }
+    return out;
+  }
+  function igdInner(k, d) { return igdLines(k, d).map(function (x) { return '<p class="igd-' + x[0] + '">' + esc(x[1]) + "</p>"; }).join(""); }
+  function igdBoxHtml(k) { if (k !== "zhelano_teglo" && k !== "cel") return ""; var h = igdInner(k); return '<div class="igd" data-igd="' + k + '"' + (h ? "" : " hidden") + ">" + h + "</div>"; }
+  function igdSync(d) {   // на място: след всяка смяна във формата (ivReveal) — и при теглото от „Мерки“ (формата се рисува наново)
+    var form = document.getElementById("intakeForm"); if (!form) return;
+    Array.prototype.forEach.call(form.querySelectorAll(".igd[data-igd]"), function (b) { var h = igdInner(b.getAttribute("data-igd"), d); if (b.innerHTML !== h) b.innerHTML = h; b.hidden = !h; });
   }
   // Т69 (Chris 19:15): знакът „липсва“ на реда — като брояча на групата; изчезва, щом отговорът е записан (или въпросът се скрие)
   var IMISS = '<span class="imiss">липсва</span>';
@@ -6381,6 +6442,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     wr("save_intake_field", { p_token: token, p_key: k, p_value: v }).then(function (res) {
       if (res.error || res.data !== true) throw (res.error || new Error("fail"));
       st.busy = false; st.err = false; st.saved = true; IN.data[k] = v;
+      if (k === "smeni" || k === "pol" || k === "godina_razhdane" || k === "cikyl") dtLoad();   // Т242 етап 4: „График“ / „Цикъл“ — сами от формата (решава сървърът)
       ivStatus(row, "ok"); ivAfter();
       if (k === "lekarstva" || k === "lek_klas") medRefresh();   // Т142
       if (st.again) { st.again = false; ivPush(row); }
@@ -6397,6 +6459,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       Array.prototype.forEach.call(r.querySelectorAll(".ak[data-aq]"), function (ak) { ivMarkSet(ak, !!um[ak.getAttribute("data-aq")]); });
     });
     INTAKE_Q.forEach(function (g, gi) { var el = document.getElementById("igc_" + gi); if (el) igCntSet(el, igCnt(g[1].map(function (q) { return q[0]; }), d)); });   // Т63: ✓ / липсват N
+    igdSync(d);   // Т242 етап 4: пазачите
     var ic = intakeCount(intakeKeys(), d), sub = document.querySelector('#p-danni .card.panel[data-key="intake"] > .ch .sub');   // Т63: и панелът
     if (sub) sub.textContent = "попълнено " + ic[0] + " от " + ic[1];
   }
@@ -7412,6 +7475,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (btn.getAttribute("data-info") === "kbg") return bgOpen(btn);   // Т233 (Chris 27.11 22:3x): ястието от „Български ястия“ (картата и книгата)
     if (btn.getAttribute("data-info") === "dtype") return dtOpen(btn);   // Т109: „График“
     if (btn.getAttribute("data-info") === "trday") return trOpen(btn);   // Т199 Е3: „Тренировки“
+    if (btn.getAttribute("data-info") === "cyday") return cyOpen(btn);   // Т242 етап 4: „Цикъл“
     var key = btn.getAttribute("data-info"), f = INFO[key], same = IPOP && IPOP.btn === btn;
     var par = !same && f && IPOP && !IPOP.par && IPOP.pop.contains(btn) ? IPOP : null;   // Т231 (Chris 27.11 20:2x): ⓘ в отворен балон („Тренировки“, „График“) — балонът на ⓘ застава върху него; затваряне → обратно в него
     if (btn.id === "brandBtn") nflSeen("victus");   // Т144д
@@ -10859,13 +10923,13 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   //   като смените) и полето за часа (.fpkt.tpin — натискане → нашият часовник, както при храните). Само ДНЕС: до края на деня се включва,
   //   изключва и часът се сменя; всяко пипване се пише веднага (като „График“): вкл. → set_train_day(днес, часът в полето) · изкл. →
   //   set_train_day(днес, null) — денят не е тренировъчен · нов час („Готово“ на часовника) → set_train_day(днес, часът) — и включва, ако е
-  //   бил изключен (като будилника: часът е за тренировката). Треньорът (?c=) — coach_set_train_day(клиентът, днес, часът | null).
+  //   бил изключен (като будилника: часът е за тренировката). Треньорът (?c=) — само вижда (Т242 етап 4; беше coach_set_train_day).
   //   Без дните (Вчера · Днес · Утре …), без „Запиши“ / „Махни“ (Е3 — отпаднаха). Балонът остава отворен след записа (часът е до бутона);
   //   затваря се с ✕, докосване извън, Esc, „назад“. Грешка → изборът се връща, „Неуспешно. Опитай пак.“ (като „График“). Часът, докато
   //   днес няма тренировка — на последната тренировка преди днес, иначе сегашният (като „Сега“ на часовника).
   var TRD = {}, TR = { busy: false, err: false, tm: "", q: null };   // тренировките по дни {"ГГГГ-ММ-ДД": "ЧЧ:ММ"} (get_day_types.train_days — за всеки); TR.tm — часът в полето; TR.q — нов час, докато върви записът
   function trOn() { return true; }   // Т230 (Chris 27.11 19:02) „нека всички имат бутон тренировка от самото начало, откачете го от кухнята“ (DEC-0135 → DEC-0058): за всеки клиент с лог от ден 1 — 21-те дни, свободният лог, режимът, кухнята; без флаг (беше: KIT.on && KIT.loaded)
-  function trWho() { return COACH && !SELF_W ? "coach" : CAN_WRITE ? "client" : ""; }
+  function trWho() { return CAN_WRITE ? "client" : ""; }   // Т242 етап 4 (DEC-0174, Chris 01.12 11:16 „строго индивидуално“): отбелязва само човекът (и треньорът на своя акаунт — по токена); ?c= и огледалото — бледо, без натискане
   function trTxt(t) { return t ? "Тренировка " + t : "Тренировка"; }
   function trBtnHtml() {
     if (!trOn()) return "";
@@ -10929,7 +10993,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (tm) { TRD[day] = tm; TR.tm = tm; } else delete TRD[day];
     TR.busy = true; TR.err = false; trPopSync();
     var q;
-    try { q = w === "coach" ? sb.rpc("coach_set_train_day", { p_client_id: COACH_CID, p_date: day, p_time: tm || null }) : wr("set_train_day", { p_token: token, p_date: day, p_time: tm || null }); } catch (x) { q = Promise.reject(x); }
+    try { q = wr("set_train_day", { p_token: token, p_date: day, p_time: tm || null }); } catch (x) { q = Promise.reject(x); }   // Т242 етап 4: без coach_set_train_day (треньорът не отбелязва)
     safe(Promise.resolve(q)).then(function (r) {
       var nx = TR.q; TR.busy = false; TR.q = null;
       if (!r || r.error || r.data !== true) { if (prev) TRD[day] = prev; else delete TRD[day]; TR.tm = ptm; TR.err = true; trPopSync(); trRender(); return; }
@@ -11830,9 +11894,75 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       var tr = d.train_days && typeof d.train_days === "object" && !Array.isArray(d.train_days) ? d.train_days : {};   // Т199 Е3: тренировките — за всеки (не зависят от on)
       TRD = {}; Object.keys(tr).forEach(function (k) { var v = String(tr[k] == null ? "" : tr[k]).slice(0, 5); if (/^\d{4}-\d{2}-\d{2}$/.test(k) && /^\d{2}:\d{2}$/.test(v)) TRD[k] = v; });
       var lb = d.on === true ? (Array.isArray(d.labels) ? d.labels : []).filter(function (x) { return typeof x === "string" && x.trim(); }) : [];
-      if (lb.length) { DT.on = true; DT.labels = lb; DT.days = d.days && typeof d.days === "object" && !Array.isArray(d.days) ? d.days : {}; }
-      if (!lb.length && !Object.keys(TRD).length) return;   // нито смени, нито тренировки — както досега
-      dtRender(); trRender(); calcRefresh(); refreshMealMarks();   // историята — с типа до датата; Т128: „Нощна“ вчера → и „Изядох“ (денят на храната)
+      var was = DT.on || CY.on;   // Т242 етап 4: смените идват сами от формата (и си отиват) — решава сървърът; + „Цикъл“ (mens_on, mens_days)
+      DT.on = lb.length > 0; DT.labels = lb; DT.days = DT.on && d.days && typeof d.days === "object" && !Array.isArray(d.days) ? d.days : {};
+      CY.on = d.mens_on === true; CY.days = {};
+      (Array.isArray(d.mens_days) ? d.mens_days : []).forEach(function (k) { k = String(k).slice(0, 10); if (/^\d{4}-\d{2}-\d{2}$/.test(k)) CY.days[k] = true; });
+      if (!DT.on && !CY.on && !was && !Object.keys(TRD).length) return;   // нито смени, нито цикъл, нито тренировки — както досега
+      dtRender(); cyRender(); trRender(); calcRefresh(); refreshMealMarks();   // историята — с типа до датата; Т128: „Нощна“ вчера → и „Изядох“ (денят на храната)
+    });
+  }
+  // ════════ Т242 етап 4 (DEC-0174, DEC-0190): „ЦИКЪЛ“ — жена над 14 години (решава сървърът: mens_on), до тренировката ════════
+  //   Балонът — като „Тренировки“ (механизмът на ⓘ): „Вчера“ · „Днес“ — всеки вкл. / изкл. (set_day_mark … 'mens'); всяко пипване се пише
+  //   веднага, балонът остава отворен; грешка → изборът се връща, „Неуспешно. Опитай пак.“. Отбелязва само човекът: треньорът (?c=) и
+  //   огледалото — надписът се вижда, бледо, без натискане. Моделът чете отметките (client_day_mark → _mc_days).
+  var CY = { on: false, days: {}, busy: false, err: false };
+  function cyWho() { return CAN_WRITE ? "client" : ""; }
+  function cyBtnHtml() {
+    if (!CY.on) return "";
+    var on = !!CY.days[todayStr()], w = cyWho();
+    return '<button type="button" class="lm dtb cyb' + (on ? " on" : "") + (w ? "" : " ro") + '" id="cyBtn"' + (w ? ' data-info="cyday" aria-haspopup="dialog" aria-expanded="false" aria-controls="infoPop"' : ' disabled aria-disabled="true"') + ">Цикъл</button>";
+  }
+  function cyRender() {
+    var box = document.getElementById("cyBox"); if (!box) return;
+    if (!CY.on) { box.innerHTML = ""; return; }
+    var b = document.getElementById("cyBtn"); if (!b) { box.innerHTML = cyBtnHtml(); return; }
+    b.classList.toggle("on", !!CY.days[todayStr()]);
+  }
+  function cyPopHtml() {
+    var t = todayStr(), y = dayPlus(t, -1);
+    return '<div class="dtc">' + [[y, "Вчера"], [t, "Днес"]].map(function (x) { var on = !!CY.days[x[0]]; return '<button type="button" class="dtchip' + (on ? " on" : "") + '" data-cy="' + x[0] + '" aria-pressed="' + on + '">' + x[1] + "</button>"; }).join("") + "</div>"
+      + (CY.err ? '<div class="ok show err dte">Неуспешно. Опитай пак.</div>' : "");
+  }
+  function cyPopSync() {
+    var p = IPOP && IPOP.pop.classList.contains("cypop") ? IPOP.pop : null; if (!p) return;
+    Array.prototype.forEach.call(p.querySelectorAll(".dtchip[data-cy]"), function (b) { var on = !!CY.days[b.getAttribute("data-cy")]; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+    var e = p.querySelector(".dte");
+    if (CY.err && !e) p.insertAdjacentHTML("beforeend", '<div class="ok show err dte">Неуспешно. Опитай пак.</div>');
+    else if (!CY.err && e) e.parentNode.removeChild(e);
+  }
+  function cyOpen(btn) {   // = trOpen
+    var same = !!IPOP && (IPOP.btn === btn || (!!IPOP.par && IPOP.par.btn === btn));
+    infoClose(false, false, !same);
+    if (same || !CY.on || !cyWho()) return;
+    CY.err = false;
+    var pop = document.createElement("div");
+    pop.className = "ipop dtpop cypop lay"; pop.id = "infoPop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "Цикъл"); pop.setAttribute("data-info", "cyday"); pop.tabIndex = -1;
+    pop.innerHTML = '<div class="iph"><b class="ipht">Цикъл' + infoBtn("cy_info") + '</b><button type="button" class="ipx" aria-label="Затвори">' + ic("close") + "</button></div>" + cyPopHtml();
+    document.body.appendChild(pop);
+    IPOP = { btn: btn, pop: pop, sync: cyPopSync };
+    btn.setAttribute("aria-expanded", "true");
+    infoPlace(); window.addEventListener("resize", infoPlace);
+    popFit(pop);
+    ipPush();
+    pop.querySelector(".ipx").addEventListener("click", function () { infoClose(true); });
+    pop.addEventListener("click", function (e) {   // вкл. ↔ изкл. на деня
+      var b = e.target.closest && e.target.closest(".dtchip[data-cy]");
+      if (!b || CY.busy) return;
+      var d = b.getAttribute("data-cy"); cySet(d, !CY.days[d]);
+    });
+    try { pop.focus({ preventScroll: true }); } catch (x) {}
+  }
+  function cySet(day, on) {   // изборът се вижда веднага; грешка → връща се, балонът остава
+    if (!cyWho() || CY.busy) return;
+    var prev = !!CY.days[day];
+    if (on) CY.days[day] = true; else delete CY.days[day];
+    CY.busy = true; CY.err = false; cyPopSync(); cyRender();
+    var q; try { q = wr("set_day_mark", { p_token: token, p_day: day, p_kind: "mens", p_on: on }); } catch (x) { q = Promise.reject(x); }
+    safe(Promise.resolve(q)).then(function (r) {
+      CY.busy = false;
+      if (!r || r.error || r.data !== true) { if (prev) CY.days[day] = true; else delete CY.days[day]; CY.err = true; }
+      cyPopSync(); cyRender();
     });
   }
   function dtBtnHtml() {
@@ -12364,6 +12494,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   window.__app.t238 = function () { return { on: document.documentElement.classList.contains("vu"), key: vuKey() }; };   // Т238: ключът на вида
   window.__app.t238old = function () { VU.off = true; vuKey(); if (P.merki && P.merki.querySelector(".mnew")) renderMerki(); };   // Т238: старият вид на своя акаунт — само за старите тестове (vu=0)
   window.__app.t236 = function () { return { on: ldNew(), x: LDN.x, bk: LD.bk }; };
+  window.__app.t242e4 = function () { return { dt: DT.on, labels: DT.labels.slice(), cy: CY.on, cyd: Object.keys(CY.days).sort(), cyw: cyWho(), trw: trWho() }; };   // Т242 етап 4
   window.__app.t242mp = function () { var d = mpGet(); return { id: d ? d.id : null, st: MP.st, busy: MP.busy, err: MP.err, done: MP.done }; };   // Т242 етап 3
   window.__app.t242 = function () { return { st: MC_ST, ok: mcOk(), x: LDN.x, bk: LD.bk, dt: DT_ASKED }; };   // Т242 етап 2   // Т236: ключът, лицето отворено, гърбът
   window.__app.t236old = function () { LDN.off = true; LD.bk = false; delete INFO.ld_nday; delete INFO.ld_nweek; var c = P.hrana && P.hrana.querySelector(":scope > .card.ldday"); if (c) c.__h = null; if (P.hrana) lgDaySync(); };   // Т236: само тестовете — старите тестове на своя акаунт (ldn=0) виждат старата карта
