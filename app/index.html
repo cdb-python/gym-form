@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.102.2">
+<meta name="version" content="v1.103.0">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -1028,6 +1028,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .tp .tpb:disabled { opacity: 0.55; cursor: not-allowed; }
   .tp .tpk:focus, .tp .tpb:focus { outline: none; }
   .tp .tpk:focus-visible, .tp .tpb:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+  .tp.tpcal .tph .tpd { display: inline-flex; align-items: center; justify-content: center; }   /* Т244: календарът на „Цикъл“ — шапката ДД.ММ (видът на часовника; само показва) */
   /* Т94: КУХНЯТА — сегменти, търсачка, чипове, списъкът (П · В · М · ккал в колони — цифра под цифра), балонът на храната */
   .kseg { display: flex; gap: 4px; margin: 0 0 10px; padding: 4px; background: var(--soft2); border-radius: 12px; }
   .kseg button { flex: 1 1 0; min-width: 0; height: 36px; margin: 0; padding: 0 6px; border: 0; border-radius: var(--vu-r8, 9px); background: none; color: var(--accent-dark); font-family: inherit; font-size: var(--vu-f155, 15px); font-weight: var(--vu-w6, 700); cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -3295,8 +3296,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       "Тук отбелязваш, че днес тренираш, и в колко часа. Отбелязва се само днешният ден — до края му можеш да премахнеш тренировката или да смениш часа.",
       "Тренировката застава в лога на своя час, между храненията. Така се вижда какво си ял преди и след нея — важно за часовете на хранене и за белтъка около тренировката.",
       "За тренировката не се добавят калории: нуждата ти се мери от храната и теглото и вече включва движението."] },
-    cy_info: { t: "Цикъл", b: [   // Т242 етап 4 — ЧЕРНОВА на асистентката, за одобрение от Chris (approve.py: cy_info)
-      "Тук се отбелязват дните на цикъла — днешният или вчерашният. В тези дни тялото задържа малко вода и теглото може да се покачи, без това да идва от храната.",
+    cy_info: { t: "Цикъл", b: [   // Т244 (DEC-0204, Chris 22:10): първият абзац — редакцията на Chris дословно; вторият — както беше (approve.py: info-cy при качването)
+      "Тук се отбелязват началото и краят на цикъла: първият ден — с „Начало“, последният — с „Край“, всеки с датата от календара. Може и няколко дни по-късно. Ако „Край“ не бъде отбелязан, цикълът се затваря сам след 7 дни. В тези дни тялото задържа малко повече вода и теглото може да се покачи, без това да идва от храната.",
       "Така сметката знае откъде е покачването и не бърза да сменя целта."] },
     dt_info: { t: "График", b: [
       "Тук отбелязваш каква смяна работиш днес. Така храненията се четат по твоя ден, а не по часовника: след нощна смяна храната до 10:00 сутринта влиза в деня на смяната. Отбелязва се само днешният ден."] },
@@ -3577,7 +3578,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   var D = { name: "", content: [], log: [] };
   var ARCH = [];   // Т111: секция 'arch' — видимият архив (отделно от D.content: не е съдържание за START, „ново“, видяно, въпросници)     // get_client_diary
   var F = { entries: [] };                         // get_food_log (log_mode от form3L тук не се ползва)
-  var DT = { on: false, labels: [], days: {}, busy: null, err: null };   // Т107/Т109: типът на деня (смени) — get_day_types / coach_get_day_types
+  var DT = { on: false, labels: [], days: {}, busy: null, err: null, late: false };   // Т244: late — при треньора: цикълът е отбелязан късно (coach_get_day_types → mens_late)   // Т107/Т109: типът на деня (смени) — get_day_types / coach_get_day_types
   var CALC = null;                                 // Т105: сметката на нощния скрипт по записи {<id>: {k,p,c,f,u}}; null → няма я (реалните клиенти, VIEW_AS, без RPC) — както досега
   var A = { cards: [], ogl: null };                // get_analysis (Т145: ogl — данните за огледа)
   var START = false;                               // ден 1: още няма нито една карта (освен въпросници) → „Първи стъпки"
@@ -7522,6 +7523,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       return;
     }
     if (TP && TP.pop.contains(e.target)) return;   // Т199 Е3: часовникът на балона „Тренировки“ — не е „извън“
+    if (CC && CC.pop.contains(e.target)) return;   // Т244: календарът на балона „Цикъл“ — също
     infoClose();
   }, true);
   document.addEventListener("keydown", function (e) { if (IPOP && !ipUnderVp() && e.key === "Escape") { e.preventDefault(); infoClose(true); } });   // Т234 (Chris 28.11 07:43–08:41): страницата отгоре — Esc е за нея
@@ -10385,8 +10387,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (mcN(c.fat_habit)) kv("мазнините", "навикът " + R(Number(c.fat_habit) * 100) + " %");
     var h = '<div class="ln-blk ln-coach"><div class="ln-bt">Вътрешната сметка <small>само треньорът</small></div><dl class="ln-kv">' + rows.join("") + "</dl>";
     var dc = Array.isArray(M.decisions) ? M.decisions : [];
-    if (dc.length) h += '<div class="ln-bt ln-bt2">Решенията <small>последните ' + dc.length + "</small></div>" + '<div class="ln-dec">' + dc.map(function (d) {
-      return '<div class="ln-dr"><span class="ln-dd">' + esc(ldnDm(String(d.day || "").slice(0, 10))) + "</span><b>" + esc(d.code || "") + '</b><span class="ln-dw">' + esc((d.why || "") + mpMark(d)) + "</span></div>";   // Т242 етап 3: + решението на треньора
+    if (dc.length) h += '<div class="ln-bt ln-bt2">Решенията <small>последните ' + dc.length + "</small></div>" + '<div class="ln-dec">' + dc.map(function (d, i) {
+      return '<div class="ln-dr"><span class="ln-dd">' + esc(ldnDm(String(d.day || "").slice(0, 10))) + "</span><b>" + esc(d.code || "") + '</b><span class="ln-dw">' + esc((d.why || "") + mpMark(d) + (!i && DT.late ? " · " + CY_LATE : "")) + "</span></div>";   // Т244: бележката — при най-новото   // Т242 етап 3: + решението на треньора
     }).join("") + "</div>";
     return h + "</div>";
   }
@@ -10413,6 +10415,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       var p = d.prop, R = Math.round, g = MC.guard || {}, t = MC.target && Number(MC.target.kcal) > 0 ? mcT(MC) : null, sg = [], dis = MP.busy ? " disabled" : "";
       var nw = { p: Number(p.p), c: Number(p.c), f: Number(p.f) }; nw.kc = ftKc(p);   // Т243: ккал на предложението (котвата на модела); без тях — по храните
       var note = String(p.note || "").split(" · ").filter(function (x) { return x && !/^под \d+ — сигнал за преглед$/.test(x); }).join(" · ");   // „под N …“ — го казва знакът
+      if (DT.late) note = (note ? note + " · " : "") + CY_LATE;   // Т244 (DEC-0204): цикълът е отбелязан късно — предложението е сметнато без тези дни
       if (p.review) sg.push("под " + fmtInt(mcN(g.floor) ? Number(g.floor) : 1400) + " — прегледай");
       if (p.ask) sg.push("ИТМ при желаното 18,5–20 — само с твоето одобрение");
       h = '<div class="ln-blk"><p class="mp-w"><b>' + esc(d.code || "") + "</b> · " + esc(ldnDm(String(d.day || "").slice(0, 10))) + (d.why ? " · " + esc(d.why) : "") + "</p>"
@@ -11906,18 +11909,33 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       var lb = d.on === true ? (Array.isArray(d.labels) ? d.labels : []).filter(function (x) { return typeof x === "string" && x.trim(); }) : [];
       var was = DT.on || CY.on;   // Т242 етап 4: смените идват сами от формата (и си отиват) — решава сървърът; + „Цикъл“ (mens_on, mens_days)
       DT.on = lb.length > 0; DT.labels = lb; DT.days = DT.on && d.days && typeof d.days === "object" && !Array.isArray(d.days) ? d.days : {};
-      CY.on = d.mens_on === true; CY.days = {};
+      CY.on = d.mens_on === true; CY.days = {}; DT.late = !!COACH && d.mens_late === true;   // Т244: mens_late — само coach_get_day_types
       (Array.isArray(d.mens_days) ? d.mens_days : []).forEach(function (k) { k = String(k).slice(0, 10); if (/^\d{4}-\d{2}-\d{2}$/.test(k)) CY.days[k] = true; });
       if (!DT.on && !CY.on && !was && !Object.keys(TRD).length) return;   // нито смени, нито цикъл, нито тренировки — както досега
       dtRender(); cyRender(); trRender(); calcRefresh(); refreshMealMarks();   // историята — с типа до датата; Т128: „Нощна“ вчера → и „Изядох“ (денят на храната)
+      if (!CC) cyPopSync();   // Т244: балонът „Цикъл“ (ако е отворен) — по данните
+      if (COACH) { mpSync(); lgDaySync(); }   // Т244: бележката „цикълът е отбелязан късно“ — в „Предложение“ и в „Решенията“
     });
   }
-  // ════════ Т242 етап 4 (DEC-0174, DEC-0190): „ЦИКЪЛ“ — жена над 14 години (решава сървърът: mens_on), до тренировката ════════
-  //   Балонът — като „Тренировки“ (механизмът на ⓘ): „Вчера“ · „Днес“ — всеки вкл. / изкл. (set_day_mark … 'mens'); всяко пипване се пише
-  //   веднага, балонът остава отворен; грешка → изборът се връща, „Неуспешно. Опитай пак.“. Отбелязва само човекът: треньорът (?c=) и
-  //   огледалото — надписът се вижда, бледо, без натискане. Моделът чете отметките (client_day_mark → _mc_days).
+  // ════════ Т244 (DEC-0202, DEC-0204; Chris 20:38–20:42, 22:10): „ЦИКЪЛ“ — „НАЧАЛО“ И „КРАЙ“ С КАЛЕНДАРА (беше „Вчера“ / „Днес“, Т242 етап 4) ════════
+  //   Бутонът — жена над 14 години без менопауза (решава сървърът: mens_on), до тренировката. Балонът — като „Тренировки“ (механизмът на ⓘ):
+  //   „Начало“ · „Край“ (с датата, щом я има) — всяко отваря календара: видът на часовника в лога (.tp — шапката ДД.ММ, лицето, долните бутони;
+  //   светло и тъмно — същите правила), избор с докосване или плъзгане, стрелките. „Начало“ — днес по подразбиране, назад до 10 дни, без бъдещи;
+  //   „Край“ — от началото до днес (най-много 10 дни след началото). Записът — set_cycle(p_token, p_start, p_end): дните от началото до края —
+  //   без „Край“ началото + 6 (затваря се сам след 7 дни) — в client_day_mark 'mens' (изворът на модела, без промяна). Поправка — пак натискане
+  //   и друга дата; „Махни“ — при „Начало“ целият цикъл, при „Край“ — краят (пак сам след 7 дни). Цикълът в балона — последната поредица
+  //   отбелязани дни, започнала до 10 дни назад (cyRun; същото правило — и в set_cycle). Грешка → изборът се връща, „Неуспешно. Опитай пак.“
+  //   Отбелязва само човекът: треньорът (?c=) и огледалото — надписът се вижда, бледо, без натискане. При треньора — бележка, ако цикълът е
+  //   отбелязан късно (дни, които моделът вече е ползвал): mens_late (coach_get_day_types) → „Предложение“ и „Решенията“ (CY_LATE).
   var CY = { on: false, days: {}, busy: false, err: false };
+  var CY_LATE = "цикълът е отбелязан късно — отчита се от следващата сметка";   // DEC-0204 (Chris 22:10) — дословно
   function cyWho() { return CAN_WRITE ? "client" : ""; }
+  function cyRun() {   // текущият цикъл → { s, e } | null: последната поредица отбелязани дни, започнала до 10 дни назад (не в бъдещето)
+    var t = todayStr(), ks = Object.keys(CY.days).sort(); if (!ks.length) return null;
+    var e = ks[ks.length - 1], s = e;
+    while (CY.days[dayPlus(s, -1)]) s = dayPlus(s, -1);
+    return s >= dayPlus(t, -10) && s <= t ? { s: s, e: e } : null;
+  }
   function cyBtnHtml() {
     if (!CY.on) return "";
     var on = !!CY.days[todayStr()], w = cyWho();
@@ -11929,14 +11947,15 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var b = document.getElementById("cyBtn"); if (!b) { box.innerHTML = cyBtnHtml(); return; }
     b.classList.toggle("on", !!CY.days[todayStr()]);
   }
-  function cyPopHtml() {
-    var t = todayStr(), y = dayPlus(t, -1);
-    return '<div class="dtc">' + [[y, "Вчера"], [t, "Днес"]].map(function (x) { var on = !!CY.days[x[0]]; return '<button type="button" class="dtchip' + (on ? " on" : "") + '" data-cy="' + x[0] + '" aria-pressed="' + on + '">' + x[1] + "</button>"; }).join("") + "</div>"
-      + (CY.err ? '<div class="ok show err dte">Неуспешно. Опитай пак.</div>' : "");
+  function cyChips() {   // „Начало“ · „Край“ — с датата, щом я има; краят — щом е днес или по-рано (бъдещият — още не е отбелязан: затваря се сам)
+    var r = cyRun(), t = todayStr(), ed = r && r.e <= t ? r.e : null;
+    function chip(k, lab, d, dis) { return '<button type="button" class="dtchip' + (d ? " on" : "") + '" data-cy="' + k + '" aria-pressed="' + !!d + '" aria-haspopup="dialog" aria-expanded="false"' + (dis ? " disabled" : "") + ">" + lab + (d ? " · " + esc(ldnDm(d)) : "") + "</button>"; }
+    return chip("s", "Начало", r ? r.s : null, false) + chip("e", "Край", ed, !r);
   }
+  function cyPopHtml() { return '<div class="dtc">' + cyChips() + "</div>" + (CY.err ? '<div class="ok show err dte">Неуспешно. Опитай пак.</div>' : ""); }
   function cyPopSync() {
     var p = IPOP && IPOP.pop.classList.contains("cypop") ? IPOP.pop : null; if (!p) return;
-    Array.prototype.forEach.call(p.querySelectorAll(".dtchip[data-cy]"), function (b) { var on = !!CY.days[b.getAttribute("data-cy")]; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+    var c = p.querySelector(".dtc"), h = cyChips(); if (c && c.innerHTML !== h) c.innerHTML = h;
     var e = p.querySelector(".dte");
     if (CY.err && !e) p.insertAdjacentHTML("beforeend", '<div class="ok show err dte">Неуспешно. Опитай пак.</div>');
     else if (!CY.err && e) e.parentNode.removeChild(e);
@@ -11956,25 +11975,141 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     popFit(pop);
     ipPush();
     pop.querySelector(".ipx").addEventListener("click", function () { infoClose(true); });
-    pop.addEventListener("click", function (e) {   // вкл. ↔ изкл. на деня
+    pop.addEventListener("click", function (e) {   // „Начало“ / „Край“ → календарът
       var b = e.target.closest && e.target.closest(".dtchip[data-cy]");
-      if (!b || CY.busy) return;
-      var d = b.getAttribute("data-cy"); cySet(d, !CY.days[d]);
+      if (!b || b.disabled || CY.busy) return;
+      ccOpen(b, b.getAttribute("data-cy"));
     });
     try { pop.focus({ preventScroll: true }); } catch (x) {}
   }
-  function cySet(day, on) {   // изборът се вижда веднага; грешка → връща се, балонът остава
+  // ── календарът (Т244, DEC-0202 — „хубав наш календар в стил на часовника ни“): .tp — шапката (ДД.ММ), лицето (седмиците от понеделник;
+  //   изборът — кръгчето на часовника; дните извън границите — бледи, не се избират), кошчето „Махни“ (при поправка; мястото на ⌨) · „Отказ“ · „Днес“ · „Готово“.
+  //   Отваря се върху балона (както часовникът от балон); докосване извън / Esc / „Отказ“ → без промяна.
+  var CC = null;   // { btn, pop, k: "s" | "e", sel, lo, hi, d0 (понеделникът горе вляво), n (седмиците), drag, over, L }
+  var CC_W = 280, CC_H = 26, CC_R = 40;   // лицето: 7 колони × 40; редът с дните от седмицата — 26; седмица — 40
+  function ccRange(k) {   // → [lo, hi] — кои дни може да се изберат
+    var t = todayStr(), r = cyRun();
+    if (k === "e" && r) { var h = dayPlus(r.s, 10); return [r.s, h < t ? h : t]; }
+    return [dayPlus(t, -10), t];
+  }
+  function ccWd(d) { return (new Date(d + "T12:00:00Z").getUTCDay() + 6) % 7; }   // 0 — понеделник
+  function ccSvg() {
+    var VH = CC_H + CC.n * CC_R + 8, s = '<rect class="tpface" x="0.5" y="0.5" width="' + (CC_W - 1) + '" height="' + (VH - 1) + '" rx="16"></rect>';
+    ["П", "В", "С", "Ч", "П", "С", "Н"].forEach(function (w, j) { s += '<text class="in" x="' + (j * 40 + 20) + '" y="' + (CC_H / 2 + 4) + '">' + w + "</text>"; });
+    for (var i = 0; i < CC.n * 7; i++) {
+      var d = dayPlus(CC.d0, i), x = (i % 7) * 40 + 20, y = CC_H + Math.floor(i / 7) * CC_R + CC_R / 2 + 2, ok = d >= CC.lo && d <= CC.hi, on = d === CC.sel;
+      if (on) s += '<circle class="tpknob" cx="' + x + '" cy="' + y + '" r="17"></circle>';
+      s += '<text x="' + x + '" y="' + y + '"' + (on ? ' class="sel"' : ok ? "" : ' class="in"') + ' data-d="' + d + '">' + (+d.slice(8, 10)) + "</text>";
+    }
+    return s;
+  }
+  function ccRender() {
+    var pop = CC.pop, dl = pop.querySelector(".tpdial"), D = Math.round(Math.max(200, Math.min(pop.clientWidth - 24, 320))), VH = CC_H + CC.n * CC_R + 8, t = todayStr();
+    pop.querySelector(".tph").innerHTML = '<span class="tpd on">' + CC.sel.slice(8, 10) + '</span><span class="tpc">.</span><span class="tpd">' + CC.sel.slice(5, 7) + "</span>";
+    dl.setAttribute("viewBox", "0 0 " + CC_W + " " + VH); dl.setAttribute("width", D); dl.setAttribute("height", Math.round(D * VH / CC_W));
+    dl.innerHTML = ccSvg();
+    pop.querySelector(".tpnow").disabled = !(t >= CC.lo && t <= CC.hi);
+  }
+  function ccPlace() {
+    if (!CC) return;
+    var b = CC.btn;
+    if (!b.isConnected || !b.getClientRects().length) { ccClose(); return; }
+    layPlace(CC.pop, { ref: b, over: CC.over, y: b.getBoundingClientRect().bottom });
+  }
+  function ccResize() { ccPlace(); if (CC) ccRender(); }
+  function ccOpen(btn, k) {
+    ccClose();
+    var r = cyRun(), t = todayStr(), lr = ccRange(k), sel = k === "s" ? (r ? r.s : t) : (r && r.e <= t ? r.e : t), del = k === "s" ? !!r : !!r && r.e <= t;
+    if (sel < lr[0] || sel > lr[1]) sel = lr[1];
+    var w0 = ccWd(lr[0]), n = Math.ceil((w0 + Math.round((Date.parse(lr[1]) - Date.parse(lr[0])) / 864e5) + 1) / 7);
+    var pop = document.createElement("div");
+    pop.className = "tp tpcal lay"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", k === "s" ? "Начало" : "Край"); pop.tabIndex = -1;
+    pop.innerHTML = '<div class="tph"></div><svg class="tpdial" viewBox="0 0 280 160" aria-hidden="true" focusable="false"></svg>'
+      + '<div class="tpf">' + (del ? '<button type="button" class="tpk tpdel" aria-label="Махни">' + ic("trash") + "</button>" : "") + '<button type="button" class="tpb tpno">Отказ</button><button type="button" class="tpb tpnow">Днес</button><button type="button" class="tpb tpok">Готово</button></div>';
+    document.body.appendChild(pop);
+    CC = { btn: btn, pop: pop, k: k, sel: sel, lo: lr[0], hi: lr[1], d0: dayPlus(lr[0], -w0), n: n, drag: false, over: layUnder(btn) };
+    var CQ = CC; CC.L = layerOpen({ k: "tpcal", st: { tpcal: 1 }, el: pop, close: function () { if (CC === CQ) ccClose(true); } });
+    btn.setAttribute("aria-expanded", "true");
+    ccPlace(); ccRender(); window.addEventListener("resize", ccResize);
+    layCover(pop, CC.over);
+    popFit(pop);
+    ccWire(pop);
+    try { pop.focus({ preventScroll: true }); } catch (x) {}
+  }
+  function ccClose(back) {
+    if (!CC) return;
+    var b = CC.btn, L = CC.L;
+    if (CC.pop.parentNode) CC.pop.parentNode.removeChild(CC.pop);
+    layUncover(CC.pop);
+    window.removeEventListener("resize", ccResize);
+    b.setAttribute("aria-expanded", "false"); CC = null;
+    layerDone(L);
+    if (!EAT && !IPOP) popUnfit();
+    if (back && b.isConnected) try { b.focus({ preventScroll: true }); } catch (x) {}
+  }
+  function ccPick(e) {
+    var dl = CC.pop.querySelector(".tpdial"), r = dl.getBoundingClientRect(), k = CC_W / r.width;
+    var c = Math.floor((e.clientX - r.left) * k / 40), w = Math.floor(((e.clientY - r.top) * k - CC_H) / CC_R);
+    if (c < 0 || c > 6 || w < 0 || w >= CC.n) return;
+    var d = dayPlus(CC.d0, w * 7 + c);
+    if (d < CC.lo || d > CC.hi || d === CC.sel) return;
+    CC.sel = d; ccRender();
+  }
+  function ccWire(pop) {
+    pop.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("button");
+      if (!b || !CC || b.disabled) return;
+      if (b.classList.contains("tpno")) ccClose(true);
+      else if (b.classList.contains("tpnow")) { CC.sel = todayStr(); ccRender(); }
+      else if (b.classList.contains("tpok")) ccDone(false);
+      else if (b.classList.contains("tpdel")) ccDone(true);
+    });
+    var dl = pop.querySelector(".tpdial");
+    dl.addEventListener("pointerdown", function (e) { if (!CC) return; e.preventDefault(); CC.drag = true; try { dl.setPointerCapture(e.pointerId); } catch (x) {} ccPick(e); });
+    dl.addEventListener("pointermove", function (e) { if (CC && CC.drag) { e.preventDefault(); ccPick(e); } });
+    dl.addEventListener("pointerup", function (e) { if (!CC || !CC.drag) return; CC.drag = false; ccPick(e); });
+    dl.addEventListener("pointercancel", function () { if (CC) CC.drag = false; });
+    pop.addEventListener("keydown", function (e) {   // стрелките — ден / седмица; Enter — „Готово“
+      if (!CC) return;
+      var m = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      if (m) { e.preventDefault(); var d = dayPlus(CC.sel, m); if (d >= CC.lo && d <= CC.hi) { CC.sel = d; ccRender(); } }
+      else if (e.key === "Enter" && !(e.target.closest && e.target.closest("button"))) { e.preventDefault(); ccDone(false); }
+    });
+  }
+  function ccDone(del) {   // „Готово“ / „Махни“ → set_cycle
+    if (!CC || CY.busy) return;
+    var k = CC.k, sel = CC.sel, r = cyRun(), t = todayStr(), s, e;
+    ccClose(true);
+    if (k === "s") {
+      if (del) { s = null; e = null; }
+      else { s = sel; e = r && r.e <= t && r.e >= sel && r.e <= dayPlus(sel, 10) ? r.e : null; }   // отбелязаният край остава, щом още е в границите; иначе — сам след 7 дни
+    } else {
+      if (!r) return;
+      s = r.s; e = del ? null : sel;
+    }
+    if (r && s === r.s && (e || dayPlus(s, 6)) === r.e) return;   // нищо не се сменя
+    if (!r && !s) return;
+    cySave(s, e);
+  }
+  function cySave(s, e) {   // изборът се вижда веднага; грешка → връща се, балонът остава
     if (!cyWho() || CY.busy) return;
-    var prev = !!CY.days[day];
-    if (on) CY.days[day] = true; else delete CY.days[day];
+    var prev = Object.assign({}, CY.days), r = cyRun(), d;
+    if (r) for (d = r.s; d <= r.e; d = dayPlus(d, 1)) delete CY.days[d];
+    if (s) for (d = s; d <= (e || dayPlus(s, 6)); d = dayPlus(d, 1)) CY.days[d] = true;
     CY.busy = true; CY.err = false; cyPopSync(); cyRender();
-    var q; try { q = wr("set_day_mark", { p_token: token, p_day: day, p_kind: "mens", p_on: on }); } catch (x) { q = Promise.reject(x); }
-    safe(Promise.resolve(q)).then(function (r) {
+    var q; try { q = wr("set_cycle", { p_token: token, p_start: s, p_end: e }); } catch (x) { q = Promise.reject(x); }
+    safe(Promise.resolve(q)).then(function (res) {
       CY.busy = false;
-      if (!r || r.error || r.data !== true) { if (prev) CY.days[day] = true; else delete CY.days[day]; CY.err = true; }
+      if (!res || res.error || res.data !== true) { CY.days = prev; CY.err = true; }
       cyPopSync(); cyRender();
     });
   }
+  document.addEventListener("click", function (e) {   // календарът: докосване извън → без промяна (както часовникът); по своя бутон — само затваря
+    if (!CC || CC.pop.contains(e.target)) return;
+    var b = CC.btn; ccClose(false);
+    if (b.contains(e.target)) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
+  document.addEventListener("keydown", function (e) { if (CC && e.key === "Escape") { e.preventDefault(); e.stopPropagation(); ccClose(true); } }, true);   // само календарът (балонът остава)
   function dtBtnHtml() {
     if (!DT.on) return "";
     var cur = DT.days[todayStr()] || null, ro = !CAN_WRITE;
@@ -12504,7 +12639,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   window.__app.t238 = function () { return { on: document.documentElement.classList.contains("vu"), key: vuKey() }; };   // Т238: ключът на вида
   window.__app.t238old = function () { VU.off = true; vuKey(); if (P.merki && P.merki.querySelector(".mnew")) renderMerki(); };   // Т238: старият вид на своя акаунт — само за старите тестове (vu=0)
   window.__app.t236 = function () { return { on: ldNew(), x: LDN.x, bk: LD.bk }; };
-  window.__app.t242e4 = function () { return { dt: DT.on, labels: DT.labels.slice(), cy: CY.on, cyd: Object.keys(CY.days).sort(), cyw: cyWho(), trw: trWho() }; };   // Т242 етап 4
+  window.__app.t242e4 = function () { return { dt: DT.on, labels: DT.labels.slice(), cy: CY.on, cyd: Object.keys(CY.days).sort(), cyw: cyWho(), trw: trWho(), cyr: cyRun(), late: DT.late, cc: CC ? { k: CC.k, sel: CC.sel, lo: CC.lo, hi: CC.hi, n: CC.n, d0: CC.d0 } : null }; };   // Т242 етап 4; Т244: + цикълът, бележката, календарът
   window.__app.t242mp = function () { var d = mpGet(); return { id: d ? d.id : null, st: MP.st, busy: MP.busy, err: MP.err, done: MP.done }; };   // Т242 етап 3
   window.__app.t242 = function () { return { st: MC_ST, ok: mcOk(), x: LDN.x, bk: LD.bk, dt: DT_ASKED }; };   // Т242 етап 2   // Т236: ключът, лицето отворено, гърбът
   window.__app.t236old = function () { LDN.off = true; LD.bk = false; delete INFO.ld_nday; delete INFO.ld_nweek; var c = P.hrana && P.hrana.querySelector(":scope > .card.ldday"); if (c) c.__h = null; if (P.hrana) lgDaySync(); };   // Т236: само тестовете — старите тестове на своя акаунт (ldn=0) виждат старата карта
