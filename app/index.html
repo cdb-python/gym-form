@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.102.1">
+<meta name="version" content="v1.102.2">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -10164,20 +10164,27 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   // ── т. 1, 9: целта за датата
   function ftHist() { return FT && Array.isArray(FT.hist) ? FT.hist : null; }
   function ftApproved(r) { return !COACH || !!r.ap; }   // клиентът получава само одобрените; треньорът — всички (+ ap); „Денят“ — като при клиента
+  function ftKc(o) {   // Т243 (DEC-0203): ккал на целта — едното мерило: котвата от сървъра (kcal / kc); без нея — по храните (4П + 4В + 9М) / 0,972 (В — без фибрите)
+    var k = Number(o && o.kcal) > 0 ? Number(o.kcal) : Number(o && o.kc) > 0 ? Number(o.kc) : 0;
+    if (k > 0) return Math.round(k);
+    var p = Number(o && o.p) || 0, c = Number(o && o.c) || 0, f = Number(o && o.f) || 0;
+    return Math.round((p * 4 + c * 4 + f * 9) / 0.972);
+  }
+  function ftPc(d) { var s = (Number(d.p) || 0) * 4 + (Number(d.c) || 0) * 4 + (Number(d.f) || 0) * 9; return function (x, k) { return Math.round(x * k * 100 / s); }; }   // Т243: % на макросите — по сбора им (4П + 4В + 9М), не по ккал на деня (котвата е с фибрите — иначе сборът е ~97 %)
   function ftFor(day) {   // → { day, meal, from, meals } | null; без историята (старата база) — текущата цел, както досега
     var h = ftHist();
     if (!h) return FT ? { day: FT.day, meal: FT.meal, from: null, meals: null } : null;
     var r = null;
     h.forEach(function (x) { if (ftApproved(x) && String(x.from).slice(0, 10) <= day && (!r || String(x.from) > String(r.from))) r = x; });
     if (!r) return null;
-    var n = Math.max(1, Number(r.meals) || 1), p = Number(r.p) || 0, c = Number(r.c) || 0, f = Number(r.f) || 0, kc = Math.round(p * 4 + c * 4 + f * 9);   // като _food_target_json
+    var n = Math.max(1, Number(r.meals) || 1), p = Number(r.p) || 0, c = Number(r.c) || 0, f = Number(r.f) || 0, kc = ftKc(r);   // като _food_target_json (Т243: 'kc' на реда = котвата; без него — по храните)
     return { day: { p: p, c: c, f: f, kc: kc }, meal: { p: kitR1(p / n), c: kitR1(c / n), f: kitR1(f / n), kc: Math.round(kc / n) }, from: String(r.from).slice(0, 10), meals: n };
   }
   function ftInfoSync() {   // ⓘ „Защо тези числа“: текстът от пробата + хронологията на целите (най-новата горе; сегашната — удебелено)
     var h = ftHist(), today = foodToday(), lines = [];
     if (h) {
       var ok = h.filter(ftApproved).slice().sort(function (a, b) { return String(a.from).localeCompare(String(b.from)); }), cur = ftFor(today);
-      function nums(r) { var p = Number(r.p) || 0, c = Number(r.c) || 0, f = Number(r.f) || 0; return fmtInt(p * 4 + c * 4 + f * 9) + " ккал · П " + Math.round(p) + " · В " + Math.round(c) + " · М " + Math.round(f); }
+      function nums(r) { var p = Number(r.p) || 0, c = Number(r.c) || 0, f = Number(r.f) || 0; return fmtInt(ftKc(r)) + " ккал · П " + Math.round(p) + " · В " + Math.round(c) + " · М " + Math.round(f); }
       function d1(k) { return fmtDate(new Date(Date.parse(k + "T12:00:00Z") - 864e5).toISOString().slice(0, 10)); }
       ok.forEach(function (r, i) {
         var fr = String(r.from).slice(0, 10), nx = ok[i + 1] ? String(ok[i + 1].from).slice(0, 10) : null, now = !!cur && cur.from === fr;
@@ -10199,7 +10206,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     function n0(x) { return String(Math.round(x)); }
     function n1(x) { return (Math.round(x * 10) / 10).toFixed(1).replace(".", ","); }
     function pmc(o, f) { return "П " + f(o.p) + " · В " + f(o.c) + " · М " + f(o.f); }
-    function pc(x, k) { return Math.round(x * k * 100 / d.kc); }
+    var pc = ftPc(d);   // Т243: % по сбора на макросите
     function row(l1, r1, l2, r2) { return '<div class="sumr"><span class="l1">' + l1 + '</span><span class="r1">' + r1 + '</span><span class="l2">' + l2 + '</span><span class="r2">' + r2 + "</span></div>"; }
     return '<div class="card panel ldday' + (LD.bk ? " ldbk" : "") + '" data-key="ld_day"><div class="ch"><span class="ttl">Денят</span>' + (t.from ? '<span class="sub">от ' + esc(fmtDate(t.from)) + "</span>" : "") + ldFlipBtn() + infoBtn("ld_day") + "</div>"
       + '<div class="ldsum">' + row("Целта", fmtInt(d.kc) + " ккал", "П " + pc(d.p, 4) + " % · В " + pc(d.c, 4) + " % · М " + pc(d.f, 9) + " %", pmc(d, n0))
@@ -10404,7 +10411,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (!d) h = '<p class="mp-ok">' + esc(MP.done) + "</p>";
     else {
       var p = d.prop, R = Math.round, g = MC.guard || {}, t = MC.target && Number(MC.target.kcal) > 0 ? mcT(MC) : null, sg = [], dis = MP.busy ? " disabled" : "";
-      var nw = { p: Number(p.p), c: Number(p.c), f: Number(p.f) }; nw.kc = nw.p * 4 + nw.c * 4 + nw.f * 9;
+      var nw = { p: Number(p.p), c: Number(p.c), f: Number(p.f) }; nw.kc = ftKc(p);   // Т243: ккал на предложението (котвата на модела); без тях — по храните
       var note = String(p.note || "").split(" · ").filter(function (x) { return x && !/^под \d+ — сигнал за преглед$/.test(x); }).join(" · ");   // „под N …“ — го казва знакът
       if (p.review) sg.push("под " + fmtInt(mcN(g.floor) ? Number(g.floor) : 1400) + " — прегледай");
       if (p.ask) sg.push("ИТМ при желаното 18,5–20 — само с твоето одобрение");
@@ -10530,7 +10537,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function ldnHistInto(pop) {   // ⓘ „Защо тези числа“ (ld_nday): „Целите“ — легендата + таблица (най-новата горе)
     var b = pop && pop.querySelector(".ipbody"), h = ftHist(); if (!b || !h || !h.length) return;
     var today = foodToday(), cur = ftFor(today), ok = h.filter(ftApproved).slice().sort(function (p, q) { return String(p.from).localeCompare(String(q.from)); }), rows = [], R = Math.round;
-    function tr(a, z, r, cls) { var p = Number(r.p) || 0, c = Number(r.c) || 0, f = Number(r.f) || 0; return "<tr" + (cls ? ' class="' + cls + '"' : "") + "><td>" + a + "</td><td>" + z + "</td><td>" + R(p) + "</td><td>" + R(c) + "</td><td>" + R(f) + '</td><td class="ln-k">' + fmtInt(p * 4 + c * 4 + f * 9) + "</td></tr>"; }
+    function tr(a, z, r, cls) { var p = Number(r.p) || 0, c = Number(r.c) || 0, f = Number(r.f) || 0; return "<tr" + (cls ? ' class="' + cls + '"' : "") + "><td>" + a + "</td><td>" + z + "</td><td>" + R(p) + "</td><td>" + R(c) + "</td><td>" + R(f) + '</td><td class="ln-k">' + fmtInt(ftKc(r)) + "</td></tr>"; }   // Т243: ккал — котвата
     ok.forEach(function (r, i) {
       var fr = String(r.from).slice(0, 10), nx = ok[i + 1], now = !!cur && cur.from === fr;
       rows.unshift(tr(ldnDm(fr), fr > today ? "(предстои)" : now || !nx ? "сега" : ldnDm(dayPlus(String(nx.from).slice(0, 10), -1)), r, now ? "ln-now" : ""));
@@ -11839,7 +11846,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   // заглавието на „Днес“ в строежа на ред от историята (Т105): ккал горе вдясно; % долу вляво, грамовете долу вдясно; + „ядене“ и „г/кг“
   function ftHeadHtml(d0, m0) {   // Т199 Е3: + целта за дата („Денят“); без нея — текущата (Т132)
     var d = d0 || FT.day, m = d0 ? m0 : FT.meal, w = lastWeight(), wk = w && Number(w.w) > 0 ? Number(w.w) : 0;
-    function pc(x, k) { return Math.round(x * k * 100 / d.kc); }
+    var pc = ftPc(d);   // Т243: % по сбора на макросите
     function g(r, o, f) { return '<span class="d-m d-p ' + r + '">П <b>' + f(o.p) + '</b></span><span class="d-m d-c ' + r + '">В <b>' + f(o.c) + '</b></span><span class="d-m d-f ' + r + '">М <b>' + f(o.f) + "</b></span>"; }
     function n0(x) { return String(Math.round(x)); }
     function n2(x) { return (x / wk).toFixed(2).replace(".", ","); }
