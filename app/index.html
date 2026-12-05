@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.105.1">
+<meta name="version" content="v1.105.2">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -116,7 +116,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   :where(html.vu) :where(b, strong, h1, h2, h3, h4, h5, h6, th) { font-weight: var(--vu-w6); }   /* дебелото на браузъра (700 / bolder) → 600; всеки стил в аппа е над това (тежест 0) */
   :where(html.vu) :where(button) { font-size: var(--vu-f14); }   /* размерът на браузъра за бутон (13,33 px) → 14; всеки стил в аппа е над това */
   :where(html.vu) :where(input, select, textarea) { font-size: var(--vu-ffield); }   /* полетата — 16 (iPhone не увеличава страницата); всеки стил в аппа е над това */
-  html.t247k .ded .drf input, html.t247k .ldmp textarea { font-size: 16px; }   /* Т247 Е1 (V-092): тези две бяха 15,5 px — айфон увеличава страницата при поле под 16 */
+  html.t247k .ded .drf input, html.t247k .ldmp textarea { font-size: 16px; }
+  html.t247k .card .body th, html.t247k .card .body td { word-break: normal; overflow-wrap: break-word; }   /* Т247 (Chris 13:08): датите и числата в табличките — цели („14.05.202 / 6“ — не); колоната расте до тях, текстът се пренася между думите */   /* Т247 Е1 (V-092): тези две бяха 15,5 px — айфон увеличава страницата при поле под 16 */
   html.vu svg text[font-size="8"], html.vu svg text[font-size="8.5"] { font-size: var(--vu-f11); }   /* надписите на графиката в „Мерки“ (8 / 8,5) → 11 */
   html.vu .inst ol b { white-space: nowrap; }   /* „Добави към началния екран“ (Android): при 14 px фразата почва на първия ред и се пренася — цялата минава на следващия ред (един ред, Т236) */
   :root {
