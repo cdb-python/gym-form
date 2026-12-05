@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.104.2">
+<meta name="version" content="v1.105.0">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -116,6 +116,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   :where(html.vu) :where(b, strong, h1, h2, h3, h4, h5, h6, th) { font-weight: var(--vu-w6); }   /* дебелото на браузъра (700 / bolder) → 600; всеки стил в аппа е над това (тежест 0) */
   :where(html.vu) :where(button) { font-size: var(--vu-f14); }   /* размерът на браузъра за бутон (13,33 px) → 14; всеки стил в аппа е над това */
   :where(html.vu) :where(input, select, textarea) { font-size: var(--vu-ffield); }   /* полетата — 16 (iPhone не увеличава страницата); всеки стил в аппа е над това */
+  html.mv .ded .drf input, html.mv .ldmp textarea { font-size: 16px; }   /* Т247 Е1 (V-092): тези две бяха 15,5 px — айфон увеличава страницата при поле под 16 */
   html.vu svg text[font-size="8"], html.vu svg text[font-size="8.5"] { font-size: var(--vu-f11); }   /* надписите на графиката в „Мерки“ (8 / 8,5) → 11 */
   html.vu .inst ol b { white-space: nowrap; }   /* „Добави към началния екран“ (Android): при 14 px фразата почва на първия ред и се пренася — цялата минава на следващия ред (един ред, Т236) */
   :root {
@@ -8174,8 +8175,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function srchDdPlace(S) {   // под реда с филтрите, върху съдържанието; височината — до лентата долу (и над клавиатурата)
     var d = S.sdd && document.getElementById(S.si.dd), row = d && d.parentNode.querySelector(".kfrow"); if (!d || !row) return;
     layPlace(d, { y: row.getBoundingClientRect().bottom });   // Т219: 6 px под реда с филтрите, на линиите на колоната
-    var kb = KB.on && KB.S === S, room = Math.floor(popLim().lim - d.getBoundingClientRect().top + (kb ? kbDy() : 0));   // Т201: клавиатурата — до нея (лентата е скрита), без 160 / 420
-    d.style.maxHeight = (kb ? Math.max(0, room) : Math.max(160, Math.min(420, room))) + "px";
+    var kb = KB.on && KB.S === S, st = !KB.on && !!KB.stay && KB.stay.S === S, room = Math.floor(popLim().lim - d.getBoundingClientRect().top + (kb ? kbDy() : 0));   // Т201: клавиатурата — до нея (лентата е скрита), без 160 / 420
+    d.style.maxHeight = (kb ? Math.max(0, room) : st ? Math.max(160, room) : Math.max(160, Math.min(420, room))) + "px";   // Т247 Е1 (V-062 v3): клавиатурата се прибра, човекът е още там — до долната лента
   }
   function srchDdOpen(S, on, keep) {
     if (!S || S.so.mode !== "dd" || !!S.sdd === !!on) return;
@@ -8197,6 +8198,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       if (d0 && d0.parentNode) d0.parentNode.removeChild(d0);
       if (S.sddR) { window.removeEventListener("resize", S.sddR); if (window.visualViewport) window.visualViewport.removeEventListener("resize", S.sddR); S.sddR = null; }
       var L = S.sddL; S.sddL = null; layerDone(L, false, !!keep);   // keep — записът в историята минава към балона за добавяне
+      if (KB.stay && KB.stay.S === S) mvExit();   // Т247 Е1: списъкът се затвори (избрано / затворено) — излизане: страницата се връща
     }
     if (inp) inp.setAttribute("aria-expanded", String(!!on));
   }
@@ -8271,7 +8273,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   //   часовникът на аппа, датата): докато е на фокус и клавиатурата е отворена — лентата долу скрита (body.kbopen, както търсачката); полето и
   //   бутонът му (KB_BTN: „Запиши“, „Изпрати“ …; ако двете се събират) — между ивицата под часовника и клавиатурата, с най-малкото превъртане
   //   (kbFit; превъртането от човека после — не се пипа); клавиатурата / фокусът си отиде → лентата обратно (kbOff). Търсачката — своето (горе).
-  var KB = { on: false, S: null, el: null, h0: 0, w0: -1, t: 0, q: 0 }, KB_DH = 120;
+  var KB = { on: false, S: null, el: null, h0: 0, w0: -1, t: 0, q: 0, stay: null, t0: 0 }, KB_DH = 120;   // Т247 Е1: stay — мястото, където клавиатурата се прибра, а човекът е още там (mvStay)
   function kbEd(el) { return !!el && (el.isContentEditable || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || (el.tagName === "INPUT" && !/^(checkbox|radio|button|submit|reset|range|color|file|hidden|image)$/i.test(el.type || ""))); }   // поле за писане (клавиатура)
   function kbSrch(el) { var S = el && el.tagName === "INPUT" ? srchOf(el) : null; return S && el.id === S.si.q && !el.disabled && el.getClientRects().length ? S : null; }   // полето на търсачката (видимо, включено)
   function kbKey(el) {   // Т202: поле, което отваря клавиатурата (видимо, включено, не само за четене, inputmode не „none“)
@@ -8313,7 +8315,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function kbGo(y1) {   // превъртането до y1 — страницата достатъчно дълга (както popFit: невидим маркер, маха се при затваряне)
     layRoom();   // Т227: първо мястото на отворения слой (#layRoom) — маркерът тук остава само за полетата с клавиатурата
     var y0 = window.scrollY; if (Math.abs(y1 - y0) < 1) return;
-    var want = Math.ceil(y1 + window.innerHeight);
+    var want = Math.ceil(y1 + (mvOn() ? Math.max(window.innerHeight, KB.h0 || 0) : window.innerHeight));   // Т247 Е1: под html.mv — за пълната височина (без клавиатурата): прибере ли се (андроид — прозорецът расте), браузърът не сваля страницата
     if (document.documentElement.scrollHeight < want) {
       var sp = document.getElementById("popSpacer");
       if (!sp) { sp = document.createElement("div"); sp.id = "popSpacer"; sp.setAttribute("aria-hidden", "true"); document.body.appendChild(sp); }
@@ -8325,7 +8327,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var vv = window.visualViewport; if (!vv || !el || !el.isConnected) return;
     var top = vv.offsetTop + kbTop(), bot = vv.offsetTop + vv.height - ACC_GAP, fr = el.getBoundingClientRect(), a = fr.top, z = fr.bottom, b = kbBtn(el);
     if (z - a > bot - top) return;   // полето е по-високо от мястото — браузърът си държи курсора
-    [el.closest(".fpk.fpkov"), b].some(function (x) {   // Т221 (3): логът — целият балон; не се ли събира — полето и бутонът
+    [mvOn() ? el.closest(".lay:not(.lay-r), .eatpop") : null, el.closest(".fpk.fpkov"), b].some(function (x) {   // Т221 (3): логът — целият балон; не се ли събира — полето и бутонът; Т247 Е1 (V-062 v3): под html.mv — първо балонът, в който е полето
       if (!x) return false;
       var br = x.getBoundingClientRect(), a2 = Math.min(a, br.top), z2 = Math.max(z, br.bottom); if (z2 - a2 > bot - top) return false;
       a = a2; z = z2; return true;
@@ -8340,23 +8342,77 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     kbGo(Math.max(0, Math.round(window.scrollY + d)));
   }
   function kbOff() {
-    var S = KB.S; KB.on = false; KB.S = null; KB.el = null; clearTimeout(KB.t);
+    var S = KB.S, el0 = KB.el; KB.on = false; KB.S = null; KB.el = null; clearTimeout(KB.t);
     document.body.classList.remove("kbopen");
-    var kl = document.querySelector("#p-kuhnya .klist.kbk"); if (kl) { kl.classList.remove("kbk"); kl.style.height = ""; }
-    if (S && S.sdd) srchDdPlace(S);   // старото правило (160–420, над лентата)
+    var st = KB.stay = mvOn() ? mvStay(S, el0) : null;   // Т247 Е1 (V-062 v3): човекът е още там — екранът стои; страницата — едва при излизане (mvExit)
+    var kl = document.querySelector("#p-kuhnya .klist.kbk"); if (kl && !(st && st.kit)) { kl.classList.remove("kbk"); kl.style.height = ""; }
+    if (S && S.sdd) srchDdPlace(S);   // старото правило (160–420, над лентата); Т247 Е1 — при стоене: до лентата
     var on = document.querySelector("nav.tabs button.on"); if (on) { navSlidePlaced = false; navSlide(on.getAttribute("data-tab")); }   // маркерът — скритата лента не е мерена
     if (IPOP) infoPlace();
     layRoom(true);   // Т227: клавиатурата си отиде, лентата е пак видима — мястото отдолу наново (слоевете — по новите си места)
+    if (st) { mvKitFill(); return; }   // Т247 Е1: без popUnfit — маркерът (#popSpacer) остава, страницата не слиза
     if (!EAT && !IPOP && !TP && !(FPK && FPK.ov)) popUnfit();   // удължената страница — до края си; балон над нея — той я връща
+  }
+  // ════════ Т247 Е1 (DEC-0241; V-062 v3, V-092; Chris 05.12.2026 11:23–11:27): КЛАВИАТУРАТА — ЕКРАНЪТ СТОИ ════════
+  //   „… след прибиране сваляне със жест на клавиатурата, екрана си остава не се връща, ако е листа по дълга от балон както базата на храните
+  //   то тя слиза до ботом бара, ако е балон само за дадено ястие си остава там“. САМО под html.mv (mvKey — своят акаунт на треньора).
+  //   Прибере ли се клавиатурата (жестът на андроид — фокусът остава; айфон „Готово“ — фокусът отива на страницата), а човекът е още там
+  //   (фокусът — в мястото; или на страницата без докосване извън мястото; или отвореният списък на търсачката): страницата НЕ се връща
+  //   (без popUnfit — маркерът #popSpacer остава); дългият лист (падащият на търсачката, книгата в кухнята) се разпъва до долната лента
+  //   (8 px въздух — popLim); балонът с твърд размер — където е. Излизане (mvExit): списъкът се затвори (избрано / затворено), докосване
+  //   извън мястото (и извън отвореното над него — ⓘ, балонът над списъка), фокус в поле на друго място → както досега при прибирането
+  //   (книгата — обратно в бокса; popUnfit — плавно до края на страницата). Старото „падане“ — kbOff → popUnfit (Т201) и „160–420“.
+  var MV = { off: false }, MV_PD = { t: 0, el: null };   // MV.off — само старите тестове (__app.t247old); MV_PD — последното докосване (къде, кога)
+  function mvKey() { var on = !MV.off && !!(COACH_SELF || COACH_OWN); document.documentElement.classList.toggle("mv", on); return on; }   // Т247 (DEC-0241): ЕДИНСТВЕНИЯТ ключ на „цялостното усещане“ — само своят акаунт на треньора (coach_self; ?c= на своя); новото — само под html.mv
+  function mvOn() { return document.documentElement.classList.contains("mv"); }
+  function mvPlace(S, el) {   // мястото: търсачката — коренът ѝ (полето + падащият); книгата — страницата на кухнята; полето — балонът / картата му
+    if (S === KIT) return document.getElementById("p-kuhnya");
+    if (S) return srchRoot(S);
+    return el.closest(".lay, .fpk, .eatpop, .tp, .ded, .cform, .qa, #logWrite, .mcard, #mtokForm, .card") || el;
+  }
+  function mvIn(st, n) {   // в мястото — или в отвореното над него (ⓘ, балонът над списъка, „Изядох“, часовникът): човекът е още там
+    if (!st || !st.place || !n || n.nodeType !== 1) return false;
+    return st.place.contains(n) || !!n.closest(".lay, .ipop, .fpkov, .eatpop, .tp, .imv");
+  }
+  function mvStay(S, el) {   // → мястото, ако човекът е още там; иначе null (излизане — както досега)
+    var pl = (S || el) ? mvPlace(S, el) : null, a = document.activeElement;
+    if (!pl || !pl.isConnected) return null;
+    var st = { S: S, el: el, place: pl, kit: S === KIT };
+    if (S && S !== KIT && S.sdd) return st;   // отвореният списък на търсачката
+    if (mvIn(st, a)) return st;   // фокусът — още в мястото (жестът на андроид)
+    var out = !!MV_PD.el && Date.now() - MV_PD.t < 900 && !mvIn(st, MV_PD.el);   // пръстът — току-що извън мястото
+    return (!a || a === document.body) && !out ? st : null;   // айфон „Готово“: фокусът — на страницата, без докосване извън
+  }
+  function mvKitFill() {   // книгата — до долната лента (лентата е пак видима)
+    var st = KB.stay, kl = st && st.kit ? document.querySelector("#p-kuhnya #kBody > .klist") : null;
+    if (!kl || kl.hidden || !kl.getClientRects().length) return;
+    kl.classList.add("kbk");
+    kl.style.height = Math.max(0, Math.floor(popLim().lim - kl.getBoundingClientRect().top + kbDy())) + "px";
+    kitFill();
+  }
+  function mvExit() {   // излизане — както досега при прибирането на клавиатурата
+    var st = KB.stay; if (!st || KB.on) return; KB.stay = null;
+    if (st.kit) { var kl = document.querySelector("#p-kuhnya .klist.kbk"); if (kl) { kl.classList.remove("kbk"); kl.style.height = ""; } }
+    if (st.S && st.S !== KIT && st.S.sdd) srchDdPlace(st.S);   // още отворен — старото правило (мястото отдолу е мерено в kbOff; затвореният списък — в layerDone)
+    if (!EAT && !IPOP && !TP && !(FPK && FPK.ov)) popUnfit();
+  }
+  function mvIos(S) {   // V-092: айфон сам мести видимото (visualViewport.offsetTop) след отварянето — полето отиде от горе? (само първите 900 ms; после превъртането е на човека)
+    var vv = window.visualViewport, inp = S && document.getElementById(S.si.q);
+    return !!(mvOn() && vv && inp && !ACC_RUN && Date.now() - KB.t0 < 900 && Math.abs(inp.getBoundingClientRect().top - (vv.offsetTop + kbTop())) > 2);
   }
   function kbSync(why) {
     var vv = window.visualViewport; if (!vv) return;
     var a = document.activeElement, S = kbSrch(a), el = !S && kbKey(a) ? a : null, full = kbFull(), on = (!!S || !!el) && vv.height * (vv.scale || 1) < full - KB_DH;
-    if (!on) { if (KB.on) kbOff(); return; }
+    if (!on) {
+      if (KB.on) kbOff();
+      else if (KB.stay) { if (a && a !== document.body && !mvIn(KB.stay, a)) mvExit(); else if (why === "rs") mvKitFill(); }   // Т247 Е1: фокус в друго място → излизане; прозорецът се смени — книгата пак до лентата
+      return;
+    }
+    if (KB.stay) { var st0 = KB.stay; KB.stay = null; if (st0.kit && S !== KIT) { var kl0 = document.querySelector("#p-kuhnya .klist.kbk"); if (kl0) { kl0.classList.remove("kbk"); kl0.style.height = ""; } } }   // Т247 Е1: клавиатурата пак горе — мястото е нейно
     if (KB.on && !KB.S !== !S) kbOff();   // Т202: търсачката ↔ друго поле — старото място се затваря както при прибиране
     if (S) {
-      if (!KB.on || KB.S !== S) { KB.on = true; KB.S = S; KB.el = null; document.body.classList.add("kbopen"); kbPlace(true); return; }
-      kbPlace(why === "rs");   // височината на клавиатурата се смени — полето пак горе; страницата е преместена — само списъкът
+      if (!KB.on || KB.S !== S) { KB.on = true; KB.S = S; KB.el = null; KB.t0 = Date.now(); document.body.classList.add("kbopen"); kbPlace(true); return; }
+      kbPlace(why === "rs" || (why === "sc" && mvIos(S)));   // височината на клавиатурата се смени — полето пак горе; страницата е преместена — само списъкът; Т247 Е1 (V-092): айфон сам премести видимото — полето пак горе
       return;
     }
     var nw = !KB.on || KB.el !== el;   // Т202: всяко друго поле — лентата скрита; полето и бутонът му — над клавиатурата
@@ -8369,6 +8425,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     document.addEventListener("focusin", later); document.addEventListener("focusout", later);
     vv.addEventListener("resize", function () { kbSync("rs"); }); vv.addEventListener("scroll", function () { kbSync("sc"); });
     window.addEventListener("resize", function () { kbSync("rs"); });
+    document.addEventListener("pointerdown", function (e) { MV_PD.t = Date.now(); MV_PD.el = e.target; }, true);   // Т247 Е1: къде е докоснал пръстът (айфон: „Готово“ или пръст извън мястото)
+    document.addEventListener("click", function (e) { if (KB.stay && !KB.on && !mvIn(KB.stay, e.target)) setTimeout(mvExit, 0); }, true);   // Т247 Е1: докосване извън мястото → излизане (след самия клик — нищо не мърда под пръста)
   })();
   // (2) БАЛОНЪТ ЗА ДОБАВЯНЕ — един навсякъде, един вид (ястието и рецептата — Е2; „Храни“, „Ястия“ и „Режим“ в лога — Е3). Четирите
   //   лица на един балон (Chris 22.11 15:19–20:21, 21:47): ХРАНА — името · количество (малко поле, 72 px) · мярка (г + мерките на храната
@@ -12665,6 +12723,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     kb: function () { return { on: KB.on, key: KB.S ? KB.S.sk : KB.el ? "field" : null, el: KB.el ? KB.el.id || KB.el.className : null, full: KB.h0, top: kbTop() }; } };   // Т201; Т202 — и другите полета
   window.__app.t238 = function () { return { on: document.documentElement.classList.contains("vu"), key: vuKey() }; };   // Т238: ключът на вида
   window.__app.t238old = function () { VU.off = true; vuKey(); if (P.merki && P.merki.querySelector(".mnew")) renderMerki(); };   // Т238: старият вид на своя акаунт — само за старите тестове (vu=0)
+  window.__app.t247 = function () { var st = KB.stay; return { on: mvOn(), key: !MV.off && !!(COACH_SELF || COACH_OWN), stay: !!st, kit: !!(st && st.kit), place: st && st.place ? (st.place.id || st.place.className || st.place.tagName) : null }; };   // Т247 Е1: ключът и стоенето
+  window.__app.t247old = function () { MV.off = true; mvKey(); };   // Т247: старите тестове на своя акаунт (без mv=1 в адреса) — старото поведение
   window.__app.t236 = function () { return { on: ldNew(), x: LDN.x, bk: LD.bk }; };
   window.__app.t245 = function () { tagTone(); var t = document.getElementById("tagBtn"); return { tlk: !!t && t.classList.contains("tlk"), nfl: !!t && t.classList.contains("nflash") }; };   // Т245: цветът на надписа наново (тестът сменя темата направо)
   window.__app.t242e4 = function () { return { dt: DT.on, labels: DT.labels.slice(), cy: CY.on, cyd: Object.keys(CY.days).sort(), cyw: cyWho(), trw: trWho(), cyr: cyRun(), late: DT.late, cc: CC ? { k: CC.k, sel: CC.sel, lo: CC.lo, hi: CC.hi, n: CC.n, d0: CC.d0 } : null }; };   // Т242 етап 4; Т244: + цикълът, бележката, календарът
@@ -12847,6 +12907,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     CAN_WRITE = !COACH || SELF_W;   // Т57: всички живи — записва всеки клиент (преди: само DEV); Т75: и треньорът на своя акаунт
     COACH_SELF = !COACH && diary.coach_self === true;   // Т73: липсва ли ключът → false (както досега)
     vuKey();   // Т238: видът — само своят акаунт
+    mvKey();   // Т247 (DEC-0241): цялостното усещане — само своят акаунт
     VIEW_AS = !COACH && VIEWER && !isDev && !COACH_SELF;   // треньорът на това устройство → само за преглед; DEV и своят акаунт (Т73) остават за запис
     var TOKH = window.__cdbTok;   // Т183: устройство с вход на треньор — бележката за токена чака данните: пише се само своят акаунт
     if (!COACH && TOKH && TOKH.hold) { var ht = TOKH.hold; TOKH.hold = null; TOKH.last = { t: ht, saved: ht === token && (!VIEWER || COACH_SELF) }; if (TOKH.last.saved) TOKH.save(ht); }
