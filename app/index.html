@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.105.0">
+<meta name="version" content="v1.105.1">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -116,7 +116,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   :where(html.vu) :where(b, strong, h1, h2, h3, h4, h5, h6, th) { font-weight: var(--vu-w6); }   /* дебелото на браузъра (700 / bolder) → 600; всеки стил в аппа е над това (тежест 0) */
   :where(html.vu) :where(button) { font-size: var(--vu-f14); }   /* размерът на браузъра за бутон (13,33 px) → 14; всеки стил в аппа е над това */
   :where(html.vu) :where(input, select, textarea) { font-size: var(--vu-ffield); }   /* полетата — 16 (iPhone не увеличава страницата); всеки стил в аппа е над това */
-  html.mv .ded .drf input, html.mv .ldmp textarea { font-size: 16px; }   /* Т247 Е1 (V-092): тези две бяха 15,5 px — айфон увеличава страницата при поле под 16 */
+  html.t247k .ded .drf input, html.t247k .ldmp textarea { font-size: 16px; }   /* Т247 Е1 (V-092): тези две бяха 15,5 px — айфон увеличава страницата при поле под 16 */
   html.vu svg text[font-size="8"], html.vu svg text[font-size="8.5"] { font-size: var(--vu-f11); }   /* надписите на графиката в „Мерки“ (8 / 8,5) → 11 */
   html.vu .inst ol b { white-space: nowrap; }   /* „Добави към началния екран“ (Android): при 14 px фразата почва на първия ред и се пренася — цялата минава на следващия ред (един ред, Т236) */
   :root {
@@ -8363,8 +8363,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   //   извън мястото (и извън отвореното над него — ⓘ, балонът над списъка), фокус в поле на друго място → както досега при прибирането
   //   (книгата — обратно в бокса; popUnfit — плавно до края на страницата). Старото „падане“ — kbOff → popUnfit (Т201) и „160–420“.
   var MV = { off: false }, MV_PD = { t: 0, el: null };   // MV.off — само старите тестове (__app.t247old); MV_PD — последното докосване (къде, кога)
-  function mvKey() { var on = !MV.off && !!(COACH_SELF || COACH_OWN); document.documentElement.classList.toggle("mv", on); return on; }   // Т247 (DEC-0241): ЕДИНСТВЕНИЯТ ключ на „цялостното усещане“ — само своят акаунт на треньора (coach_self; ?c= на своя); новото — само под html.mv
-  function mvOn() { return document.documentElement.classList.contains("mv"); }
+  function mvKey() { var on = !MV.off && !!(COACH_SELF || COACH_OWN); document.documentElement.classList.toggle("t247k", on); return on; }   // Т247 (DEC-0241): ЕДИНСТВЕНИЯТ ключ на „цялостното усещане“ — само своят акаунт на треньора (coach_self; ?c= на своя); новото — само под html.mv
+  function mvOn() { return document.documentElement.classList.contains("t247k"); }   // Т247 Е1 (v1.105.1): класът е „t247k“, не „mv“ — „.mv“ е старият клас на мерките (white-space: nowrap) и на <html> спираше пренасянето на всички текстове (Chris 12:57)
   function mvPlace(S, el) {   // мястото: търсачката — коренът ѝ (полето + падащият); книгата — страницата на кухнята; полето — балонът / картата му
     if (S === KIT) return document.getElementById("p-kuhnya");
     if (S) return srchRoot(S);
