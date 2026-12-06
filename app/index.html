@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.107.0">
+<meta name="version" content="v1.108.0">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -582,6 +582,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .lsum .d-nc { grid-column: 1; grid-row: 2; }
   .lsum .d-p { grid-column: 2; grid-row: 2; } .lsum .d-c { grid-column: 3; grid-row: 2; } .lsum .d-f { grid-column: 4; grid-row: 2; }
   .lrows .lsum + .lrow { border-top: none; }
+  :where(html.t250k) .lrow.lgrp { border-top: none; padding-top: 0; } :where(html.t250k) .lrow.lgrp > .tm { visibility: hidden; } :where(html.t250k) .lrow.lgrp .lbx { visibility: hidden; }   /* черновата 05.12: редовете на едно хранене */
   .lsum.hb { padding-right: 31px; }   /* Т113: колоната на 🗑 (32 − 7 − 4 + 10) → ккал на деня точно над ккал на „Изядох“ */
   /* Т109 (Chris 11:08 / 11:10): „График“ — вляво в реда на „Защо 21 дни?“ (картата не расте); натискане → балонът с бутоните за ДНЕС;
      след избор надписът е избраното — плътно; огледалото — видим, изключен (.ro), балон не се отваря */
@@ -1132,6 +1133,19 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .khead { padding: 4px 0; border-bottom: 1px solid var(--border); }
   .khead button { margin: 0; padding: 6px 0; border: 0; background: none; color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: var(--vu-w6, 700); text-align: right; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .khead button.on { color: var(--accent-dark); }
+  :where(html.t250k) .khead button.kmk { text-align: center; padding-left: 0; padding-right: 0; }
+  :where(html.t250k) .card.panel > .ch button.lplus { width: 28px; margin: 0 6px 0 0; padding-left: 0; padding-right: 0; border: 0; font-family: inherit; line-height: inherit; text-align: center; cursor: pointer; }   /* черновата 05.12 (Chris 21:21): „＋“ — кръгче до броя, същото; само при отворена карта */
+  :where(html.t250k) .card.panel:not(.open) > .ch .lplus { display: none; }
+  :where(html.t250k) .ipmk .kbtns { display: flex; flex-wrap: nowrap; gap: 5px; margin: 12px 0 0; } :where(html.t250k) .ipmk { padding: 0; }   /* черновата 05.12: трите чипа — и в балона на рецептите */
+  :where(html.t250k) .dpick .dpf.off { display: none; }
+  :where(html.t250k) .lgtray:empty { display: none; } :where(html.t250k) .lgtrk { margin: 0 0 8px; } :where(html.t250k) .lgtrl { display: flex; flex-direction: column; }
+  :where(html.t250k) .lgtrr { display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; align-items: center; gap: 8px; min-height: 30px; font-size: var(--vu-f14, 14px); } :where(html.t250k) .lgtrr + .lgtrr { border-top: 1px solid var(--border); }
+  :where(html.t250k) .lgtrn { overflow-wrap: anywhere; } :where(html.t250k) .lgtra { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  :where(html.t250k) .lgtrk .fpkh { align-items: center; } :where(html.t250k) .lgtrk .fpkh .lgtrt { flex: 0 0 auto; width: 72px; height: 32px; padding: 0 6px; font-size: var(--vu-f155, 15px); text-align: center; } :where(html.t250k) .lgtrok { color: var(--accent-dark); font-size: var(--vu-f125, 13px); font-weight: 600; }
+  :where(html.t250k) .lgtrsum { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; row-gap: 2px; column-gap: 10px; padding: 6px 0 0; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  :where(html.t250k) .lgtrl1, :where(html.t250k) .lgtrl2 { color: var(--muted); font-size: var(--vu-f125, 13px); } :where(html.t250k) .lgtrk1 { font-size: var(--vu-f155, 16px); font-weight: 600; text-align: right; } :where(html.t250k) .lgtrk2 { color: var(--muted); font-size: var(--vu-f125, 13px); text-align: right; white-space: nowrap; }
+  :where(html.t250k) .lgtre { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 30px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } :where(html.t250k) .lgtrr { grid-template-columns: minmax(0, 1fr) 28px !important; }
+  :where(html.t250k) .lgtrx { width: 28px; height: 28px; margin: 0; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; }   :where(html.t250k) /* черновата 05.12 (Chris 22:29): тавичката — малкият балон, :where(html.t250k) като балона за добавяне */ .dpick .dpseg { margin: 0 0 8px; }   /* черновата 05.12: табовете в „Ядене (1 бр)“ */   /* черновата 05.12: знакът — колоната след ккал */
   .krow { width: 100%; box-sizing: border-box; margin: 0; padding: 8px 0; border: 0; border-top: 1px solid var(--border); background: none; color: var(--ink); font-family: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   #kRows > .krow:first-child { border-top: 0; }
   .krow .kn { font-size: var(--vu-f14, 14.5px); line-height: 1.3; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }   /* Т98: до 3 реда, после „…“ */
@@ -2303,12 +2317,18 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   @media (max-width: 400px) { .kseg.lseg button { flex-direction: column; gap: 0; line-height: 1.1; } .kseg.lseg button svg { width: 16px; height: 16px; } }   /* премерено: на телефона (до 400 px) думата с иконката до нея не се събира в таба → иконката над думата, в същите 36 px */
   .lface { display: grid; }
   .lface > .lfc { grid-area: 1 / 1; min-width: 0; }
+  :where(html.t250k) .lface > .lgtray { grid-area: 1 / 1; min-width: 0; } :where(html.t250k) .lface > .lfc { grid-area: 2 / 1; }   /* черновата 05.12 (Chris 22:29): тавичката — над търсачката */
   .lface > .lfc.off { visibility: hidden; }
   #p-hrana .card.panel[data-key="log"] > .body { overflow: visible; }   /* падащият списък — над картата (не се реже от тялото ѝ) */
   #p-hrana .card.panel.sddo { overflow: visible; }   /* … нито от картата, докато е отворен */
   #p-hrana .card.panel.sddo > .ch { border-top-left-radius: var(--vu-r8, 7px) var(--vu-r12, 11px); border-top-right-radius: var(--vu-r12, 11px); }   /* ъглите на заглавието — както ги реже картата (12 px − рамката 5 / 1 px) */
   /* т. 16: „Ястия ▾ | Рецепти ▾“ · „Храненията от режима ▾“ — като полето на търсачката (42 px); падащият — общият (.sdl) */
   .lbars { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  :where(html.t250k) .lbars.lbmine { display: block; }   /* Chris 23:56: списъкът на лентата се отваря в .lgbars — без превъртане там (иначе се реже); превърта се вътрешната .lbwrap */
+  :where(html.t250k) .lbars.lbmine > .lbwrap { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 8px; max-height: 160px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }   /* Chris 23:30–23:46: мястото — 160 px за всички табове (4 ленти по 34 + 3 × 8); от петата — превъртане вътре */
+  :where(html.t250k) .lface > .lfc { min-height: 160px; }
+  :where(html.t250k) .lbar .lbi { display: flex; flex: none; color: var(--accent); } :where(html.t250k) .lbar .lbi svg.ic { width: 20px; height: 20px; } :where(html.t250k) .lbar .lbi + span { flex: 1 1 auto; min-width: 0; text-align: left; }   /* черновата 05.12 (Chris 23:26): иконите на картите от кухнята — и в лентите на лога */
+  :where(html.t250k) :where(body.skin2:not(.dark)) .lbar .lbi { color: var(--accent-dark); }   /* черновата 05.12: „Моите“ — един ред на лента, на цялата ширина */
   .lbar { display: flex; align-items: center; justify-content: space-between; gap: 6px; box-sizing: border-box; width: 100%; min-width: 0; height: 42px; margin: 0; padding: 0 12px; border: 1px solid var(--fbd); border-radius: 10px; background: #fff; color: var(--ink); font-family: inherit; font-size: var(--vu-f155, 15px); font-weight: var(--vu-w6, 700); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .lbar > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .lbar .lbc { flex: none; color: var(--muted); font-size: var(--vu-f125, 13px); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -3271,6 +3291,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     filter: '<path d="M4 4.5h16l-6.18 7.5v5.67l-3.64 1.82v-7.49z"></path>',
     star: '<path d="M12 3.9l2.5 5.1 5.6.8-4.05 3.95.95 5.6L12 16.7l-5 2.65.95-5.6L3.9 9.8l5.6-.8z"></path>',
     bgdishes: '<path d="M5 10.6h14v6.8a2.2 2.2 0 0 1-2.2 2.2H7.2A2.2 2.2 0 0 1 5 17.4Z"></path><path d="M3 12.8h2M19 12.8h2"></path><path d="M5.4 8.4c1.8-1.3 4-2 6.6-2s4.8.7 6.6 2"></path><path d="M12 4.4v2"></path>',
+    soupbowl: '<path d="M3.4 11.4h17.2"></path><path d="M4.6 11.4a7.4 7.4 0 0 0 14.8 0"></path><path d="M9.2 20.4h5.6"></path><path d="M8.6 8.6c-.9-.8-.9-1.6 0-2.4s.9-1.6 0-2.4"></path><path d="M12 8.6c-.9-.8-.9-1.6 0-2.4s.9-1.6 0-2.4"></path><path d="M15.4 8.6c-.9-.8-.9-1.6 0-2.4s.9-1.6 0-2.4"></path>',   // черновата 05.12 (Chris 22:13–22:15): „Рецепти“ — купа с пара, от листа с иконите (JtPAa1NLp98NjEXny8swEy, кухнята)
+    mybox: '<path d="M12 3.2l7.6 4.3v9L12 20.8l-7.6-4.3v-9Z"></path><path d="M4.4 7.5 12 11.8l7.6-4.3"></path><path d="M12 11.8v9"></path>',   // „Моите“ — кутия, от листа
     goal: '<circle cx="12" cy="12" r="8.6"></circle><circle cx="12" cy="12" r="5.2"></circle><circle cx="12" cy="12" r="1.8"></circle>',
     habits: '<path d="M4.5 9.5h11v5a5.5 5.5 0 0 1-5.5 5.5A5.5 5.5 0 0 1 4.5 14.5Z"></path><path d="M15.5 11h1.2a2.6 2.6 0 0 1 0 5.2h-1.4"></path><path d="M8 3.5c-.9 1 .9 2 0 3M11.5 3.5c-.9 1 .9 2 0 3"></path>',
     health: '<path d="M5 3.5h2M14 3.5h2"></path><path d="M6 3.5v5a4.5 4.5 0 0 0 9 0v-5"></path><path d="M10.5 13v2.5a4.5 4.5 0 0 0 9 0V13"></path><circle cx="19.5" cy="11" r="2"></circle>',
@@ -5335,19 +5357,39 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     return !!e.id && e.kind === "client" && foodFixDay(e) && !!raw && raw.charAt(0) !== "✅" && !v.ate;   // Т128
   }
   function canFix(v) { return CAN_WRITE && fixShown(v); }
-  function delShown(v) {   // Т113: правилото на коша без CAN_WRITE — и „✅ Изядох“
+  function delShown(v) { if (KU.on) return delShown_t250.apply(this, arguments);   // Т113: правилото на коша без CAN_WRITE — и „✅ Изядох“
     var e = v.e;
     return !!e.id && e.kind === "client" && foodFixDay(e) && !!String(e.text || "").trim();   // Т128
   }
+  function delShown_t250(v) {   // Т113: правилото на коша без CAN_WRITE — и „✅ Изядох“
+    var e = v.e;
+    return !!e.id && e.kind === "client" && (v.ate ? logDayOf(e) === foodToday() : foodFixDay(e)) && !!String(e.text || "").trim();   // Т128   // черновата 05.12 (Chris 22:58–23:01): ✎ и 🗑 на храната — само днес (вчера — не); една храна — балонът „Промени“; храненето — тавичката; 🗑 — цялото
+  }
+  function lgFoodByName(n) { var a = KIT.foods.concat(KIT.sd || [], LIC.foods || [], fitFoods()); for (var i = 0; i < a.length; i++) if (a[i].n === n) return a[i]; return null; }
+  function lgParse(e) {   // „✅ <име> — ядено ЧЧ:ММ\n<количество>[, състояние].“ → { f, g, st, tm } или null (ястията от банката — не)
+    var m = /^✅ (.+?) — ядено (\d{2}:\d{2})\n([^\n]*)/.exec(String(e && e.text || "")); if (!m) return null;
+    var f = lgFoodByName(m[1]); if (!f) return null;
+    var gm = /(\d+(?:[.,]\d+)?)\s*г(?![а-яё])/.exec(m[3]); if (!gm) return null;
+    var sm = /г\)?,\s*([^.\n]+)\./.exec(m[3]);
+    return { f: f, g: Number(gm[1].replace(",", ".")), st: sm ? sm[1].trim() : "", tm: m[2] };
+  }
+  function afixShown(v) { var e = v.e; return v.ate && !!e.id && e.kind === "client" && logDayOf(e) === foodToday() && !!lgParse(e); }
   function lfEdit(id) { return !!LFIX && LFIX.id === id && LFIX.edit && !LFIX.ask; }
   function delBtn(v) {
     var id = v.e.id;
     return '<button type="button" class="ldel" data-del="' + esc(id) + '" aria-label="Изтрий записа"' + (lfEdit(id) ? (LFIX.busy ? " disabled" : "") : LFIX ? " hidden" : "") + ">" + ic("trash") + "</button>";
   }
-  function lbxHtml(v) {   // Т113: [✎] [🗑] — при „Изядох“ само [🗑]
+  function lbxHtml(v) { if (KU.on) return lbxHtml_t250.apply(this, arguments);   // Т113: [✎] [🗑] — при „Изядох“ само [🗑]
     if (!delShown(v)) return "";
     var w = CAN_WRITE;
     return '<span class="lbx">' + (fixShown(v) ? (w ? fixBtn(v) : roBtn("lfx", "Поправи записа", ic("edit"))) : "")
+      + (w ? delBtn(v) : roBtn("ldel", "Изтрий записа", ic("trash"))) + "</span>";
+  }
+  function lbxHtml_t250(v) {   // Т113: [✎] [🗑] — при „Изядох“ само [🗑]
+    if (!delShown(v)) return "";
+    var w = CAN_WRITE;
+    return '<span class="lbx">' + (fixShown(v) ? (w ? fixBtn(v) : roBtn("lfx", "Поправи записа", ic("edit")))
+      : afixShown(v) ? (w ? '<button type="button" class="lfx" data-afix="' + esc(v.e.id) + '" aria-label="Поправи записа"' + (LFIX ? " hidden" : "") + ">" + ic("edit") + "</button>" : roBtn("lfx", "Поправи записа", ic("edit"))) : "")
       + (w ? delBtn(v) : roBtn("ldel", "Изтрий записа", ic("trash"))) + "</span>";
   }
   function roBtn(cls, lbl, inner) {   // Т91б: видим, изключен, без data-атрибута за действие — не се натиска, нищо не се отваря
@@ -7904,7 +7946,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     document.body.classList.toggle("kbox", on);
     if (on && window.scrollY && kitInBox()) window.scrollTo(0, 0);
   }
-  function kitRender() {
+  function kitRender() { if (KU.on) return kitRender_t250.apply(this, arguments);
     var p = P.kuhnya; if (!p) return;
     if (!KIT.loaded) { p.innerHTML = '<div class="state">' + (KIT.err ? "Неуспешно. Опитай пак." : "Зарежда…") + "</div>"; return; }
     var ksl = seenLine("seen_tab_kuhnya");   // Т147: при треньора — кога клиентът е отворил „Кухня“
@@ -7913,12 +7955,32 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       }).join("") + '</div><div id="kBody"></div>';
     kitBody();
   }
+  function kitRender_t250() {
+    var p = P.kuhnya; if (!p) return;
+    if (!KIT.loaded) { p.innerHTML = '<div class="state">' + (KIT.err ? "Неуспешно. Опитай пак." : "Зарежда…") + "</div>"; return; }
+    var ksl = seenLine("seen_tab_kuhnya");   // Т147: при треньора — кога клиентът е отворил „Кухня“
+    p.innerHTML = (ksl ? '<div class="kseen">' + ksl + "</div>" : "") + '<div class="kseg" role="tablist">' + [["foods", "Храни"], ["recipes", "Рецепти"], ["dishes", "Моите"]].map(function (s) {
+        return '<button type="button" role="tab" data-kseg="' + s[0] + '" aria-selected="' + (KIT.seg === s[0]) + '"' + (KIT.seg === s[0] ? ' class="on"' : "") + ">" + s[1] + "</button>";
+      }).join("") + '</div><div id="kBody"></div>';
+    kitBody();
+  }
   function kitHead() { return srchHead(KIT); }   // Т199 Е1: заглавният ред — общият (srchHead)
-  function kitBody() {
+  function kitBody() { if (KU.on) return kitBody_t250.apply(this, arguments);
     var b = document.getElementById("kBody"); if (!b) return;
     kitBoxMode();   // Т98
     b.classList.toggle("acc", KIT.seg === "dishes");   // Т234 (Chris 28.11 07:43–08:41) (т. 7, 08:03): главните карти на „Моите ястия“ — по една отворена (accSet / revealChanges)
     if (KIT.seg === "dishes") { kitEdSrchDown(); kitDopenRead(); b.innerHTML = kitDishesHtml(); kitRegDecor(b); bgAfter(); fitAfter(); kitEdSrchUp(); kitEdSync(); return; }   // Т95 · Т181 · Т199 Е2: търсачката и панелите
+    var h = srchHtml(srchNew("book", { mode: "list", bg: true }));   // Т199 Е1: общата търсачка (броят — в полето; Т198: Филтри · N · ★ · избраните)
+    b.innerHTML = h + '<div class="card klist" data-sctx="book">' + kitHead() + '<div id="kRows"></div><div id="kMore"></div><div class="knone" id="kNone" hidden></div></div><p class="kempty" id="kEmpty" hidden>Още няма отбелязани храни.</p>';
+    kitList();
+    kitEdSync();   // Т181
+  }
+  function kitBody_t250() {
+    var b = document.getElementById("kBody"); if (!b) return;
+    kitBoxMode();   // Т98
+    b.classList.toggle("acc", KIT.seg !== "foods");   // Т234 (Chris 28.11 07:43–08:41) (т. 7, 08:03): главните карти на „Моите ястия“ — по една отворена (accSet / revealChanges)
+    if (KIT.seg === "recipes" && !KIT.ed) { kitDopenRead(); b.innerHTML = fitHtml() + bgHtml(); bgAfter(); fitAfter(); return; }   // черновата 05.12 (Chris 20:29 „правим разделението на три таба Храни, Рецепти, Моите“): каталогът — Fit рецепти · Готови ястия
+    if (KIT.seg !== "foods") { if (KIT.seg !== "dishes") KIT.seg = "dishes"; kitEdSrchDown(); kitDopenRead(); b.innerHTML = kitDishesHtml(); kitRegDecor(b); bgAfter(); fitAfter(); kitEdSrchUp(); kitEdSync(); return; }   // Т95 · Т181 · Т199 Е2: търсачката и панелите
     var h = srchHtml(srchNew("book", { mode: "list", bg: true }));   // Т199 Е1: общата търсачка (броят — в полето; Т198: Филтри · N · ★ · избраните)
     b.innerHTML = h + '<div class="card klist" data-sctx="book">' + kitHead() + '<div id="kRows"></div><div id="kMore"></div><div class="knone" id="kNone" hidden></div></div><p class="kempty" id="kEmpty" hidden>Още няма отбелязани храни.</p>';
     kitList();
@@ -7944,7 +8006,9 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
           if (current !== "kuhnya") { NPOP = true; try { doSwitch("kuhnya", true); } finally { NPOP = false; } }
           kitBody(); var m = document.getElementById("dAsk"); if (m) try { m.scrollIntoView({ block: "center" }); } catch (x) {}
         } });
-    } else if (!KIT.ed && KIT.edL) { var L = KIT.edL; KIT.edL = null; layerDone(L); }
+    } else if (!KIT.ed && KIT.edL) { var L = KIT.edL; KIT.edL = null; layerDone(L);
+      if (KU.on && LG.tret) { LG.tret = false; setTimeout(function () { switchTab("hrana"); lgTrayDraw(); var t = document.getElementById("lgTray"); if (t) try { t.scrollIntoView({ block: "center" }); } catch (x) {} }, 0); }   // Т250 (черновата 05.12): обратно в лога, при храненето
+    }
   }
   function kitTog(a, v) { var i = a.indexOf(v); if (i > -1) a.splice(i, 1); else a.push(v); }
   // ── Т102ж: редът (Филтри · N, ★ Любими, избраните с ×) и балонът „Филтри“. Т198: дървото (kitCatRow, kitTreeHtml, kitTreeClick).
@@ -8029,10 +8093,18 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function kitTreeOf() { return SX.so && SX.so.tree || null; }   // Т228: дървото на контекста (Fit рецептите — FIT_TREE); няма — дървото на книгата
   function kitFold() { var T = kitTreeOf(); return T ? T.fold : KIT_FOLD; }
   function kitFsEmpty() { var o = {}; kitFold().forEach(function (fd) { o[fd[0]] = []; }); return o; }
-  function kitWord(S, n) { var T = S && S.so && S.so.tree; return T ? T.cnt(n) : kitCount(n); }   // „N храни“ / „N рецепти“
-  function kitNodes(b) {   // възлите на папката: { id, label, short?, leaves, kids? }
+  function kitWord(S, n) { if (KU.on) return kitWord_t250.apply(this, arguments); var T = S && S.so && S.so.tree; return T ? T.cnt(n) : kitCount(n); }   // „N храни“ / „N рецепти“
+  function kitWord_t250(S, n) { var T = S && S.so && S.so.tree; return T ? T.cnt(n) : S && S.so && S.so.cat ? n + (n === 1 ? " рецепта" : " рецепти") : kitCount(n); }   // „N храни“ / „N рецепти“
+  function kitNodes(b) { if (KU.on) return kitNodes_t250.apply(this, arguments);   // възлите на папката: { id, label, short?, leaves, kids? }
     var T = kitTreeOf(); if (T) return T.nodes(b);   // Т228
     if (b === "g") return (KIT.gn || []).concat(SX.so && SX.so.bg && BGD.gn ? [BGD.gn] : []);   // Т233 (Chris 27.11 22:3x): „Храни“ — + „Български ястия“ след групите на храните
+    if (!KIT_FN) KIT_FN = { m: KIT_MKS.map(function (m) { return { id: m[0], label: m[1] + " " + m[2], short: m[2], leaves: [m[0]] }; }),
+      t: KIT_TAGS.map(function (t) { return { id: t[0], label: t[1], leaves: [t[0]] }; }), o: KIT_ORGS.map(function (o) { return { id: o[0], label: o[1], leaves: [o[0]] }; }) };
+    return KIT_FN[b] || [];
+  }
+  function kitNodes_t250(b) {   // възлите на папката: { id, label, short?, leaves, kids? }
+    var T = kitTreeOf(); if (T) return T.nodes(b);   // Т228
+    if (b === "g") return SX.so && SX.so.cat ? (BGD.gn ? [BGD.gn] : []) : (KIT.gn || []);   // черновата 05.12 (Chris 21:02–21:10): логът — Текст · Храни · Рецепти · Моите (огледалото на кухнята); „Режим“ — най-горе в „Моите“; „Храни“ — само храните   // Т233 (Chris 27.11 22:3x): „Храни“ — + „Готови ястия“ след групите на храните
     if (!KIT_FN) KIT_FN = { m: KIT_MKS.map(function (m) { return { id: m[0], label: m[1] + " " + m[2], short: m[2], leaves: [m[0]] }; }),
       t: KIT_TAGS.map(function (t) { return { id: t[0], label: t[1], leaves: [t[0]] }; }), o: KIT_ORGS.map(function (o) { return { id: o[0], label: o[1], leaves: [o[0]] }; }) };
     return KIT_FN[b] || [];
@@ -8094,9 +8166,12 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     SRCH[key] = S; return S;
   }
   function srchUse(S) { SX = S || KIT; return SX; }
+  function srchFs0(S) { var T = S && S.so && S.so.tree, o = {}; if (!T) return { m: [], t: [], g: [], o: [] }; T.fold.forEach(function (fd) { o[fd[0]] = []; }); return o; }
+  function srchFsFix(S) { var T = S.so && S.so.tree; if (T && !T.fold.every(function (fd) { return fd[0] in S.fs; })) S.fs = srchFs0(S); return S; }   // черновата 05.12 (Chris 21:34 „ами филтрите?“): всеки таб — своите филтри: Рецепти — Вид · Какво носи · Основен продукт; Моите — Какво носи
   function srchOf(el) { var r = el && el.closest && el.closest("[data-sctx]"); return r ? SRCH[r.getAttribute("data-sctx")] || null : null; }
   function srchRoot(S) { return document.querySelector('.srch[data-sctx="' + S.sk + '"]'); }
-  function srchReset(S) { S.q = ""; S.fs = { m: [], t: [], g: [], o: [] }; S.all = false; S.sort = ""; S.dir = 0; S.list = []; S.shown = 0; }   // Е2 / Е3: ново отваряне — на чисто
+  function srchReset(S) { if (KU.on) return srchReset_t250.apply(this, arguments); S.q = ""; S.fs = { m: [], t: [], g: [], o: [] }; S.all = false; S.sort = ""; S.dir = 0; S.list = []; S.shown = 0; }   // Е2 / Е3: ново отваряне — на чисто
+  function srchReset_t250(S) { S.q = ""; S.fs = srchFs0(S); S.all = false; S.sort = ""; S.dir = 0; S.list = []; S.shown = 0; }   // Е2 / Е3: ново отваряне — на чисто
   var HIT_LETTER = /[0-9A-Za-zА-Яа-яЁёЍѝ]/;   // ФКУ тракерът: `\b` в JS е само латиница → границата на думата — по буквите
   function hitWholeWord(hay, w) {
     var i = -1;
@@ -8133,16 +8208,31 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     a.forEach(function (f) { var n = f._n || "", p = n.indexOf(Q.w[0]); k[f.id] = { st: KIT.marks[f.id] === "like" ? 0 : 1, ex: n === Q.q ? 0 : 1, r: hitRank(n, Q.q, Q.w), p: p < 0 ? 9999 : p, l: n.length }; });
     return a.sort(function (x, y) { var a1 = k[x.id], b1 = k[y.id]; return a1.st - b1.st || a1.ex - b1.ex || a1.r - b1.r || a1.p - b1.p || a1.l - b1.l || kitAlpha(x, y); });
   }
-  function srchSort(S, a, Q) {
+  function srchSort(S, a, Q) { if (KU.on) return srchSort_t250.apply(this, arguments);
     if (S.sort) { var k = S.sort, d = S.dir; return a.sort(function (x, y) { return d * ((Number(x[k]) || 0) - (Number(y[k]) || 0)) || kitAlpha(x, y); }); }   // колоната — ↓ / ↑
     if (Q.w.length) return srchRank(a, Q);   // пишеш → търсенето
     if (S.so.mode !== "dd" && !(S.fs && S.fs.m && S.fs.m.indexOf("like") > -1)) return a.sort(function (x, y) { return x.cgi - y.cgi || kitAlpha(x, y); });   // книгата — „По рафт“; при ★ — азбучно, и с филтри (DEC-0128, Chris 26.11 10:25: „да както предлагаш“)
     return a.sort(kitAlpha);   // падащият списък и книгата в ★ — азбучно
   }
-  function srchItems(S, Q, b) { var a = srchItemsKB(S, Q, b); return licIn(S) ? a.concat(LIC.foods) : a; }   // Т240: + личните храни — само в „Храни“ (книгата, логът)
-  function srchItemsKB(S, Q, b) {   // Т233 (Chris 27.11 22:3x): храните на каталога; в „Храни“ (книгата и логът — so.bg) — и ястията, щом се търси или е избрано в „Български ястия“ / „Моите“
+  function srchSort_t250(S, a, Q) {
+    if (S.sort === "mk") return mkSortA(S, a, function (f, k) { return !f.lic && KIT.marks[f.id] === k; });
+    if (S.sort) { var k = S.sort, d = S.dir; return a.sort(function (x, y) { return d * ((Number(x[k]) || 0) - (Number(y[k]) || 0)) || kitAlpha(x, y); }); }   // колоната — ↓ / ↑
+    if (Q.w.length) return srchRank(a, Q);   // пишеш → търсенето
+    if (S.so.mode !== "dd" && !(S.fs && S.fs.m && S.fs.m.indexOf("like") > -1)) return a.sort(function (x, y) { return x.cgi - y.cgi || kitAlpha(x, y); });   // книгата — „По рафт“; при ★ — азбучно, и с филтри (DEC-0128, Chris 26.11 10:25: „да както предлагаш“)
+    return a.sort(kitAlpha);   // падащият списък и книгата в ★ — азбучно
+  }
+  function srchItems(S, Q, b) { if (KU.on) return srchItems_t250.apply(this, arguments); var a = srchItemsKB(S, Q, b); return licIn(S) ? a.concat(LIC.foods) : a; }   // Т240: + личните храни — само в „Храни“ (книгата, логът)
+  function srchItems_t250(S, Q, b) { var a = srchItemsKB(S, Q, b); return licIn(S) && !(S.so && S.so.cat) ? a.concat(LIC.foods) : a; }   // черновата 05.12: личните — в „Храни“; в „Рецепти“ / „Моите“ — не   // Т240: + личните храни — само в „Храни“ (книгата, логът)
+  function srchItemsKB(S, Q, b) { if (KU.on) return srchItemsKB_t250.apply(this, arguments);   // Т233 (Chris 27.11 22:3x): храните на каталога; в „Храни“ (книгата и логът — so.bg) — и ястията, щом се търси или е избрано в „Български ястия“ / „Моите“
     //   (b — броят до листата на тази папка: изборът там ги показва); без нищо — само храните, както досега
     if (!S || !S.so || !S.so.bg || !KIT.sd.length) return KIT.foods;
+    var fs = S.fs || {}, on = (Q && Q.w.length > 0) || b === "g" || b === "m" || (fs.m || []).length > 0 || (fs.g || []).some(function (l) { return String(l).indexOf("bgd|") === 0; });
+    return on ? KIT.foods.concat(KIT.sd) : KIT.foods;
+  }
+  function srchItemsKB_t250(S, Q, b) {   // Т233 (Chris 27.11 22:3x): храните на каталога; в „Храни“ (книгата и логът — so.bg) — и ястията, щом се търси или е избрано в „Готови ястия“ / „Моите“
+    //   (b — броят до листата на тази папка: изборът там ги показва); без нищо — само храните, както досега
+    if (!S || !S.so || !S.so.bg || !KIT.sd.length) return KIT.foods;
+    if (S.so.mine) return kitMineItems(); if (S.so.cat) return KIT.sd.concat(fitFoods()); return KIT.foods;   // черновата 05.12 (Chris 21:02–21:10): логът — Текст · Храни · Рецепти · Моите (огледалото на кухнята); „Режим“ — най-горе в „Моите“; „Храни“ — само храните
     var fs = S.fs || {}, on = (Q && Q.w.length > 0) || b === "g" || b === "m" || (fs.m || []).length > 0 || (fs.g || []).some(function (l) { return String(l).indexOf("bgd|") === 0; });
     return on ? KIT.foods.concat(KIT.sd) : KIT.foods;
   }
@@ -8159,12 +8249,21 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var i = document.getElementById(S.si.q), w = c.getBoundingClientRect().width || Math.ceil(c.textContent.length * 7.4);   // скрит раздел (книгата преди показа) — по броя на знаците; kitShow мери наново
     if (i) i.style.paddingRight = Math.ceil(w + 22) + "px";
   }
-  function srchHead(S) {   // заглавният ред — бутоните на колоните (↓ · ↑ · без)
+  function srchHead(S) { if (KU.on) return srchHead_t250.apply(this, arguments);   // заглавният ред — бутоните на колоните (↓ · ↑ · без)
     return '<div class="khead">' + (S.so && S.so.hl ? '<span class="khl">' + esc(S.so.hl) + "</span>" : "<span></span>") + MAC4.map(function (s) {   // Т199 Е4: редът — MAC4 (бутоните и видът — заключени, 00:11); Т228: „на порция“ в колоната на името
       var on = S.sort === s[0];
       return '<button type="button" data-ks="' + s[0] + '"' + (on ? ' class="on"' : "") + ' aria-pressed="' + on + '">' + s[1] + (on ? (S.dir < 0 ? "↓" : "↑") : "") + "</button>";
     }).join("") + "<span></span></div>";
   }
+  function srchHead_t250(S) {   // заглавният ред — бутоните на колоните (↓ · ↑ · без)
+    return '<div class="khead">' + (S.so && S.so.hl ? '<span class="khl">' + esc(S.so.hl) + "</span>" : "<span></span>") + MAC4.map(function (s) {   // Т199 Е4: редът — MAC4 (бутоните и видът — заключени, 00:11); Т228: „на порция“ в колоната на името
+      var on = S.sort === s[0];
+      return '<button type="button" data-ks="' + s[0] + '"' + (on ? ' class="on"' : "") + ' aria-pressed="' + on + '">' + s[1] + (on ? (S.dir < 0 ? "↓" : "↑") : "") + "</button>";
+    }).join("") + (S.nomk || (S.so && S.so.mine) ? "<span></span>" : mkHeadBtn(S)) + "</div>";   // черновата 05.12 (Chris 22:06): „Моите“ — без колоната на знака
+  }
+  function mkOrd(S) { return ["like", "try", "no"]; }   // черновата 05.12 (Chris 20:41–20:44): знакът — колона след ккал, само подрежда (★ → ? → ✕ → без); бутонът „Любими“ и папката „Моите“ — вън
+  function mkHeadBtn(S) { var on = S.sort === "mk", o = mkOrd(S), k = on ? o[S.dir - 1] : o[0]; return '<button type="button" class="kmk' + (on ? " on" : "") + '" data-ks="mk" aria-pressed="' + on + '" aria-label="Подреди по знака">' + (k === "added" ? "✓" : KIT_SYM[k]) + "</button>"; }
+  function mkSortA(S, a, has) { var k = mkOrd(S)[S.dir - 1]; return a.sort(function (x, y) { return (has(y, k) ? 1 : 0) - (has(x, k) ? 1 : 0) || kitAlpha(x, y); }); }   // знакът — горе, азбучно; останалите — под тях, азбучно
   function srchHtml(S) {   // полето + редът; в "dd" — и мястото на падащия списък (слой)
     var o = S.so, I = S.si, dd = o.mode === "dd", ph = o.ph || "Търси храна";
     return '<div class="srch' + (dd ? " sdd" : "") + '" data-sctx="' + esc(S.sk) + '"><div class="ksrch">' + ic("search")
@@ -8173,7 +8272,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       + '<span class="scnt" id="' + I.cnt + '"></span></div>'
       + '<div class="kfrow"><div class="kchips kfsel" id="' + I.sel + '">' + kitCatRow(S) + "</div></div></div>";
   }
-  function srchList(S) { if (S === KIT) kitList(); else if (S.so && S.so.tree) (S.so.tree.list || fitList)(); else srchDdFill(S, true); }   // Т228: Fit рецептите — своят списък   // търсенето / „Търси във всичко“ → списъкът и броят
+  function srchList(S) { if (KU.on) return srchList_t250.apply(this, arguments); if (S === KIT) kitList(); else if (S.so && S.so.tree) (S.so.tree.list || fitList)(); else srchDdFill(S, true); }   // Т228: Fit рецептите — своят списък   // търсенето / „Търси във всичко“ → списъкът и броят
+  function srchList_t250(S) { if (S === KIT) kitList(); else if (S.so && S.so.tree && S.so.mode !== "dd") (S.so.tree.list || fitList)(); else srchDdFill(S, true); }   // Т228: Fit рецептите — своят списък   // търсенето / „Търси във всичко“ → списъкът и броят
   function srchApply(S) {   // филтрите / ★ / × → списъкът, броят и редът; отвореният балон „Филтри“ — на новия бутон
     srchUse(S); srchList(S);
     var row = document.getElementById(S.si.sel); if (row) row.innerHTML = kitCatRow(S);
@@ -8247,7 +8347,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       var t = e.target;
       Object.keys(SRCH).forEach(function (k) {
         var S = SRCH[k]; if (!S.sdd) return;
-        var r = srchRoot(S); if (r && r.contains(t)) return;
+        var r = srchRoot(S); if (r && r.contains(t) && (!KU.on || t.id === S.si.q || (t.closest && t.closest("button, input, select, textarea, label, a, .sdl")))) return;   // Т250 (черновата, Chris 05.12 18:06): празното в реда с филтрите — също „извън“
         if (t.closest && t.closest(".ipop, .tp, .fpk, .vpage")) return;   // Т234 (Chris 28.11 07:43–08:41) (т. 8): и страницата над него
         srchDdOpen(S, false);
       });
@@ -8255,7 +8355,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     document.addEventListener("mousedown", function (e) { if (e.target.closest && e.target.closest(".sdl")) e.preventDefault(); });   // списъкът не взема фокуса от полето
     document.addEventListener("click", function (e) {
       var t = e.target, S = srchOf(t); if (!S) return;
-      if (t.id === S.si.q) { if (S.so.mode === "dd" && !t.disabled) srchDdOpen(S, true); return; }   // натискане на полето — пада списъкът
+      if (t.id === S.si.q) { if (S.so.mode === "dd" && !t.disabled) srchDdOpen(S, KU.on ? !S.sdd : true); return; }   /* Т250 (Chris 05.12 18:02): ново натискане — прибира */   // натискане на полето — пада списъкът
       var b = t.closest && t.closest("button"); if (!b || b.disabled) return;
       var v;
       if ((v = b.getAttribute("data-spick"))) { srchPick(S, KIT.byId[v]); return; }
@@ -8265,9 +8365,10 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       else if (b.hasAttribute("data-klic")) { licTog(S); S.all = false; srchApply(S); }   // Т240: „Лични“ — само личните (листът „lic“ в „Моите“)   // ★ — същото като „★ Любими“ в „Моите“
       else if (b.hasAttribute("data-kall")) { S.all = true; srchList(S); }   // „Търси във всичко“ — без филтрите (изборът остава)
       else if ((v = b.getAttribute("data-ks"))) {   // ↓ / ↑ / без
-        if (S.sort !== v) { S.sort = v; S.dir = -1; } else if (S.dir < 0) S.dir = 1; else { S.sort = ""; S.dir = 0; }
+        if (KU.on && v === "mk") { if (S.sort !== "mk") { S.sort = "mk"; S.dir = 1; } else if (S.dir < mkOrd(S).length) S.dir++; else { S.sort = ""; S.dir = 0; } }   // Т250: знакът — всяко натискане: следващият знак горе; накрая — без
+        else if (S.sort !== v) { S.sort = v; S.dir = -1; } else if (S.dir < 0) S.dir = 1; else { S.sort = ""; S.dir = 0; }
         if (S === KIT) { var hd = document.querySelector("#p-kuhnya .klist > .khead"); if (hd) hd.outerHTML = kitHead(); kitList(); }
-        else if (S.so && S.so.tree) { var fh = document.querySelector('.fitl[data-sctx="' + S.sk + '"] > .khead'); if (fh) fh.outerHTML = srchHead(S); (S.so.tree.list || fitList)(); }   // Т228; Т233 (Chris 27.11 22:3x): и „Български ястия“ (своят списък)
+        else if (S.so && S.so.tree && (!KU.on || S.so.mode !== "dd")) { var fh = document.querySelector('.fitl[data-sctx="' + S.sk + '"] > .khead'); if (fh) fh.outerHTML = srchHead(S); (S.so.tree.list || fitList)(); }   // Т228; Т233 (Chris 27.11 22:3x): и „Български ястия“ (своят списък)
         else srchDdFill(S, true);
       }
     });
@@ -8397,6 +8498,33 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   var MV = { off: false }, MV_PD = { t: 0, el: null };   // MV.off — само старите тестове (__app.t247old); MV_PD — последното докосване (къде, кога)
   function mvKey() { var on = !MV.off; document.documentElement.classList.toggle("t247k", on); return on; }   // Т247ж (DEC-0243; Chris 17:10): ЗА ВСИЧКИ — клиентите и изгледите на треньора; MV.off — само старите тестове   // Т247 (DEC-0241): ЕДИНСТВЕНИЯТ ключ на „цялостното усещане“ — само своят акаунт на треньора (coach_self; ?c= на своя); новото — само под html.mv
   function mvOn() { return document.documentElement.classList.contains("t247k"); }   // Т247 Е1 (v1.105.1): класът е „t247k“, не „mv“ — „.mv“ е старият клас на мерките (white-space: nowrap) и на <html> спираше пренасянето на всички текстове (Chris 12:57)
+  // ════════ Т250 (DEC-0246…0260; Chris 06.12.2026 00:10 „давай да завършим за да пуснем строежа само в моя акаунт“): КУХНЯТА И ЛОГЪТ ПО ЧЕРНОВАТА ════════
+  //   САМО своят акаунт на Chris: kuKey() — COACH_SELF (своят акаунт в аппа) или COACH_OWN (?c= на своя акаунт); класът на <html> — „t250k“ (уникален, grep).
+  //   Клиентите и огледалото — както досега. Източникът — infografiki/kuhnya_chernova/app.html (v42). Сменените функции — двойки: старата и NAME_t250
+  //   (черновата); в началото на старата — „if (KU.on) return NAME_t250…“. Новите функции и слушатели — на местата си, слушателите — само при ключа.
+  //   Данните (знаците ⊘, видовете на готовите ястия, „Готови ястия“, табовете на лога, ⓘ) — kuData(on): подмяна при ключа, връщане без него.
+  //   KU.off — само старите тестове на своя акаунт (__app.t250old).
+  var KU = { off: false, on: false }, KU_OLD = null;
+  var INFO_T250 = {"log": {"t": "Лог", "b": ["Логът е измерването: от него и от теглото ти излиза при колко храна тялото ти стои на място. На това число се строи планът ти.", "Тук пишеш всичко, което ядеш и пиеш — най-добре в момента, или до края на деня.", "Към всяка храна сложи и колко. Имаш ли везна — претегли и пиши грамовете: така е най-точно. Нямаш ли — пиши на око: шепа, лъжица, резен, филия, купичка, чаша. И двете вършат работа.", "Часът се слага сам; можеш да го смениш. Днешните записи се поправят с молива и се трият с кошчето — до края на деня.", "„Тренировка“ горе вдясно отбелязва, че днес тренираш, и в колко часа. Тренировката застава в деня на своя час, между храненията — така се вижда какво си ял преди и след нея. В ден без тренировка не се отбелязва нищо.", "Целта са 21 дни с поне един запис. Виж „Защо 21 дни?“ горе вдясно."]}, "kd_dishes": {"t": "Ядене (1 бр)", "b": ["Тук са яденетата, които си сглобил — по едно за едно хранене. Яденето може да е само от храни или с рецепти в него: супа, основно и десерт заедно.", "До всяко са белтъкът, въглехидратите, мазнините и калориите на цялото ядене. С „+“ до броя се сглобява ново; името отваря продуктите и грамовете. В лога яденетата са в „Моите“."]}, "kd_recs": {"t": "Моите рецепти", "b": ["Рецептата е за цяло ястие, което се готви — торта, мусака, баница. Числата до нея са на 100 г. В лога е в „Моите“ и се записва на порции, на резени или на грамове.", "С „+“ до броя се прави нова. Рецептите със знак са твои версии на рецепти от „Рецепти“: сърцето — от „Fit рецепти“, тенджерата — от „Готови ястия“."]}, "kd_reg": {"t": "Режим", "b": ["Режимът го съставя треньорът за теб — храненията, с продуктите и грамовете. В него може да има и храни, които ги няма в кухнята. В лога е в „Моите“ → „Режим“: избираш храненето и колко от него си изял.", "Когато режимът се смени, предишният остава най-долу в „Архив“, с датите, през които е важал — от него също може да се запише хранене в лога."]}, "kd_fit": {"t": "Fit рецепти", "b": ["Fit рецептите са общ каталог с протеинови закуски, основни ястия, десерти и междинни хранения. Всяка рецепта е сметната по нашата база храни: продуктите са нето, готовото тегло е претеглено или изчислено, а порцията има своите грамове.", "В лога са в „Рецепти“ и се записват направо — на порция или на грамове. „Направи своя версия“ отваря рецептата като твоя, със същите продукти: тя отива в „Моите рецепти“ със знака на сърцето, а тук остава същата."]}, "kd_bg": {"t": "Готови ястия", "b": ["Готовите ястия са общ каталог с нашите познати ястия — супи, яхнии, салати, сосове и разядки, тестени и десерти. Всяко е сметнато по нашата база храни: продуктите са нето, готовото тегло — от фирата, а порцията има своите грамове.", "В лога са в „Рецепти“ и се записват направо — на порция, на парче или на грамове. „Направи своя версия“ отваря ястието като твоя рецепта, със същите продукти: тя отива в „Моите рецепти“ със знака на тенджерата, а тук остава същото."]}, "kd_srch": {"t": "Търсенето", "b": ["„Филтри“ стеснява списъка — при храните по група, произход и какво носи храната, при рецептите по вид, какво носи и основен продукт. П, В, М и ккал подреждат от най-много към най-малко.", "Знакът след ккал подрежда отбелязаните — първо ★ харесвам, после ? ще опитам, после ⊘ не ям — горе, по азбука. Знакът се слага в балона на храната или на рецептата."]}, "kd_pick": {"t": "Количеството", "b": ["Количеството може да е в грамове или в мярката на храната — купа, лъжица, брой, порция. Състоянието е важно: 100 г сварен ориз и 100 г сух ориз са различни числа.", "„＋ Още“ събира няколко храни и рецепти в едно хранене — с един час — и „Запиши“ ги записва наведнъж."]}};   // Т250: ⓘ — новите текстове от черновата (одобрението — CDB-GYM, approve.py)
+  function kuKey() { var on = !KU.off && (COACH_SELF || COACH_OWN); KU.on = on; document.documentElement.classList.toggle("t250k", on); kuData(on); return on; }
+  function kuData(on) {   // Т250: данните на черновата — при ключа; без него — старите (връщат се)
+    var k;
+    if (on && !KU_OLD) {
+      KU_OLD = { KIT_LISTS: KIT_LISTS, KIT_SYM: KIT_SYM, KIT_MKS: KIT_MKS, FB_DK: FB_DK, BGD_LBL: BGD_LBL, LG_TABS: LG_TABS, INFO: {} };
+      KIT_LISTS = [["like", "★", "Харесвам"], ["no", "⊘", "Не ям"], ["try", "?", "Ще опитам"]]; KIT_SYM = { like: "★", no: "⊘", try: "?" };   // Chris 20:48: „Не ям“ — ⊘
+      KIT_MKS = [["like", "★", "Любими"], ["no", "⊘", "Не ям"], ["try", "?", "Ще опитам"]];
+      FB_DK = ["супи и чорби", "яхнии и манджи", "пълнени", "тестени", "салати", "сосове и разядки", "скара", "основни", "гарнитури", "десерти"];   // DEC-0259 т. 5
+      BGD_LBL = "Готови ястия";   // Chris 17:14
+      LG_TABS = [["free", "Текст", "log"], ["base", "Храни", "search"], ["cat", "Рецепти", "soupbowl"], ["mine", "Моите", "mybox"]];   // DEC-0253
+      LG.ds.nomk = true; if (!LG.tray) LG.tray = []; if (LG.ttm === undefined) LG.ttm = ""; LG.tbusy = false;
+      for (k in INFO_T250) { KU_OLD.INFO[k] = INFO[k]; INFO[k] = INFO_T250[k]; }
+    } else if (!on && KU_OLD) {
+      KIT_LISTS = KU_OLD.KIT_LISTS; KIT_SYM = KU_OLD.KIT_SYM; KIT_MKS = KU_OLD.KIT_MKS; FB_DK = KU_OLD.FB_DK; BGD_LBL = KU_OLD.BGD_LBL; LG_TABS = KU_OLD.LG_TABS;
+      delete LG.ds.nomk;
+      for (k in KU_OLD.INFO) { if (KU_OLD.INFO[k] === undefined) delete INFO[k]; else INFO[k] = KU_OLD.INFO[k]; }
+      KU_OLD = null;
+    }
+  }
   // ════════ Т247 Е3 (1) (Chris 12:57; памет „числата в колони“): ЧИСЛАТА В КОЛОНИ ДО ЗНАКА — всяка таблица под html.t247k ════════
   //   Колона е числова, ако поне 2 и поне 60 % от непразните клетки са „число [единица]“ (клетки само с текст — без елементи вътре). Числото:
   //   цялата част вдясно, дробната — допълнена до най-дългата в колоната с U+2007 (няма запетая, а другите имат — U+2008 + U+2007); единицата —
@@ -8588,7 +8716,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var pre = P.m === "frac" ? (r.frac === 1 ? "цялото " + w[0] : fpkFrLbl(r.frac) + " от " + w[1]) + " " : "";
     return pre + "= " + (r.g != null ? kitG(r.g) + " г · " : "") + r.kc + " ккал · П " + num1(r.p) + " · В " + num1(r.c) + " · М " + num1(r.fat);
   }
-  function fpkHtml(P) {
+  function fpkHtml(P) { if (KU.on) return fpkHtml_t250.apply(this, arguments);
     var f = P.f, o = P.o, m = P.m, us = m === "food" || m === "units" ? fpkUs(P) : [], sts = m === "food" || m === "sizes" ? kitStates(f) : [];
     var stSel = !sts.length ? "" : sts.length > 1 ? '<select class="fpks" aria-label="Състояние">' + sts.map(function (s) { var v = s.base ? "" : s.s; return '<option value="' + esc(v) + '"' + (P.st === v ? " selected" : "") + ">" + esc(s.s) + "</option>"; }).join("") + "</select>"
       : '<span class="fpks fpk1">' + esc(sts[0].s) + "</span>";
@@ -8607,13 +8735,40 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       + '<div class="fpkbb"><button type="button" class="btn" data-fpkok="1"' + ok + ">" + (o.log ? "Запиши" : "Добави") + '</button><button type="button" class="btn ghost" data-fpkx="1">Отказ</button></div></div>'
       + '<div class="fpkm" role="status"></div></div>';
   }
-  function fpkSync(P) {   // сметката на живо, сивото число, бутонът
+  function fpkHtml_t250(P) {
+    var f = P.f, o = P.o, m = P.m, us = m === "food" || m === "units" ? fpkUs(P) : [], sts = m === "food" || m === "sizes" ? kitStates(f) : [];
+    var stSel = !sts.length ? "" : sts.length > 1 ? '<select class="fpks" aria-label="Състояние">' + sts.map(function (s) { var v = s.base ? "" : s.s; return '<option value="' + esc(v) + '"' + (P.st === v ? " selected" : "") + ">" + esc(s.s) + "</option>"; }).join("") + "</select>"
+      : '<span class="fpks fpk1">' + esc(sts[0].s) + "</span>";
+    var row = m === "frac" ? FPK_FR.map(function (x) { var on = Math.abs(P.fr - x[0]) < 1e-6; return '<button type="button" class="fpkf' + (on ? " on" : "") + '" data-fpkfr="' + x[0] + '" aria-pressed="' + on + '">' + x[1] + "</button>"; }).join("")
+      : m === "sizes" ? ["S", "M", "L"].map(function (s) { return '<button type="button" class="fpksz' + (P.s === s ? " on" : "") + '" data-fpksz="' + s + '" aria-pressed="' + (P.s === s) + '">' + KIT_SZ[s] + "</button>"; }).join("") + stSel
+      : '<input type="text" class="fpka" inputmode="decimal" autocomplete="off" aria-label="Количество" value="' + esc(P.amt) + '"' + (o.ph ? ' placeholder="' + esc(o.ph(P)) + '"' : "") + ">"
+        + '<select class="fpku" aria-label="Мярка">' + (m === "units" ? "" : '<option value="-1"' + (P.unit < 0 ? " selected" : "") + ">г</option>")
+        + us.map(function (u, i) { return '<option value="' + i + '"' + (P.unit === i ? " selected" : "") + ">" + esc(u.u) + (m === "units" && u.u === "г" && u.gr === 1 ? "" : " (" + kitG(u.gr) + " г)") + "</option>"; }).join("") + "</select>" + stSel;   // Т199 Е3: рецептата — и „г“
+    var ok = fpkOk(P) ? "" : " disabled";
+    return '<div class="fpk lay' + (o.log ? " fpklog" : "") + ((m === "food" || m === "units") && !o.okEmpty ? " fpkq" : "") + '" data-fpkm="' + m + '" role="group" aria-label="' + esc(f.n) + '" tabindex="-1">'
+      + '<div class="fpkh"><b class="fpkn">' + (f.lic ? licMkHtml() : "") + esc(f.n) + (o.mark || "") + (o.info ? infoBtn(o.info) : "") + "</b>" + (o.link ? '<button type="button" class="fpkl" data-fpkl="1">' + esc(o.link.t) + "</button>" : "") + "</div>"
+      + (o.desc ? '<div class="fpkd">' + esc(o.desc) + "</div>" : "")
+      + '<div class="fpkr fpk-' + m + '"' + (m === "frac" ? ' role="group" aria-label="Колко от него"' : "") + ">" + row + "</div>"
+      + '<div class="fpkc">' + fpkCalc(P) + "</div>"
+      + '<div class="fpkb">' + (o.log && !(o.tray && LG.tray.length) ? '<input type="text" class="fpkt tpin" readonly inputmode="none" autocomplete="off" value="' + esc(P.tm) + '" aria-label="Час" aria-haspopup="dialog" aria-expanded="false">' : "")
+      + '<div class="fpkbb">' + (o.log && o.tray && LG.tray.length ? '<button type="button" class="btn" data-fpkmore="1"' + ok + ">" + (o.tedit != null ? "Промени" : "＋ В храненето") + "</button>"
+        : '<button type="button" class="btn" data-fpkok="1"' + ok + ">" + (o.fixid ? "Промени" : o.log ? "Запиши" : "Добави") + "</button>" + (o.log && o.tray ? '<button type="button" class="btn ghost" data-fpkmore="1"' + ok + ">＋ Още</button>" : "")) + '<button type="button" class="btn ghost" data-fpkx="1">Отказ</button></div></div>'   // черновата 05.12 (Chris 22:22–22:24; Полина 04.12 „не ми дава всичко да се запише заедно“): „＋ Още“ → тавичката „Хранене“ — един час, „Запиши всичко“; една храна — „Запиши“, както е
+      + '<div class="fpkm" role="status"></div></div>';
+  }
+  function fpkSync(P) { if (KU.on) return fpkSync_t250.apply(this, arguments);   // сметката на живо, сивото число, бутонът
     var c = P.el.querySelector(".fpkc"); if (c) c.textContent = fpkCalc(P);
     var a = P.el.querySelector(".fpka"); if (a && P.o.ph) a.placeholder = P.o.ph(P);
     var b = P.el.querySelector("[data-fpkok]"); if (b) b.disabled = !fpkOk(P) || !!P.busy;
     var m = P.el.querySelector(".fpkm"); if (m && !P.busy) m.textContent = "";
   }
-  function fpkOpen(host, f, o) {
+  function fpkSync_t250(P) {   // сметката на живо, сивото число, бутонът
+    var c = P.el.querySelector(".fpkc"); if (c) c.textContent = fpkCalc(P);
+    var a = P.el.querySelector(".fpka"); if (a && P.o.ph) a.placeholder = P.o.ph(P);
+    var b = P.el.querySelector("[data-fpkok]"); if (b) b.disabled = !fpkOk(P) || !!P.busy;
+    var bm = P.el.querySelector("[data-fpkmore]"); if (bm) bm.disabled = !fpkOk(P) || !!P.busy;
+    var m = P.el.querySelector(".fpkm"); if (m && !P.busy) m.textContent = "";
+  }
+  function fpkOpen(host, f, o) { if (KU.on) return fpkOpen_t250.apply(this, arguments);
     if (!host || !f || !host.parentNode) return null;
     if (FPK) fpkClose(true);
     o = o || {};
@@ -8640,6 +8795,49 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       var v;
       if (b.hasAttribute("data-fpkx")) { if (!P.busy) fpkClose(true); }
       else if (b.hasAttribute("data-fpkok")) fpkSave(P);
+      else if (b.hasAttribute("data-fpkl")) { if (P.o.link && P.o.link.go) P.o.link.go(P); }
+      else if ((v = b.getAttribute("data-fpksz")) || (v = b.getAttribute("data-fpkfr"))) {
+        var fr = b.hasAttribute("data-fpkfr");
+        if (fr) P.fr = +v; else P.s = P.s === v ? null : v;
+        Array.prototype.forEach.call(P.el.querySelectorAll(fr ? "[data-fpkfr]" : "[data-fpksz]"), function (x) { var on = fr ? Math.abs(+x.getAttribute("data-fpkfr") - P.fr) < 1e-6 : x.getAttribute("data-fpksz") === P.s; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); });
+        fpkSync(P);
+      }
+    });
+    P.el.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.classList.contains("fpka")) { e.preventDefault(); fpkSave(P); } });
+    var fa = o.log && P.amt === "" ? P.el.querySelector(".fpka") : null;   // Т221 (3) (Chris 25.11 21:47 „да излиза“): логът, грамовете са задължителни (храна · рецепта само в „г“) → полето е на фокус в СЪЩОТО натискане (iOS вади клавиатурата само така); мястото над нея — kbFit
+    try { (fa || P.el).focus({ preventScroll: true }); } catch (x) {}
+    if (!P.ov) try { P.el.scrollIntoView({ block: "nearest" }); } catch (x) {}
+    return P;
+  }
+  function fpkOpen_t250(host, f, o) {
+    if (!host || !f || !host.parentNode) return null;
+    if (FPK) fpkClose(true);
+    o = o || {};
+    var m = fpkMode(o), P = { f: f, o: o, m: m, host: host, unit: m === "units" ? 0 : -1, amt: o.amt == null ? (m === "units" ? "1" : "") : String(o.amt), st: o.remember === false || m === "units" || m === "frac" ? "" : fpkSt0(f), s: null, fr: 1, tm: o.log ? o.tm || nowHM() : "", busy: false };
+    var w = document.createElement("div"); w.innerHTML = fpkHtml(P); P.el = w.firstChild;
+    if (o.rec) P.el.insertAdjacentHTML("beforeend", '<p class="vprl fpkrec"><button type="button" class="dlink" data-vprec="' + esc(o.rec) + '">Цялата рецепта ›</button></p>');
+    P.ov = o.over && o.over.isConnected ? o.over : null;   // Т199 Е3: над списъка (логът) — в body, по правилото на балона над списък (fpkPlace)
+    if (P.ov) { P.el.classList.add("fpkov"); document.body.appendChild(P.el); fpkPlace(P); layCover(P.el, P.ov); popFit(P.el); P.y = barY(); P.rs = function () { fpkPlace(P); }; window.addEventListener("resize", P.rs); if (window.visualViewport) window.visualViewport.addEventListener("resize", P.rs); }   // целият балон — над лентата долу (страницата се вдига, както при „Изядох“)
+    else { host.hidden = true; host.parentNode.insertBefore(P.el, host.nextSibling); }
+    FPK = P;
+    P.L = layerOpen({ k: "fpk", st: { fpk: 1 }, el: P.el, drag: { down: false }, close: function () { if (FPK === P) fpkClose(true); } });   // Т181
+    P.el.addEventListener("input", function (e) { var t = e.target; if (t.classList.contains("fpka")) { P.amt = t.value; fpkSync(P); } });
+    P.el.addEventListener("change", function (e) {
+      var t = e.target;
+      if (t.classList.contains("fpku")) {
+        var g0 = fpkIsG(P); P.unit = +t.value;
+        if (P.m === "units" && fpkIsG(P) !== g0) { var ai = P.el.querySelector(".fpka"); P.amt = g0 ? "1" : ""; if (ai) ai.value = P.amt; }   // Т221: мярката → „г“ — празно; обратно — 1 (Т199 Е3 беше 1 ↔ 100)
+        var su = P.m === "food" ? fpkUnitSt(f, fpkUs(P)[P.unit]) : null;   // „… (варено)“ → и състоянието
+        if (su !== null && su !== P.st) { P.st = su; var ss = P.el.querySelector("select.fpks"); if (ss) ss.value = su; }
+        fpkSync(P);
+      } else if (t.classList.contains("fpks")) { P.st = t.value || ""; fpkSync(P); }
+    });
+    P.el.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("button"); if (!b || b.disabled) return;
+      var v;
+      if (b.hasAttribute("data-fpkx")) { if (!P.busy) fpkClose(true); }
+      else if (b.hasAttribute("data-fpkok")) fpkSave(P);
+      else if (b.hasAttribute("data-fpkmore")) lgTrayAdd(P);
       else if (b.hasAttribute("data-fpkl")) { if (P.o.link && P.o.link.go) P.o.link.go(P); }
       else if ((v = b.getAttribute("data-fpksz")) || (v = b.getAttribute("data-fpkfr"))) {
         var fr = b.hasAttribute("data-fpkfr");
@@ -8721,12 +8919,20 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (s) { e.preventDefault(); e.stopPropagation(); delStep(s.closest(".delq")); return; }
     if (t.closest(".delq .mno") || t.closest(".ldel, .mdel, [data-ddel], .cmenu .cmdel")) DEL2 = null;   // отказ / ново питане — пак от първото
   }, true);
-  function kitCatRow(S) {   // „Филтри · N“ (N — без ★) · ★ (само звездата; свети, когато е избрана) · [ⓘ — opts.info] · избраните с ×
+  function kitCatRow(S) { if (KU.on) return kitCatRow_t250.apply(this, arguments);   // „Филтри · N“ (N — без ★) · ★ (само звездата; свети, когато е избрана) · [ⓘ — opts.info] · избраните с ×
     srchUse(S || KIT); S = SX;
     var ap = kitApplied(), fav = kitFavOn();
     return '<button type="button" class="kchip kfbtn kic' + (ap.length ? " kfon" : "") + '" data-info="kfilt" data-kfilt="1" data-fctx="' + esc(S.sk || "book") + '" aria-haspopup="dialog" aria-expanded="false" aria-label="' + (ap.length ? "Филтри · " + ap.length : "Филтри") + '" title="Филтри">'
         + (ap.length ? '<span class="kfnum" aria-hidden="true">' + ap.length + "</span>" : ic("filter")) + "</button>"   // Т240 етап 2 (Chris 19:2x): 0 — фунията; N — включеният вид и числото N в средата (името — в aria-label)
       + '<button type="button" class="kchip kstar kic' + (fav ? " on" : "") + '" data-kfav="1" aria-pressed="' + fav + '" aria-label="Любими" title="Любими">' + ic("star") + "</button>" + (licIn(S) ? licChip(S) : "") + (S.so && S.so.info ? infoBtn(S.so.info) : "")
+      + ap.map(function (a) { return '<button type="button" class="kchip on ksel" data-kx="' + a[0] + '" data-kv="' + esc(a[1]) + '" aria-label="Махни: ' + esc(a[2]) + '">' + esc(a[2]) + ' <span aria-hidden="true">×</span></button>'; }).join("");
+  }
+  function kitCatRow_t250(S) {   // „Филтри · N“ (N — без ★) · ★ (само звездата; свети, когато е избрана) · [ⓘ — opts.info] · избраните с ×
+    srchUse(S || KIT); S = SX;
+    var ap = kitApplied(), fav = kitFavOn();
+    return '<button type="button" class="kchip kfbtn kic' + (ap.length ? " kfon" : "") + '" data-info="kfilt" data-kfilt="1" data-fctx="' + esc(S.sk || "book") + '" aria-haspopup="dialog" aria-expanded="false" aria-label="' + (ap.length ? "Филтри · " + ap.length : "Филтри") + '" title="Филтри">'
+        + (ap.length ? '<span class="kfnum" aria-hidden="true">' + ap.length + "</span>" : ic("filter")) + "</button>"   // Т240 етап 2 (Chris 19:2x): 0 — фунията; N — включеният вид и числото N в средата (името — в aria-label)
+      + (licIn(S) ? licChip(S) : "")   /* черновата 05.12 (Chris 20:41–20:44): знакът — колона след ккал, само подрежда (★ → ? → ✕ → без); бутонът „Любими“ и папката „Моите“ — вън */ + (S.so && S.so.info ? infoBtn(S.so.info) : "")
       + ap.map(function (a) { return '<button type="button" class="kchip on ksel" data-kx="' + a[0] + '" data-kv="' + esc(a[1]) + '" aria-label="Махни: ' + esc(a[2]) + '">' + esc(a[2]) + ' <span aria-hidden="true">×</span></button>'; }).join("");
   }
   function kitTreeOpen() {   // отворените папки (f) и групи (g); първо отваряне — „Какво носи“ и „Група“ (групите — затворени); Т228: друго дърво — своето (на устройството)
@@ -8742,9 +8948,27 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       + '<button type="button" class="ktn" data-ldrow="1" data-tf="' + b + '" data-tn="' + esc(n.id) + '" aria-pressed="' + (st === "on" ? "true" : st === "part" ? "mixed" : "false") + '"' + (dim ? ' aria-disabled="true"' : "") + '>'
       + '<span class="kmk" aria-hidden="true">' + (st === "on" ? "✓" : st === "part" ? "–" : "") + '</span><span class="klb">' + esc(n.label) + '</span><span class="kct">' + k + "</span></button></div>";
   }
-  function kitTreeHtml() {
+  function kitTreeHtml() { if (KU.on) return kitTreeHtml_t250.apply(this, arguments);
     var O = kitTreeOpen();
     return '<div class="kft">' + kitFold().map(function (fd, fi) {   // Т228: папките на контекста
+      var b = fd[0], open = O.f.indexOf(b) > -1, sm = kitSummary(b);
+      var h = '<div class="kfo' + (open ? " open" : "") + '" data-fo="' + b + '"><div class="kfoh"><button type="button" class="kfob" data-ldrow="1" data-kfo="' + b + '" aria-expanded="' + open + '"><span class="kar" aria-hidden="true">' + (open ? "▾" : "▸") + '</span><span class="kfot">' + fd[1] + "</span>"
+        + (!open && sm.length ? '<span class="kfos">: ' + esc(sm.join(", ")) + "</span>" : "") + "</button>"
+        + (sm.length ? '<button type="button" class="kfox" data-kfox="' + b + '" aria-label="Изчисти: ' + fd[1] + '">×</button>' : "")
+        + (fi === 0 ? '<button type="button" class="ipx" aria-label="Затвори">' + ic("close") + "</button>" : "") + "</div>";
+      if (open) {
+        var c = kitLeafCnt(b);
+        kitNodes(b).forEach(function (n) {
+          h += kitTnHtml(b, n, c);
+          if (n.kids && O.g.indexOf(n.id) > -1) n.kids.forEach(function (k) { h += kitTnHtml(b, k, c); });
+        });
+      }
+      return h + "</div>";
+    }).join("") + "</div>";
+  }
+  function kitTreeHtml_t250() {
+    var O = kitTreeOpen();
+    return '<div class="kft">' + kitFold().filter(function (fd) { return fd[0] !== "m" && !(fd[0] === "o" && SX.so && SX.so.cat); }).map(function (fd, fi) {   // Т228: папките на контекста   // черновата 05.12 (Chris 20:41–20:44): знакът — колона след ккал, само подрежда (★ → ? → ✕ → без); бутонът „Любими“ и папката „Моите“ — вън
       var b = fd[0], open = O.f.indexOf(b) > -1, sm = kitSummary(b);
       var h = '<div class="kfo' + (open ? " open" : "") + '" data-fo="' + b + '"><div class="kfoh"><button type="button" class="kfob" data-ldrow="1" data-kfo="' + b + '" aria-expanded="' + open + '"><span class="kar" aria-hidden="true">' + (open ? "▾" : "▸") + '</span><span class="kfot">' + fd[1] + "</span>"
         + (!open && sm.length ? '<span class="kfos">: ' + esc(sm.join(", ")) + "</span>" : "") + "</button>"
@@ -8802,7 +9026,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   //   точно веднага. Без ★ / ✕ / ? (отметките са за общата база) и без помненето на състоянието. id — „lic:“ + id (не се бие с базата).
   var LIC = { foods: [], L: 0 };
   function licIsId(id) { return String(id).indexOf("lic:") === 0; }
-  function licIn(S) { return !!S && (S === KIT || S.sk === "log") && LIC.foods.length > 0; }   // само в „Храни“ — книгата и логът
+  function licIn(S) { if (KU.on) return licIn_t250.apply(this, arguments); return !!S && (S === KIT || S.sk === "log") && LIC.foods.length > 0; }   // само в „Храни“ — книгата и логът
+  function licIn_t250(S) { return !!S && LIC.foods.length > 0 && !(S.so && S.so.cat); }   // ЧЕРНОВАТА (Chris 05.12 18:16): личните храни — НАВСЯКЪДЕ, където се търси храна (логът, книгата, „＋ Ястие“, „＋ Рецепта“, банката), щом човекът има лист
   function licMkHtml() { return '<span class="licmk" role="img" aria-label="лична храна">' + ic("tag") + "</span>"; }
   function licBrand(f) { var b = String(f && f.b || "").trim(); return b && b.toLowerCase() !== String(f.n || "").trim().toLowerCase() ? b : ""; }   // марката под името — само когато е различна (CDB-GYM 17:49: „А“)
   function licChip(S) { var on = (S.fs.m || []).indexOf("lic") > -1; return '<button type="button" class="kchip kstar klic kic' + (on ? " on" : "") + '" data-klic="1" aria-pressed="' + on + '" aria-label="Лични" title="Лични">' + ic("tag") + "</button>"; }
@@ -8840,8 +9065,14 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     });
     SX = sx;
   }
-  function kitRow(f, pick) {   // Т199 Е1: един ред за книгата и падащия списък (pick — натискането избира храната, не отваря балона ѝ)
+  function kitRow(f, pick) { if (KU.on) return kitRow_t250.apply(this, arguments);   // Т199 Е1: един ред за книгата и падащия списък (pick — натискането избира храната, не отваря балона ѝ)
     var mk = KIT.marks[f.id];
+    return '<button type="button" class="krow" ' + (pick ? 'data-spick="' + esc(f.id) + '" data-ldrow="1" role="option"' : 'data-info="' + (f.t === "dish" ? "kbg" : "kfood") + '" data-fid="' + esc(f.id) + '" aria-haspopup="dialog" aria-expanded="false"') + ">"
+      + '<span class="kn">' + (f.lic ? licMkHtml() + esc(f.n) + (licBrand(f) ? '<span class="kbr">' + esc(licBrand(f)) + "</span>" : "") : f.fitk ? esc(f.nm) + fitMkHtml() + esc(f.n.slice(f.nm.length)) : esc(f.n)) + "</span>" + kitKvHtml(f, false)   // Т199 Е4: числата — общите (под заглавния ред с подредбата — без буквите); Т229: копие от Fit — знакът до името
+      + '<span class="km' + (mk ? " k-" + mk : "") + '" aria-hidden="true">' + (mk ? KIT_SYM[mk] : "") + "</span></button>";
+  }
+  function kitRow_t250(f, pick) {   // Т199 Е1: един ред за книгата и падащия списък (pick — натискането избира храната, не отваря балона ѝ)
+    var mk = f.mk !== undefined ? f.mk : KIT.marks[f.id];
     return '<button type="button" class="krow" ' + (pick ? 'data-spick="' + esc(f.id) + '" data-ldrow="1" role="option"' : 'data-info="' + (f.t === "dish" ? "kbg" : "kfood") + '" data-fid="' + esc(f.id) + '" aria-haspopup="dialog" aria-expanded="false"') + ">"
       + '<span class="kn">' + (f.lic ? licMkHtml() + esc(f.n) + (licBrand(f) ? '<span class="kbr">' + esc(licBrand(f)) + "</span>" : "") : f.fitk ? esc(f.nm) + fitMkHtml() + esc(f.n.slice(f.nm.length)) : esc(f.n)) + "</span>" + kitKvHtml(f, false)   // Т199 Е4: числата — общите (под заглавния ред с подредбата — без буквите); Т229: копие от Fit — знакът до името
       + '<span class="km' + (mk ? " k-" + mk : "") + '" aria-hidden="true">' + (mk ? KIT_SYM[mk] : "") + "</span></button>";
@@ -9105,7 +9336,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var rec = d.k === "recipe", sized = d.st === "sized";
     return rec && d.m ? kitRecTbl(d) : sized && d.m ? kitDishTbl(d) : '<ul class="dit">' + (d.items || []).map(function (it) { return "<li>" + esc(kitItemTxt(it, sized)) + "</li>"; }).join("") + "</ul>";
   }
-  function kitDishRow(d) {   // редът — като в банката: името (+ „· пре трен“ / „· 100 г“) · П · В · М · ккал; отвореното — таблицата, приготвянето, % · ✎ 🗑
+  function kitDishRow(d) { if (KU.on) return kitDishRow_t250.apply(this, arguments);   // редът — като в банката: името (+ „· пре трен“ / „· 100 г“) · П · В · М · ккал; отвореното — таблицата, приготвянето, % · ✎ 🗑
     var rec = d.k === "recipe", me = kitCanW(), open = !!KIT.dio[d.id], ask = KIT.ask && KIT.ask.id === d.id, lbl = rec ? (Number(d.w) > 0 ? "100 г" : "100 г сурово") : "";
     var par = d.parent ? KIT.dishes.filter(function (x) { return x.id === d.parent; })[0] : null;
     return '<div class="bk kd" data-did="' + esc(d.id) + '"><button type="button" class="bkh" data-bkx="' + esc(d.id) + '" aria-expanded="' + open + '"><span class="bkn">' + esc(d.n) + (rec && fitSrc(d) ? fitMkHtml() : "") + (rec ? "" : kitTrTag(d.tr)) + (lbl ? " <i>· " + lbl + "</i>" : "") + "</span>"
@@ -9119,10 +9350,29 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       + (KIT.derr === d.id ? '<div class="dfxe">Неуспешно. Опитай пак.</div>' : "")
       + "</div></div></div>";
   }
-  function kitPanelHtml(k, title, inner, n, info) {   // панелът на аппа (като „Моите ястия“ в „Храна“): иконката · заглавието · ⓘ · броят
+  function kitDishRow_t250(d) {   // редът — като в банката: името (+ „· пре трен“ / „· 100 г“) · П · В · М · ккал; отвореното — таблицата, приготвянето, % · ✎ 🗑
+    var rec = d.k === "recipe", me = kitCanW(), open = !!KIT.dio[d.id], ask = KIT.ask && KIT.ask.id === d.id, lbl = rec ? (Number(d.w) > 0 ? "100 г" : "100 г сурово") : "";
+    var par = d.parent ? KIT.dishes.filter(function (x) { return x.id === d.parent; })[0] : null;
+    return '<div class="bk kd" data-did="' + esc(d.id) + '"><button type="button" class="bkh" data-bkx="' + esc(d.id) + '" aria-expanded="' + open + '"><span class="bkn">' + esc(d.n) + (rec ? kitSrcMk(d) : "") + (rec ? "" : kitTrTag(d.tr)) + (lbl ? " <i>· " + lbl + "</i>" : "") + "</span>"
+      + kitKvHtml(kitRowMac(d), true) + "</button>"
+      + '<div class="bki"' + (open ? "" : " hidden") + '><div class="dish">'
+      + (par ? '<p class="dpar">Промяна на „' + esc(par.n) + "“</p>" : "") + kitDishInner(d)
+      + (d.note ? '<div class="dprep"><b>Начин на приготвяне</b><p class="clamp">' + esc(d.note) + '</p><button type="button" class="dlink" data-vpo="' + esc(d.id) + '">' + (rec ? "Цялата рецепта" : "Цялото ястие") + " ›</button></div>" : "")
+      + '<div class="dfoot"><span class="dpc">' + (d.m ? pctCell(d.m) : "") + '</span><span class="dact">'
+      + kitCBtn("data-dedit", d.id, "dbtn", ic("edit"), "Промени ястието", me) + kitShareBtn(d) + kitCBtn("data-ddel", d.id, "dbtn", ic("trash"), "Изтрий ястието", me) + "</span></div>"
+      + (ask ? delAskHtml({ yes: "data-dyes", yv: d.id, no: "data-dno", nv: "1", busy: KIT.dbusy }) : "")   // Т199 Е1: двойното питане
+      + (KIT.derr === d.id ? '<div class="dfxe">Неуспешно. Опитай пак.</div>' : "")
+      + "</div></div></div>";
+  }
+  function kitPanelHtml(k, title, inner, n, info) { if (KU.on) return kitPanelHtml_t250.apply(this, arguments);   // панелът на аппа (като „Моите ястия“ в „Храна“): иконката · заглавието · ⓘ · броят
     // Т224 (Chris 26.11.2026 11:13, 11:27 — таблото с иконите, версия 43): „Моите ястия“ — клошът (dishes; беше ябълката „nutrition“), „Моите рецепти“ —
     //   листчето (recipes; беше книгата на кухнята — Chris 11:27 / 11:31: книгата остава само на кухнята в долната лента)
     return panelHtml("kd_" + k, k === "r" ? "recipes" : "dishes", title, "", inner, !!KIT.dopen[k], '<span class="lcnt">' + n + "</span>", info);
+  }
+  function kitPanelHtml_t250(k, title, inner, n, info, plus) {   // панелът на аппа (като „Моите ястия“ в „Храна“): иконката · заглавието · ⓘ · броят
+    // Т224 (Chris 26.11.2026 11:13, 11:27 — таблото с иконите, версия 43): „Моите ястия“ — клошът (dishes; беше ябълката „nutrition“), „Моите рецепти“ —
+    //   листчето (recipes; беше книгата на кухнята — Chris 11:27 / 11:31: книгата остава само на кухнята в долната лента)
+    return panelHtml("kd_" + k, k === "r" ? "recipes" : "dishes", title, "", inner, !!KIT.dopen[k], (plus || "") + '<span class="lcnt">' + n + "</span>", info);
   }
   function kitDopenRead() {   // прерисуване → панелите остават, както са (отварят се от общото окабеляване на акордеона — accSet)
     var p = P.kuhnya; if (!p) return;
@@ -9229,7 +9479,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       + kitCBtn("data-dtake", s.id, "btn dtake", "Вземи", "Вземи", !KIT.ro)
       + (KIT.derr === s.id ? '<div class="dfxe">Неуспешно. Опитай пак.</div>' : "") + "</div>";
   }
-  function kitDishesHtml() {
+  function kitDishesHtml() { if (KU.on) return kitDishesHtml_t250.apply(this, arguments);
     if (KIT.ed) return KIT.ed.mode === "recipe" ? kitRecEdHtml() : kitEdHtml();   // Т158б: рецептата
     var ds = KIT.dishes.filter(function (d) { return d.k !== "recipe"; }), rs = KIT.dishes.filter(function (d) { return d.k === "recipe"; });
     return '<div class="dtop">' + kitCBtn("data-dnew", "client", "btn", "＋ Ястие", "＋ Ястие", kitCanW()) + kitCBtn("data-dnew", "recipe", "btn", "＋ Рецепта", "＋ Рецепта", kitCanW()) + "</div>"   // т. 1: „＋ Комбинирай“ → „＋ Ястие“
@@ -9238,6 +9488,15 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       + kitRegHtml()   // Т223: третата карта — „Режим“
       + fitHtml()   // Т228: четвъртата — „Fit рецепти“
       + bgHtml()   // Т233 (Chris 27.11 22:3x): петата — „Български ястия“
+      + (KIT.shared.length ? '<div class="sec"><h2>Общи ястия</h2>' + KIT.shared.map(kitSharedCard).join("") + "</div>" : "");   // както в v1.57.0 (т. 2 — само „Моите ястия“ / „Моите рецепти“)
+  }
+  function kitDishesHtml_t250() {
+    if (KIT.ed) return KIT.ed.mode === "recipe" ? kitRecEdHtml() : kitEdHtml();   // Т158б: рецептата
+    var ds = KIT.dishes.filter(function (d) { return d.k !== "recipe"; }), rs = KIT.dishes.filter(function (d) { return d.k === "recipe"; });
+    var pl = function (k, l) { return kitCBtn("data-dnew", k, "lcnt lplus", "+", l, kitCanW()); };   // Chris 21:21 „не цял бутон за нищо! слагаме само при отворена карта един + до броя … в същия размер и цвят кръгче“   // черновата 05.12 (Chris 21:18 „моите ястия става: Ядене (1бр). после махаме двата бутона +ядене +рецепта и ги местим само с един + след като се отвори картата на техните акордеони“)
+    return kitPanelHtml("d", "Ядене (1 бр)", ds.length ? '<div class="bank">' + ds.map(kitDishRow).join("") + "</div>" : '<p class="kempty">Още няма ядене. Натисни „＋“ и сглоби първото.</p>', ds.length, "kd_dishes", pl("client", "Ново ядене"))
+      + kitPanelHtml("r", "Моите рецепти", rs.length ? '<div class="bank">' + rs.map(kitDishRow).join("") + "</div>" : '<p class="kempty">Още няма рецепти. Натисни „＋“.</p>', rs.length, "kd_recs", pl("recipe", "Нова рецепта"))   // Т158б; Т224 (Chris 26.11 11:17 „не виждам и карта рецепти?! нали говорихме за три?“): винаги, и празна — като празните „Моите ястия“
+      + kitRegHtml()   // Т223: третата карта — „Режим“ (черновата 05.12: „Fit рецепти“ и „Готови ястия“ — в таба „Рецепти“)
       + (KIT.shared.length ? '<div class="sec"><h2>Общи ястия</h2>' + KIT.shared.map(kitSharedCard).join("") + "</div>" : "");   // както в v1.57.0 (т. 2 — само „Моите ястия“ / „Моите рецепти“)
   }
   // ── Т223 (DEC-0127; Chris 26.11.2026 09:18–09:39): „Режим“ — третата карта в „Моите ястия“ (след „Моите ястия“ и „Моите рецепти“), с ⓘ (kd_reg).
@@ -9463,7 +9722,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     r._w = (r._n + " " + wd.join(" ")).split(" ").filter(Boolean).filter(function (t, i, a) { return a.indexOf(t) === i; });   // името + имената на продуктите
     return r;
   }
-  function fitLoad(keep) {   // каталогът — след базата храни (числата и групите на продуктите идват от нея); огледалото — като треньор (както coach_get_foodbase); Т229: keep — презареждане: без отговор — както е
+  function fitLoad(keep) { if (KU.on) return fitLoad_t250.apply(this, arguments);   // каталогът — след базата храни (числата и групите на продуктите идват от нея); огледалото — като треньор (както coach_get_foodbase); Т229: keep — презареждане: без отговор — както е
     var n = ++FIT.L, q;
     try { q = COACH || VIEW_AS ? sb.rpc("coach_get_fit_recipes", COACH ? { p_client_id: COACH_CID } : { p_token: token }) : sb.rpc("get_fit_recipes", { p_token: token }); } catch (x) { q = Promise.reject(x); }
     return Promise.resolve(q).then(function (res) { return res && !res.error ? res.data : null; }, function () { return null; }).then(function (d) {
@@ -9474,6 +9733,20 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       FIT.added = on && Array.isArray(d.added) ? d.added.filter(function (a) { return a && a.fit != null && a.id != null; }).map(function (a) { return { fit: a.fit, id: a.id }; }) : [];
       if (KIT.seg === "dishes" && !KIT.ed && document.getElementById("kBody")) kitBody();
       fitLgSync();   // Т229: знакът — и в отворения „Рецепти ▾“ на лога
+    });
+  }
+  function fitLoad_t250(keep) {   // каталогът — след базата храни (числата и групите на продуктите идват от нея); огледалото — като треньор (както coach_get_foodbase); Т229: keep — презареждане: без отговор — както е
+    var n = ++FIT.L, q;
+    try { q = COACH || VIEW_AS ? sb.rpc("coach_get_fit_recipes", COACH ? { p_client_id: COACH_CID } : { p_token: token }) : sb.rpc("get_fit_recipes", { p_token: token }); } catch (x) { q = Promise.reject(x); }
+    return Promise.resolve(q).then(function (res) { return res && !res.error ? res.data : null; }, function () { return null; }).then(function (d) {
+      if (n !== FIT.L || (keep && !d)) return;
+      var on = !!d && typeof d === "object" && d.on === true;
+      FIT.on = on; FIT.recipes = on && Array.isArray(d.recipes) ? d.recipes.map(fitPrep).filter(Boolean) : [];
+      FIT.fav = {}; (on && Array.isArray(d.fav) ? d.fav : []).forEach(function (id) { FIT.fav[String(id)] = true; });
+      FIT.added = on && Array.isArray(d.added) ? d.added.filter(function (a) { return a && a.fit != null && a.id != null; }).map(function (a) { return { fit: a.fit, id: a.id }; }) : [];
+      if (KIT.seg !== "foods" && !KIT.ed && document.getElementById("kBody")) kitBody();
+      fitLgSync();   // Т229: знакът — и в отворения „Рецепти ▾“ на лога
+      lgCatBars();   // черновата 05.12: „Fit рецепти“ — в „Рецепти“ на лога, щом Fit дойде
     });
   }
   function fitLgSync() {   // Т229: Fit дойде, а „Рецепти ▾“ в лога е отворен → редовете наново (знакът), превъртането вътре остава
@@ -9496,12 +9769,27 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var S = fitCtx();
     return fitPanel("", srchHtml(S) + '<div class="fitl" data-sctx="fit">' + srchHead(S) + '<div class="fitr" id="fitRows"></div><div class="knone" id="fitNone" hidden></div></div>', '<span class="lcnt">' + n + "</span>", false);
   }
-  function fitRow(r) {   // редът на книгата: името · П · В · М · ккал на порция · ★
+  function fitRow(r) { if (KU.on) return fitRow_t250.apply(this, arguments);   // редът на книгата: името · П · В · М · ккал на порция · ★
     var fv = fitFavOn(r);
     return '<button type="button" class="krow" data-info="kfit" data-fit="' + esc(r.id) + '" aria-haspopup="dialog" aria-expanded="false"><span class="kn">' + esc(r.n) + "</span>"
       + kitKvHtml(kitR1m({ p: r.p, c: r.c, f: r.f, kc: r.kc }), false) + '<span class="km' + (fv ? " k-like" : "") + '" aria-hidden="true">' + (fv ? "★" : "") + "</span></button>";
   }
-  function fitSort(S, a, Q) {   // колоната (↓ · ↑) — като книгата; пишеш — редът на търсенето (★ отпред); иначе — по вид, вътре азбучно
+  function fitRow_t250(r) {   // редът на книгата: името · П · В · М · ккал на порция · ★
+    var mk = fitMk(r);
+    return '<button type="button" class="krow" data-info="kfit" data-fit="' + esc(r.id) + '" aria-haspopup="dialog" aria-expanded="false"><span class="kn">' + esc(r.n) + "</span>"
+      + kitKvHtml(kitR1m({ p: r.p, c: r.c, f: r.f, kc: r.kc }), false) + '<span class="km' + (mk ? " k-" + mk : "") + '" aria-hidden="true">' + (mk ? KIT_SYM[mk] : "") + "</span></button>";
+  }
+  function fitSort(S, a, Q) { if (KU.on) return fitSort_t250.apply(this, arguments);   // колоната (↓ · ↑) — като книгата; пишеш — редът на търсенето (★ отпред); иначе — по вид, вътре азбучно
+    if (S.sort) { var k = S.sort, d = S.dir; return a.sort(function (x, y) { return d * ((Number(x[k]) || 0) - (Number(y[k]) || 0)) || kitAlpha(x, y); }); }
+    if (Q.w.length) {
+      var R = {};
+      a.forEach(function (r) { var p = r._n.indexOf(Q.w[0]); R[r.id] = { st: fitFavOn(r) ? 0 : 1, ex: r._n === Q.q ? 0 : 1, r: hitRank(r._n, Q.q, Q.w), p: p < 0 ? 9999 : p, l: r._n.length }; });
+      return a.sort(function (x, y) { var u = R[x.id], v = R[y.id]; return u.st - v.st || u.ex - v.ex || u.r - v.r || u.p - v.p || u.l - v.l || kitAlpha(x, y); });
+    }
+    return a.sort(function (x, y) { return fitKi(x.k) - fitKi(y.k) || kitAlpha(x, y); });
+  }
+  function fitSort_t250(S, a, Q) {   // колоната (↓ · ↑) — като книгата; пишеш — редът на търсенето (★ отпред); иначе — по вид, вътре азбучно
+    if (S.sort === "mk") return mkSortA(S, a, function (r, k) { return fitMk(r) === k; });
     if (S.sort) { var k = S.sort, d = S.dir; return a.sort(function (x, y) { return d * ((Number(x[k]) || 0) - (Number(y[k]) || 0)) || kitAlpha(x, y); }); }
     if (Q.w.length) {
       var R = {};
@@ -9544,7 +9832,29 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var on = fitFavOn(r), g = on ? "★" : "☆";
     return kitCanW() ? '<button type="button" class="fitst" data-fitfav="' + esc(r.id) + '" aria-pressed="' + on + '" aria-label="Любими"' + (FIT.busy["f" + r.id] ? " disabled" : "") + ">" + g + "</button>" : roBtn("fitst", "Любими", g);
   }
-  function fitFootHtml(r) {   // „＋ Добави в моите рецепти“ → „✓ В моите рецепти“ + как се записва от лога
+  function fitFootHtml(r) { if (KU.on) return fitFootHtml_t250.apply(this, arguments);   // „＋ Добави в моите рецепти“ → „✓ В моите рецепти“ + как се записва от лога
+    // Т229 (Chris 16:43 „добавих за да мога да ползвам но после не мога да я извадя“; 16:53 „… и бутона да направи да се маха“): „✓ В моите рецепти“ → питането
+    //   под него (delAskHtml — видът на кошчето; едно стъпало, Chris 17:3x „Веднъж“: „Махни я от „Моите рецепти“?“ Да · Не) → „Да“ маха копието (fitDelGo)
+    var ad = fitAdded(r), lb = ad ? "✓ В моите рецепти" : "＋ Добави в моите рецепти", cp = ad ? fitCopyId(r) : null, ask = !!cp && FIT.ask === r.id, bz = !!FIT.busy["a" + r.id];
+    var b = kitCanW() ? '<button type="button" class="btn fitadd" ' + (ad ? 'data-fitdel="' : 'data-fitadd="') + esc(r.id) + '"' + (ad ? ' aria-expanded="' + ask + '"' : "") + (bz ? " disabled" : "") + ">" + lb + "</button>" : roBtn("btn fitadd", lb, lb);
+    return '<div class="fitft">' + b + (ask ? delAskHtml({ q1: FIT_Q1, one: true, yes: "data-fityes", yv: cp, no: "data-fitno", nv: r.id, busy: bz }) : "") + (ad ? '<p class="fitdone">Записваш я от лога — по ' + esc(fitUnit(r)) + " или по грамове.</p>" : "")
+      + (FIT.err === r.id ? '<p class="fitdone" role="status">Неуспешно. Опитай пак.</p>' : "") + "</div>";
+  }
+  function fitFootHtml_t250(r) { return '<div class="fitft">' + kitCopyBtn("fit:" + r.id) + "</div>"; }   // черновата 05.12 (Chris 21:56): „Направи своя версия“ — бутонът стои винаги (клонираш колкото искаш); „Моите“ — ✎ и 🗑 (двойно питане), както са
+  function kitCopyBtn(spec) { var l = "Направи своя версия"; return kitCanW() ? '<button type="button" class="btn fitadd" data-kcopy="' + esc(spec) + '">' + l + "</button>" : roBtn("btn fitadd", l, l); }
+  function kitCopyOpen(spec) {   // → „＋ Рецепта“, попълнена (съставки · грамове · готово · порции · приготвяне); името — за смяна; записът — нова рецепта в „Моите рецепти“
+    if (!kitCanW()) return;
+    var k = spec.split(":")[0], id = spec.slice(k.length + 1), o = null, food = function (fid) { var f = KIT.byId[fid]; return !!f && f.t !== "dish"; };
+    if (k === "fit") { var r = fitById(id); if (!r) return; o = { name: r.n, items: (r.items || []).filter(function (it) { return food(it.id); }).map(function (it) { return { id: it.id, s: null, g: kitG(it.g), lk: false, st: it.st || "" }; }), note: r.note || "", w: r.w ? kitG(Math.round(r.w)) : "", pn: r.pn ? String(r.pn) : "", mk: "" }; }
+    else { var b = bgById(id), x = b && b.x; if (!x) return; o = { name: x.n, items: (x.it || []).filter(function (i) { return food(i[0]); }).map(function (i) { return { id: i[0], s: null, g: kitG(Number(i[2]) || 0), lk: false, st: typeof i[1] === "string" ? i[1] : "" }; }), note: String(x.stp || ""), w: x.w ? kitG(Math.round(x.w)) : "", pn: x.w && x.dpo ? String(Math.round(x.w / x.dpo)) : "", mk: "" }; }
+    o.src = spec; if (typeof infoClose === "function") infoClose();
+    KIT.ed = kitEdNew("recipe", o); KIT.ask = null; KIT.derr = ""; KIT.seg = "dishes"; kitRender();
+  }
+  document.addEventListener("click", function (e) { if (!KU.on) return;   // Т250: само при ключа (своят акаунт на Chris)
+ var b = e.target.closest && e.target.closest("[data-kcopy]"); if (!b || b.disabled) return; e.preventDefault(); kitCopyOpen(b.getAttribute("data-kcopy")); });
+  function bgMkHtml() { return '<span class="fitmk" role="img" aria-label="от Готови ястия">' + ic("bgdishes") + "</span>"; }
+  function kitSrcMk(d) { var s = (KIT.srcOf || {})[d.id]; return s ? (s.indexOf("bg:") === 0 ? bgMkHtml() : fitMkHtml()) : fitSrc(d) ? fitMkHtml() : ""; }   // знакът откъде е
+  function fitFootHtmlOld(r) {   // „＋ Добави в моите рецепти“ → „✓ В моите рецепти“ + как се записва от лога
     // Т229 (Chris 16:43 „добавих за да мога да ползвам но после не мога да я извадя“; 16:53 „… и бутона да направи да се маха“): „✓ В моите рецепти“ → питането
     //   под него (delAskHtml — видът на кошчето; едно стъпало, Chris 17:3x „Веднъж“: „Махни я от „Моите рецепти“?“ Да · Не) → „Да“ маха копието (fitDelGo)
     var ad = fitAdded(r), lb = ad ? "✓ В моите рецепти" : "＋ Добави в моите рецепти", cp = ad ? fitCopyId(r) : null, ask = !!cp && FIT.ask === r.id, bz = !!FIT.busy["a" + r.id];
@@ -9553,9 +9863,23 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       + (FIT.err === r.id ? '<p class="fitdone" role="status">Неуспешно. Опитай пак.</p>' : "") + "</div>";
   }
   function fitTr(cells, th) { return "<tr>" + cells.map(function (c) { var o = typeof c === "object" ? c : { t: c }; return "<" + (th ? "th" : "td") + (o.c ? ' class="' + o.c + '"' : "") + ">" + o.t + "</" + (th ? "th" : "td") + ">"; }).join("") + "</tr>"; }
-  function fitPopHtml(r) {   // Т234 (Chris 28.11 07:43–08:41) (т. 2): заглавката · съдържанието (fitBodyHtml — и на страницата) · „Цялата рецепта ›“ · бутонът
+  function fitMk(r) { var m = (FIT.mk || {})[r.id]; return m !== undefined ? m : fitFavOn(r) ? "like" : null; }   // черновата 05.12 (Chris 21:45–21:48): знаците — един компонент: трите чипа най-долу в балона (храни и рецепти); в списъците — колоната; „Моите“ — без знаци
+  function fitBtns(r) {   // като kitBtns — същият вид; ⊘ и ? — в черновата локално (базата на Fit пази само ★ — при строежа)
+    var mk = fitMk(r), ro = !kitCanW();
+    return '<div class="kbtns">' + KIT_LISTS.map(function (l) { var on = mk === l[0]; return '<button type="button" class="kb' + (on ? " on" : "") + (ro ? " ro" : "") + '" data-fitmk="' + l[0] + '" aria-pressed="' + on + '"' + (ro ? ' disabled aria-disabled="true"' : "") + ">" + l[1] + " " + l[2] + "</button>"; }).join("") + "</div>";
+  }
+  function fitMkSet(id, v) {
+    var r = fitById(id); if (!r) return; FIT.mk = FIT.mk || {};
+    var was = fitFavOn(r), nx = fitMk(r) === v ? null : v; FIT.mk[r.id] = nx;
+    if ((nx === "like") !== was) fitFavSet(id); else fitMarks(id);
+  }
+  function fitPopHtml(r) { if (KU.on) return fitPopHtml_t250.apply(this, arguments);   // Т234 (Chris 28.11 07:43–08:41) (т. 2): заглавката · съдържанието (fitBodyHtml — и на страницата) · „Цялата рецепта ›“ · бутонът
     return '<div class="iph"><b>' + esc(r.n) + "</b>" + fitStarHtml(r) + '<button type="button" class="ipx" aria-label="Затвори">' + ic("close") + "</button></div>"
       + '<div class="ipbody">' + fitBodyHtml(r) + vpRecLink("fit:" + r.id) + "</div>" + fitFootHtml(r);
+  }
+  function fitPopHtml_t250(r) {   // Т234 (Chris 28.11 07:43–08:41) (т. 2): заглавката · съдържанието (fitBodyHtml — и на страницата) · „Цялата рецепта ›“ · бутонът
+    return '<div class="iph"><b>' + esc(r.n) + "</b>" + '<button type="button" class="ipx" aria-label="Затвори">' + ic("close") + "</button></div>"
+      + '<div class="ipbody">' + fitBodyHtml(r) + vpRecLink("fit:" + r.id) + "</div>" + '<div class="ipmk kpop">' + fitBtns(r) + "</div>" + fitFootHtml(r);
   }
   function fitBodyHtml(r) {
     var un = esc(fitUnit(r)), how = r.wd ? "претеглено" : "изчислено", wn = r.wn ? esc(r.wn) + (/[.!?]$/.test(r.wn) ? "" : ".") : "";
@@ -9598,13 +9922,20 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var h = pop.getBoundingClientRect().height;
     st.maxHeight = Math.max(160, Math.floor(Math.max(lim - top, Math.min(h, lim - kt - off)))) + "px";
   }
-  function fitPopSync() {   // ★ и бутонът долу — на място (превъртането вътре остава)
+  function fitPopSync() { if (KU.on) return fitPopSync_t250.apply(this, arguments);   // ★ и бутонът долу — на място (превъртането вътре остава)
     if (!IPOP || !IPOP.pop.classList.contains("fitpop")) return;
     var r = fitById(IPOP.pop.getAttribute("data-fit")); if (!r) return;
     var s = IPOP.pop.querySelector(".fitst"); if (s) s.outerHTML = fitStarHtml(r);
     var f = IPOP.pop.querySelector(".fitft"); if (f) f.outerHTML = fitFootHtml(r);
   }
-  function fitPopClick(e) {
+  function fitPopSync_t250() {   // ★ и бутонът долу — на място (превъртането вътре остава)
+    if (!IPOP || !IPOP.pop.classList.contains("fitpop")) return;
+    var r = fitById(IPOP.pop.getAttribute("data-fit")); if (!r) return;
+    var s = IPOP.pop.querySelector(".fitst"); if (s) s.outerHTML = fitStarHtml(r);
+    var kb = IPOP.pop.querySelector(".kbtns"); if (kb) kb.outerHTML = fitBtns(r);
+    var f = IPOP.pop.querySelector(".fitft"); if (f) f.outerHTML = fitFootHtml(r);
+  }
+  function fitPopClick(e) { if (KU.on) return fitPopClick_t250.apply(this, arguments);
     var b = e.target.closest && e.target.closest("button"); if (!b || b.disabled || !IPOP) return;
     var id = IPOP.pop.getAttribute("data-fit");
     if (b.hasAttribute("data-vprec")) { recPgOpen(b.getAttribute("data-vprec")); return; }   // Т234 (Chris 28.11 07:43–08:41) (т. 2): страницата — над балона
@@ -9614,9 +9945,27 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     else if (b.hasAttribute("data-fitno")) { FIT.ask = ""; FIT.err = ""; fitPopSync(); }   // „Не“ — нищо не се маха
     else if (b.hasAttribute("data-fityes")) fitDelGo(id);   // „Да“ — едно стъпало (Chris 17:3x „Веднъж“)
   }
-  function fitMarks(id) {   // ★ в реда (и в балона)
+  function fitPopClick_t250(e) {
+    var b = e.target.closest && e.target.closest("button"); if (!b || b.disabled || !IPOP) return;
+    var id = IPOP.pop.getAttribute("data-fit");
+    if (b.hasAttribute("data-vprec")) { recPgOpen(b.getAttribute("data-vprec")); return; }   // Т234 (Chris 28.11 07:43–08:41) (т. 2): страницата — над балона
+    if (b.hasAttribute("data-fitmk")) { fitMkSet(id, b.getAttribute("data-fitmk")); return; }
+    if (b.hasAttribute("data-fitfav")) fitFavSet(id);
+    else if (b.hasAttribute("data-fitadd")) fitAddGo(id);
+    else if (b.hasAttribute("data-fitdel")) fitDelAsk(id);   // Т229
+    else if (b.hasAttribute("data-fitno")) { FIT.ask = ""; FIT.err = ""; fitPopSync(); }   // „Не“ — нищо не се маха
+    else if (b.hasAttribute("data-fityes")) fitDelGo(id);   // „Да“ — едно стъпало (Chris 17:3x „Веднъж“)
+  }
+  function fitMarks(id) { if (KU.on) return fitMarks_t250.apply(this, arguments);   // ★ в реда (и в балона)
     var r = fitById(id); if (!r) return;
     Array.prototype.forEach.call(document.querySelectorAll('#p-kuhnya .krow[data-fit="' + r.id + '"] .km'), function (k) { var on = fitFavOn(r); k.className = "km" + (on ? " k-like" : ""); k.textContent = on ? "★" : ""; });
+    fitPopSync();
+  }
+  function fitMarks_t250(id) {   // ★ в реда (и в балона)
+    var r = fitById(id); if (!r) return;
+    if (FIT.mk && FIT.mk[r.id] === "like" && !fitFavOn(r)) FIT.mk[r.id] = null;   // ★ върната от базата (грешка) — и знакът
+    var mk = fitMk(r);
+    Array.prototype.forEach.call(document.querySelectorAll('#p-kuhnya .krow[data-fit="' + r.id + '"] .km'), function (k) { k.className = "km" + (mk ? " k-" + mk : ""); k.textContent = mk ? KIT_SYM[mk] : ""; });
     fitPopSync();
   }
   function fitWr(fn, a) {   // Т178: чужд клиент — като треньор (coach_*, без токен); клиентът и своят акаунт — през токена
@@ -9661,7 +10010,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       return Promise.all([kitFetch().catch(function () {}), fitLoad(true)]);   // ястията (броячът на „Моите рецепти“) и Fit — наново; рецептата във Fit остава
     }).then(function () { delete FIT.busy["a" + r.id]; fitRedraw(); }, function () { delete FIT.busy["a" + r.id]; FIT.err = r.id; fitPopSync(); });
   }
-  function fitRedraw() { if (KIT.seg === "dishes" && !KIT.ed && document.getElementById("kBody")) kitBody(); fitPopSync(); }   // броячът на „Моите рецепти“, редовете, балонът
+  function fitRedraw() { if (KU.on) return fitRedraw_t250.apply(this, arguments); if (KIT.seg === "dishes" && !KIT.ed && document.getElementById("kBody")) kitBody(); fitPopSync(); }   // броячът на „Моите рецепти“, редовете, балонът
+  function fitRedraw_t250() { if (KIT.seg !== "foods" && !KIT.ed && document.getElementById("kBody")) kitBody(); fitPopSync(); }   // броячът на „Моите рецепти“, редовете, балонът
   // ════════ Т233 (DEC-0139; Chris 27.11.2026 22:27–22:52): „БЪЛГАРСКИ ЯСТИЯ“ — ПЕТАТА КАРТА В КУХНЯТА · В „ХРАНИ“ · ЗАПИСЪТ ════════
   //   22:27 „… ястията в базата и не се виждат в кухнята“; 22:32 „да направим карта български ястия, но да ги има и в базата през храни и във филтрите
   //   български ястия като фолдър и да излизат през търсенето, но който иска си го добавя в рецепти както от фит рецептите да влизат през лога“; въпросник —
@@ -9731,12 +10081,27 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var S = bgCtx();
     return bgPanel("", srchHtml(S) + '<div class="fitl" data-sctx="bg">' + srchHead(S) + '<div class="fitr" id="bgRows"></div><div class="knone" id="bgNone" hidden></div></div>', '<span class="lcnt">' + n + "</span>", false);
   }
-  function bgRow(r) {   // редът на книгата: името · П · В · М · ккал на порция · ★
+  function bgRow(r) { if (KU.on) return bgRow_t250.apply(this, arguments);   // редът на книгата: името · П · В · М · ккал на порция · ★
     var fv = bgFavOn(r);
     return '<button type="button" class="krow" data-info="kbg" data-bgd="' + esc(r.id) + '" aria-haspopup="dialog" aria-expanded="false"><span class="kn">' + esc(r.n) + "</span>"
       + kitKvHtml(kitR1m({ p: r.p, c: r.c, f: r.f, kc: r.kc }), false) + '<span class="km' + (fv ? " k-like" : "") + '" aria-hidden="true">' + (fv ? "★" : "") + "</span></button>";
   }
-  function bgSort(S, a, Q) {   // колоната (↓ · ↑); пишеш — редът на търсенето (★ отпред); иначе — по вид, вътре азбучно
+  function bgRow_t250(r) {   // редът на книгата: името · П · В · М · ккал на порция · ★
+    var mk = KIT.marks[r.id];
+    return '<button type="button" class="krow" data-info="kbg" data-bgd="' + esc(r.id) + '" aria-haspopup="dialog" aria-expanded="false"><span class="kn">' + esc(r.n) + "</span>"
+      + kitKvHtml(kitR1m({ p: r.p, c: r.c, f: r.f, kc: r.kc }), false) + '<span class="km' + (mk ? " k-" + mk : "") + '" aria-hidden="true">' + (mk ? KIT_SYM[mk] : "") + "</span></button>";
+  }
+  function bgSort(S, a, Q) { if (KU.on) return bgSort_t250.apply(this, arguments);   // колоната (↓ · ↑); пишеш — редът на търсенето (★ отпред); иначе — по вид, вътре азбучно
+    if (S.sort) { var k = S.sort, d = S.dir; return a.sort(function (x, y) { return d * ((Number(x[k]) || 0) - (Number(y[k]) || 0)) || kitAlpha(x, y); }); }
+    if (Q.w.length) {
+      var R = {};
+      a.forEach(function (r) { var p = r._n.indexOf(Q.w[0]); R[r.id] = { st: bgFavOn(r) ? 0 : 1, ex: r._n === Q.q ? 0 : 1, r: hitRank(r._n, Q.q, Q.w), p: p < 0 ? 9999 : p, l: r._n.length }; });
+      return a.sort(function (x, y) { var u = R[x.id], v = R[y.id]; return u.st - v.st || u.ex - v.ex || u.r - v.r || u.p - v.p || u.l - v.l || kitAlpha(x, y); });
+    }
+    return a.sort(function (x, y) { return bgKi(x.k) - bgKi(y.k) || kitAlpha(x, y); });
+  }
+  function bgSort_t250(S, a, Q) {   // колоната (↓ · ↑); пишеш — редът на търсенето (★ отпред); иначе — по вид, вътре азбучно
+    if (S.sort === "mk") return mkSortA(S, a, function (r, k) { return KIT.marks[r.id] === k; });
     if (S.sort) { var k = S.sort, d = S.dir; return a.sort(function (x, y) { return d * ((Number(x[k]) || 0) - (Number(y[k]) || 0)) || kitAlpha(x, y); }); }
     if (Q.w.length) {
       var R = {};
@@ -9774,19 +10139,29 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (row.parentNode) row.parentNode.removeChild(row);
     srchCnt(S, S.list.length);
   }
-  function bgMarks(id) {   // ★ — в редовете на картата и в отворения балон (книгата — kitSyncMark)
+  function bgMarks(id) { if (KU.on) return bgMarks_t250.apply(this, arguments);   // ★ — в редовете на картата и в отворения балон (книгата — kitSyncMark)
     var r = bgById(id); if (!r) return;
     Array.prototype.forEach.call(document.querySelectorAll('#p-kuhnya .krow[data-bgd="' + r.id + '"] .km'), function (k) { var on = bgFavOn(r); k.className = "km" + (on ? " k-like" : ""); k.textContent = on ? "★" : ""; });
     if (IPOP && IPOP.pop.classList.contains("bgpop") && IPOP.pop.getAttribute("data-bgd") === r.id) { var s = IPOP.pop.querySelector(".fitst"); if (s) s.outerHTML = bgStarHtml(r); }
+  }
+  function bgMarks_t250(id) {   // ★ — в редовете на картата и в отворения балон (книгата — kitSyncMark)
+    var r = bgById(id); if (!r) return;
+    var mk = KIT.marks[r.id];
+    Array.prototype.forEach.call(document.querySelectorAll('.krow[data-bgd="' + r.id + '"] .km, .krow[data-fid="' + r.id + '"] .km'), function (k) { k.className = "km" + (mk ? " k-" + mk : ""); k.textContent = mk ? KIT_SYM[mk] : ""; });
+    if (IPOP && IPOP.pop.classList.contains("bgpop") && IPOP.pop.getAttribute("data-bgd") === r.id) { var s = IPOP.pop.querySelector(".kbtns"); if (s && KIT.byId[r.id]) s.outerHTML = kitBtns(KIT.byId[r.id]); }
   }
   // ── балонът — общият слой (ⓘ: IPOP, ipPush); съдържанието и видът — като на Fit (Т228), без „Приготвяне“
   function bgStarHtml(r) {   // ★ — отметката на базата: пише само клиентът (и своят акаунт с токен); огледалото — бледо, както в книгата
     var on = bgFavOn(r), g = on ? "★" : "☆";
     return !KIT.ro && CAN_WRITE ? '<button type="button" class="fitst" data-bgfav="' + esc(r.id) + '" aria-pressed="' + on + '" aria-label="Любими"' + (KIT.busy[r.id] ? " disabled" : "") + ">" + g + "</button>" : roBtn("fitst", "Любими", g);
   }
-  function bgPopHtml(r) {   // Т234 (Chris 28.11 07:43–08:41) (т. 2): заглавката · съдържанието (bgBodyHtml — и на страницата) · „Цялата рецепта ›“ · бутонът
+  function bgPopHtml(r) { if (KU.on) return bgPopHtml_t250.apply(this, arguments);   // Т234 (Chris 28.11 07:43–08:41) (т. 2): заглавката · съдържанието (bgBodyHtml — и на страницата) · „Цялата рецепта ›“ · бутонът
     return '<div class="iph"><b>' + esc(r.n) + "</b>" + bgStarHtml(r) + '<button type="button" class="ipx" aria-label="Затвори">' + ic("close") + "</button></div>"
       + '<div class="ipbody">' + bgBodyHtml(r) + vpRecLink("bg:" + r.id) + "</div>";   // Т234 т. 9 (DEC-0141; Chris 28.11 09:47): без „＋ Добави в моите рецепти“ (записът — направо в лога)
+  }
+  function bgPopHtml_t250(r) {   // Т234 (Chris 28.11 07:43–08:41) (т. 2): заглавката · съдържанието (bgBodyHtml — и на страницата) · „Цялата рецепта ›“ · бутонът
+    return '<div class="iph"><b>' + esc(r.n) + "</b>" + '<button type="button" class="ipx" aria-label="Затвори">' + ic("close") + "</button></div>"
+      + '<div class="ipbody">' + bgBodyHtml(r) + vpRecLink("bg:" + r.id) + "</div>" + (KIT.byId[r.id] ? '<div class="ipmk kpop">' + kitBtns(KIT.byId[r.id]) + "</div>" : "") + '<div class="fitft">' + kitCopyBtn("bg:" + r.id) + "</div>";   // черновата 05.12 (Chris 21:45–21:48): знаците — един компонент: трите чипа най-долу в балона (храни и рецепти); в списъците — колоната; „Моите“ — без знаци   // Т234 т. 9 (DEC-0141; Chris 28.11 09:47): без „＋ Добави в моите рецепти“ (записът — направо в лога)
   }
   function bgSteps(x) {   // Т234 (Chris 28.11 07:43–08:41) (т. 1 — мястото): „Приготвяне“ — от базата (sd[].stp, редовете — стъпките; текстовете пише CDB-GYM); няма — няма раздела
     var st = String(x.stp == null ? "" : x.stp).split(/\n+/).map(function (y) { return y.trim(); }).filter(Boolean);
@@ -9834,17 +10209,30 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var r = bgById(IPOP.pop.getAttribute("data-bgd")); if (!r) return;
     var s = IPOP.pop.querySelector(".fitst"); if (s) s.outerHTML = bgStarHtml(r);
   }
-  function bgPopClick(e) {
+  function bgPopClick(e) { if (KU.on) return bgPopClick_t250.apply(this, arguments);
     var b = e.target.closest && e.target.closest("button"); if (!b || b.disabled || !IPOP) return;
     var id = IPOP.pop.getAttribute("data-bgd"), r = bgById(id);
     if (b.hasAttribute("data-vprec")) { recPgOpen(b.getAttribute("data-vprec")); return; }   // Т234 (Chris 28.11 07:43–08:41) (т. 2): страницата — над балона
     if (b.hasAttribute("data-bgfav")) { if (r && !KIT.ro && CAN_WRITE) kitMark(r.id, "like"); }   // ★ — kitMark → kitSyncMark → bgMarks
   }
-  function bgPk(f) {   // Б: ястието в лога — направо, като храна: порция · парче / резен (ако има) · грамове; числата — на 100 г готово (базата)
+  function bgPopClick_t250(e) {
+    var b = e.target.closest && e.target.closest("button"); if (!b || b.disabled || !IPOP) return;
+    var id = IPOP.pop.getAttribute("data-bgd"), r = bgById(id);
+    if (b.hasAttribute("data-vprec")) { recPgOpen(b.getAttribute("data-vprec")); return; }   // Т234 (Chris 28.11 07:43–08:41) (т. 2): страницата — над балона
+    if (b.hasAttribute("data-bgfav")) { if (r && !KIT.ro && CAN_WRITE) kitMark(r.id, "like"); }   // ★ — kitMark → kitSyncMark → bgMarks
+    if (b.hasAttribute("data-kl")) { if (r && !KIT.ro && CAN_WRITE) kitMark(r.id, b.getAttribute("data-kl")); }   // черновата 05.12: трите чипа
+  }
+  function bgPk(f) { if (KU.on) return bgPk_t250.apply(this, arguments);   // Б: ястието в лога — направо, като храна: порция · парче / резен (ако има) · грамове; числата — на 100 г готово (базата)
     var us = [["порция", Number(f.dpo) || 0]];
     if (Number(f.dpc) > 0) us.push(["парче", Number(f.dpc)]); else if (Number(f.dpz) > 0) us.push(["резен", Number(f.dpz)]);
     us = us.filter(function (u) { return u[1] > 0; }); us.push(["г", 1]);
     return { units: us, amt: us.length > 1 ? "1" : "", remember: false, base: { kc: Number(f.kc) || 0, p: Number(f.p) || 0, c: Number(f.c) || 0, f: Number(f.f) || 0 } };
+  }
+  function bgPk_t250(f) {   // Б: ястието в лога — направо, като храна: порция · парче / резен (ако има) · грамове; числата — на 100 г готово (базата)
+    var us = [["порция", Number(f.dpo) || 0]];
+    if (Number(f.dpc) > 0) us.push(["парче", Number(f.dpc)]); else if (Number(f.dpz) > 0) us.push(["резен", Number(f.dpz)]);
+    us = us.filter(function (u) { return u[1] > 0; }); us.push(["г", 1]);
+    return { units: us, amt: us.length > 1 ? "1" : "", remember: false, base: { kc: Number(f.kc) || 0, p: Number(f.p) || 0, c: Number(f.c) || 0, f: Number(f.f) || 0 }, rec: f.rec || (/^mr/.test(String(f.id)) ? "" : "bg:" + f.id) };   // черновата 05.12 (Chris 21:42–21:45): „Цялата рецепта ›“ — страницата над балона
   }
   // ── сглобяването
   function kitEdOk() { var e = KIT.ed; return !!e && !e.busy && !!e.name.trim() && e.items.length > 0 && (!kitSolverOn() || e.items.some(function (it) { return Number(it.g) > 0; })) && (!kitMeasW() || e.items.every(function (it) { return kitGOk(it.g); })); }   // Т232 (Chris 27.11 22:4x, въпросник): „знаещи“ — всички с грамове (готово, не чернова)
@@ -9867,10 +10255,53 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   //   Състоянието — помни се (fstSet) в ястието; в рецептата — не. Вече добавените не излизат (skip); до 20 съставки.
   function kitEdKey() { return KIT.ed && KIT.ed.mode === "recipe" ? "rec" : "dish"; }
   function kitEdHas(f) { var e = KIT.ed; return !!e && e.items.some(function (it) { return String(it.id) === String(f.id); }); }
-  function kitPickHtml() {
+  function kitPickHtml() { if (KU.on) return kitPickHtml_t250.apply(this, arguments);
     var e = KIT.ed, S = srchNew(kitEdKey(), { mode: "dd", info: "kd_srch", off: e.items.length >= 20, skip: kitEdHas, pick: kitPkOpen });
     return '<div class="dpick">' + srchHtml(S) + "</div>";
   }
+  function kitPickHtml_t250() {
+    var e = KIT.ed, S = srchNew(kitEdKey(), { mode: "dd", info: "kd_srch", off: e.items.length >= 20, skip: kitEdHas, pick: kitPkOpen });
+    if (e.mode === "recipe") return '<div class="dpick">' + srchHtml(S) + "</div>";   // черновата 05.12 (Chris 21:24–21:30): „Ядене (1 бр)“ — табовете Храни · Рецепти · Моите (като лога, всеки със своите филтри); рецептата — само „Храни“
+    var sg = KIT.edSeg || "f", off = e.items.length >= 20;
+    var C2 = srchFsFix(srchNew("dishcat", { mode: "dd", bg: true, cat: true, tree: CAT_TREE, ph: "Търси рецепта", info: "kd_srch", off: off, skip: kitEdHas, pick: kitPkOpenD }));
+    var M2 = srchFsFix(srchNew("dishmine", { mode: "dd", bg: true, cat: true, mine: true, tree: MINE_TREE, ph: "Търси в моите рецепти", info: "kd_srch", off: off, skip: kitEdHas, pick: kitPkOpenD }));
+    var tb = [["f", "Храни", "search"], ["c", "Рецепти", "soupbowl"], ["m", "Моите", "mybox"]].map(function (t) { var on = sg === t[0]; return '<button type="button" role="tab" data-dpseg="' + t[0] + '" aria-selected="' + on + '"' + (on ? ' class="on"' : "") + ">" + ic(t[2]) + "<span>" + t[1] + "</span></button>"; }).join("");
+    return '<div class="dpick"><div class="kseg lseg dpseg" role="tablist" aria-label="Откъде">' + tb + "</div>"
+      + '<div class="dpf' + (sg === "f" ? "" : " off") + '" data-dpf="f">' + srchHtml(S) + "</div>"
+      + '<div class="dpf' + (sg === "c" ? "" : " off") + '" data-dpf="c">' + srchHtml(C2) + "</div>"
+      + '<div class="dpf' + (sg === "m" ? "" : " off") + '" data-dpf="m">' + srchHtml(M2) + "</div></div>";
+  }
+  var CAT_TREE = { fold: [["m", "Моите"], ["k", "Вид"], ["t", "Какво носи"], ["g", "Основен продукт"]], tok: "cat_tree_open_v1", dflt: ["k", "t"], to: null,   // черновата 05.12 (Chris 21:34 „ами филтрите?“): всеки таб — своите филтри: Рецепти — Вид · Какво носи · Основен продукт; Моите — Какво носи
+    nodes: function (b) { return BGD_TREE.nodes(b); },
+    leaf: function (f, b) { var r = b === "g" && !f.fitr ? bgById(f.id) : null; return b === "m" ? (KIT.marks[f.id] === "like" ? ["like"] : []) : b === "k" ? [f.k || ""] : b === "t" ? (f.tg || []) : b === "g" ? (f.fitr ? f.pg : r ? r.pg : []) : []; },
+    items: function () { return KIT.sd.concat(fitFoods()); }, cnt: function (n) { return n + (n === 1 ? " рецепта" : " рецепти"); } };
+  var MINE_TREE = { fold: [["m", "Моите"], ["t", "Какво носи"]], tok: "mine_tree_open_v1", dflt: ["t"], to: null,
+    nodes: function (b) { return b === "t" ? FIT_TG.map(function (x) { return { id: x[0], label: x[1], leaves: [x[0]] }; }) : []; },
+    leaf: function (f, b) { return b === "t" ? (f.tg || []) : []; },
+    items: function () { return kitMineItems(); }, cnt: function (n) { return n + (n === 1 ? " рецепта" : " рецепти"); } };
+  function kitPkOpenD(f, S) {   // рецепта в яденето — порция · парче / резен · г (като в лога); записът истински — след базата (ястие като съставка)
+    var e = KIT.ed; if (!e || !f || e.items.length >= 20 || kitEdHas(f)) return;
+    fpkOpen(srchRoot(S), f, Object.assign({ info: "kd_pick", ok: function (r) { kitPkAdd(f, r, "amt", S); } }, bgPk(f)));
+  }
+  document.addEventListener("click", function (e) { if (!KU.on) return;   // Т250: само при ключа (своят акаунт на Chris)
+ var b = e.target.closest && e.target.closest(".fpkrec [data-vprec]"); if (!b) return; e.preventDefault(); e.stopPropagation(); recPgOpen(b.getAttribute("data-vprec")); }, true);   // „Цялата рецепта ›“ от балона за запис
+  function kitMineItems() {   // моите рецепти — като ястията на каталога (на 100 г; порцията — готовото ÷ порциите)
+    return (KIT.dishes || []).filter(function (d) { return d.k === "recipe" && d.m; }).map(function (d) {
+      var b = kitRecBase(d) || 100, k = 100 / b, pn = Number(d.pn) || 0, n = String(d.n || "");
+      var f = { id: "mr" + d.id, n: n, _n: n.toLowerCase(), t: "dish", kc: d.m.kc * k, p: d.m.p * k, c: d.m.c * k, f: d.m.f * k, dpo: pn > 0 ? b / pn : 0, tg: [], cg: "" }; f.tg = bgTags(f);
+      KIT.byId[f.id] = f; return f;
+    }).sort(kitAlpha);
+  }
+  document.addEventListener("click", function (e) { if (!KU.on) return;   // Т250: само при ключа (своят акаунт на Chris)
+   // табовете в „Ядене (1 бр)“ — само видимото лице, без прерисуване
+    var b = e.target.closest && e.target.closest("[data-dpseg]"); if (!b) return;
+    var v = b.getAttribute("data-dpseg"), pk = b.closest(".dpick"); KIT.edSeg = v; kitEdSrchDown();
+    Array.prototype.forEach.call(pk.querySelectorAll("[data-dpseg]"), function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", String(on)); });
+    Array.prototype.forEach.call(pk.querySelectorAll(".dpf"), function (x) { x.classList.toggle("off", x.getAttribute("data-dpf") !== v); });
+    var q0 = SRCH.dish && SRCH.dish.q, S = SRCH[v === "c" ? "dishcat" : v === "m" ? "dishmine" : "dish"];
+    if (S && q0 != null) { var src = [SRCH.dish, SRCH.dishcat, SRCH.dishmine].filter(function (x) { return x && x.q; })[0]; if (src && src !== S) { S.q = src.q; var i = document.getElementById(S.si.q); if (i) i.value = S.q; } }   // написаното остава при смяната
+    if (S && srchRoot(S)) srchList(S);
+  });
   function kitPkMode() { var e = KIT.ed; return e.mode === "recipe" ? "amt" : kitSolverOn() ? "sol" : e.who === "coach" || kitMeasW() ? "amt" : "size"; }   // Т232 (Chris 27.11 22:4x, въпросник): „знаещи“ — количество × мярка → грамове (като треньорът)
   function kitPkSug(f, st) {   // с цел: колко грама би дал аппът за храната — солвърът с нея (заключените — заключени); зеленчук / подправка — 150 / 3
     var e = KIT.ed, t = kitTgt(); if (!e || !t || !kitSolverOn() || !f) return null;
@@ -10088,11 +10519,16 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     }
     var sv = p.querySelector("[data-dsave]"); if (sv) sv.disabled = e.mode === "recipe" ? !kitRecOk() : !kitEdOk();   // Т158б: рецептата — и грамовете
   }
-  function kitEdSrchDown() {   // преди прерисуване на редактора: падащият списък и балонът за добавяне — затворени (слоевете — по правилото)
+  function kitEdSrchDown() { if (KU.on) return kitEdSrchDown_t250.apply(this, arguments);   // преди прерисуване на редактора: падащият списък и балонът за добавяне — затворени (слоевете — по правилото)
     ["dish", "rec"].forEach(function (k) { var S = SRCH[k]; if (S && S.sdd) srchDdOpen(S, false); });
     if (FPK && P.kuhnya && P.kuhnya.contains(FPK.el)) fpkClose(true);
   }
-  function kitEdSrchUp() { var S = KIT.ed && SRCH[kitEdKey()]; if (S && srchRoot(S)) srchList(S); }   // след прерисуване: броят храни в полето
+  function kitEdSrchDown_t250() {   // преди прерисуване на редактора: падащият списък и балонът за добавяне — затворени (слоевете — по правилото)
+    ["dish", "rec", "dishcat", "dishmine"].forEach(function (k) { var S = SRCH[k]; if (S && S.sdd) srchDdOpen(S, false); });
+    if (FPK && P.kuhnya && P.kuhnya.contains(FPK.el)) fpkClose(true);
+  }
+  function kitEdSrchUp() { if (KU.on) return kitEdSrchUp_t250.apply(this, arguments); var S = KIT.ed && SRCH[kitEdKey()]; if (S && srchRoot(S)) srchList(S); }   // след прерисуване: броят храни в полето
+  function kitEdSrchUp_t250() { if (!KIT.ed) return; [kitEdKey(), "dishcat", "dishmine"].forEach(function (k) { var S = SRCH[k]; if (S && srchRoot(S)) srchList(S); }); }   // след прерисуване: броят храни в полето
   function kitGCommit(soft) {   // полето за грамове: въведено число → заключено; празно / невалидно / без писане → както беше
     var e = KIT.ed; if (!e || e.gi == null) return;
     var it = e.items[e.gi], v = e.gv; e.gi = null; e.gv = null;
@@ -10162,7 +10598,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   }
   function kitDishFoods(d) { return (d.items || []).map(function (it) { var f = KIT.byId[it.id], w = it.st || kitState(f); return kitFN(it.id) + " " + kitG(it.g) + " г" + (w ? " " + w : ""); }).join(" + "); }
   function kitSavedOpen(k, id) { ["d", "r", "reg", "fit", "bg"].forEach(function (x) { KIT.dopen[x] = x === k; }); if (id) KIT.dio[id] = true; }   // Т234 (Chris 28.11 07:43–08:41) (т. 7): другите главни — затворени   // т. 3: след „Запиши“ — панелът и записаното се отварят
-  function kitEdSave() {
+  function kitEdSave() { if (KU.on) return kitEdSave_t250.apply(this, arguments);
     var e = KIT.ed; if (!e || e.busy) return;
     var name = e.name.trim(), note = e.note.trim() || null, coach = e.who === "coach", mw = kitMeasW();   // Т232 (Chris 27.11 22:4x, въпросник): mw — „знаещи“ пращат грамовете
     if (!name || !e.items.length) return;
@@ -10180,7 +10616,26 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       return kitFetch().then(kitBody, kitBody);
     }).catch(function () { if (KIT.ed === e) { e.busy = false; e.err = true; kitBody(); } });
   }
-  function kitRecSave(e, name, note, coach) {   // Т158б → Т199 Е2: рецептата — всички с грамове; + p_kind, p_weight, p_portions, p_unit_name (мярката, т. 17); p_slice — вече не
+  function kitEdSave_t250() {
+    var e = KIT.ed; if (!e || e.busy) return;
+    var name = e.name.trim(), note = e.note.trim() || null, coach = e.who === "coach", mw = kitMeasW();   // Т232 (Chris 27.11 22:4x, въпросник): mw — „знаещи“ пращат грамовете
+    if (!name || !e.items.length) return;
+    if (e.mode === "recipe") { kitRecSave(e, name, note, coach); return; }   // Т158б
+    var items = kitSolverOn() ? e.items.filter(function (it) { return Number(it.g) > 0; }).map(function (it) { var o = { id: it.id, g: Number(it.g) }; if (it.st) o.st = it.st; return o; })   // Т100: 0 г — не влиза; Т158: + състоянието
+      : e.items.map(function (it) { var o = { id: it.id }; if (it.s) o.s = it.s; if ((coach || mw) && kitGOk(it.g)) o.g = kitGNum(it.g); if (it.st) o.st = it.st; return o; });
+    if (!items.length) return;
+    var a = { p_id: e.id, p_name: name, p_items: items, p_note: note, p_cat: null, p_tr: e.tr === "pre" || e.tr === "post" ? e.tr : null };   // Т199 Е2: без категориите (т. 8); + p_tr (т. 9)
+    e.busy = true; e.err = false; kitBody();
+    var q;
+    try { q = coach ? sb.rpc("coach_save_dish", Object.assign({ p_client_id: COACH_CID }, a)) : wr("save_dish", Object.assign({ p_token: token }, a)); } catch (x) { q = Promise.reject(x); }
+    Promise.resolve(q).then(function (res) {
+      if (!res || res.error || !res.data) throw new Error("fail");
+      if (LG.tret) LG.tok = true;   // черновата: записано от храненето
+      KIT.ed = null; kitSavedOpen("d", typeof res.data === "string" ? res.data : e.id);
+      return kitFetch().then(kitBody, kitBody);
+    }).catch(function () { if (KIT.ed === e) { e.busy = false; e.err = true; kitBody(); } });
+  }
+  function kitRecSave(e, name, note, coach) { if (KU.on) return kitRecSave_t250.apply(this, arguments);   // Т158б → Т199 Е2: рецептата — всички с грамове; + p_kind, p_weight, p_portions, p_unit_name (мярката, т. 17); p_slice — вече не
     if (!kitRecOk()) return;
     var items = e.items.map(function (it) { var o = { id: it.id, g: kitGNum(it.g) }; if (it.st) o.st = it.st; return o; });
     var a = { p_id: e.id, p_name: name, p_items: items, p_note: note, p_cat: null, p_kind: "recipe", p_weight: kitNum(e.w), p_portions: kitNum(e.pn), p_unit_name: String(e.mk == null ? "" : e.mk).trim() || null };
@@ -10190,6 +10645,20 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     Promise.resolve(q).then(function (res) {
       if (!res || res.error || !res.data) throw new Error("fail");
       KIT.ed = null; kitSavedOpen("r", typeof res.data === "string" ? res.data : e.id);
+      return kitFetch().then(kitBody, kitBody);
+    }).catch(function () { if (KIT.ed === e) { e.busy = false; e.err = true; kitBody(); } });
+  }
+  function kitRecSave_t250(e, name, note, coach) {   // Т158б → Т199 Е2: рецептата — всички с грамове; + p_kind, p_weight, p_portions, p_unit_name (мярката, т. 17); p_slice — вече не
+    if (!kitRecOk()) return;
+    var items = e.items.map(function (it) { var o = { id: it.id, g: kitGNum(it.g) }; if (it.st) o.st = it.st; return o; });
+    var a = { p_id: e.id, p_name: name, p_items: items, p_note: note, p_cat: null, p_kind: "recipe", p_weight: kitNum(e.w), p_portions: kitNum(e.pn), p_unit_name: String(e.mk == null ? "" : e.mk).trim() || null };
+    e.busy = true; e.err = false; kitBody();
+    var q;
+    try { q = coach ? sb.rpc("coach_save_dish", Object.assign({ p_client_id: COACH_CID }, a)) : wr("save_dish", Object.assign({ p_token: token }, a)); } catch (x) { q = Promise.reject(x); }
+    Promise.resolve(q).then(function (res) {
+      if (!res || res.error || !res.data) throw new Error("fail");
+      var nid = typeof res.data === "string" ? res.data : e.id; if (e.src && nid) { KIT.srcOf = KIT.srcOf || {}; KIT.srcOf[nid] = e.src; }   // черновата: в базата — при строежа
+      KIT.ed = null; kitSavedOpen("r", nid);
       return kitFetch().then(kitBody, kitBody);
     }).catch(function () { if (KIT.ed === e) { e.busy = false; e.err = true; kitBody(); } });
   }
@@ -10301,15 +10770,15 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var p = document.getElementById("p-kuhnya"); if (!p) return;
     p.addEventListener("click", function (e) {
       var t = e.target;
-      if (KIT.seg === "dishes" && t && t.matches && t.matches("input[data-dtr]")) { kitTrSet(t.getAttribute("data-dtr")); return; }   // Т199 Е2: хапчетата (натискането на label стига тук като click на полето)
+      if ((KU.on ? KIT.seg !== "foods" : KIT.seg === "dishes") && t && t.matches && t.matches("input[data-dtr]")) { kitTrSet(t.getAttribute("data-dtr")); return; }   // Т199 Е2: хапчетата (натискането на label стига тук като click на полето)
       var b = t.closest && t.closest("button"); if (!b) return;
       if (b.closest("[data-sctx]")) return;   // Т199 Е1: търсачката (книгата и другите места) — wireSrch
       var v;
-      if (KIT.seg === "dishes" && !b.hasAttribute("data-kseg") && kitDishClick(b)) return;   // Т95
+      if ((KU.on ? KIT.seg !== "foods" : KIT.seg === "dishes") && !b.hasAttribute("data-kseg") && kitDishClick(b)) return;   // Т95
       if ((v = b.getAttribute("data-kseg"))) { if (KIT.seg !== v) { KIT.seg = v; kitRender(); } }
     });
     p.addEventListener("input", function (e) {
-      if (KIT.seg === "dishes" && kitDishInput(e.target)) return;   // Т95 (търсачката — wireSrch, Т199 Е1)
+      if ((KU.on ? KIT.seg !== "foods" : KIT.seg === "dishes") && kitDishInput(e.target)) return;   // Т95 (търсачката — wireSrch, Т199 Е1)
     });
     p.addEventListener("keydown", function (e) { if (e.target.id === "dGi" && e.key === "Enter") { e.preventDefault(); kitGCommit(false); } });   // Т100
     p.addEventListener("focusout", function (e) { if (e.target.id === "dGi") kitGCommit(true); });
@@ -10918,30 +11387,75 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     }).join("") + "</div>";
   }
   function lgOff(k) { return LG.tab === k ? "" : " off"; }
-  function lgSrch() {   // „Храни“ — общата търсачка (т. 19); натисната храна → балонът над падащия (over)
+  function lgSrch() { if (KU.on) return lgSrch_t250.apply(this, arguments);   // „Храни“ — общата търсачка (т. 19); натисната храна → балонът над падащия (over)
     return srchNew("log", { mode: "dd", bg: true, info: "kd_srch", off: !lgCanW(), over: true, pk: { log: true, info: "kd_pick", ok: function (r, P) { return lgSave({ k: "f" }, r, P); } } });
   }
-  function lgBar(k, t) { return '<button type="button" class="lbar" data-lbar="' + k + '" aria-haspopup="listbox" aria-expanded="false"' + (lgCanW() ? "" : " disabled") + "><span>" + t + '</span><span class="lbc" data-lbc="' + k + '"></span></button>'; }
+  function lgSrch_t250() {   // „Храни“ — общата търсачка (т. 19); натисната храна → балонът над падащия (over)
+    return srchNew("log", { mode: "dd", bg: true, info: "kd_srch", off: !lgCanW(), over: true, pk: { log: true, tray: true, info: "kd_pick", ok: function (r, P) { return lgSave({ k: "f" }, r, P); } } });
+  }
+  function lgBar(k, t) { if (KU.on) return lgBar_t250.apply(this, arguments); return '<button type="button" class="lbar" data-lbar="' + k + '" aria-haspopup="listbox" aria-expanded="false"' + (lgCanW() ? "" : " disabled") + "><span>" + t + '</span><span class="lbc" data-lbc="' + k + '"></span></button>'; }
+  function lgBar_t250(k, t, ico) { return '<button type="button" class="lbar" data-lbar="' + k + '" aria-haspopup="listbox" aria-expanded="false"' + (lgCanW() ? "" : " disabled") + ">" + (ico ? '<span class="lbi">' + ic(ico) + "</span>" : "") + "<span>" + t + '</span><span class="lbc" data-lbc="' + k + '"></span></button>'; }
   function lgRegOn() { return hasMealPlan(D.content.filter(function (r) { return r.section === "nutrition" && !isQaCard(r); })); }
-  function lgFacesHtml() {
+  function lgCatSrch() {   // „Рецепти“ — каталогът (готовите ястия; Fit — с детайлите), записът направо, както ястията в „Храни“ досега
+    return srchFsFix(srchNew("logcat", { mode: "dd", bg: true, cat: true, tree: CAT_TREE, ph: "Търси рецепта", info: "kd_srch", off: !lgCanW(), over: true, pk: { log: true, tray: true, info: "kd_pick", ok: function (r, P) { return lgSave({ k: "f" }, r, P); } } }));
+  }
+  function lgFacesHtml() { if (KU.on) return lgFacesHtml_t250.apply(this, arguments);
     return '<div class="lfc' + lgOff("base") + '" data-lface="base">' + srchHtml(lgSrch()) + "</div>"
       + '<div class="lfc' + lgOff("mine") + '" data-lface="mine"><div class="srch lgbars lbars">' + lgBar("d", "Ястия") + lgBar("r", "Рецепти") + "</div></div>"
       + '<div class="lfc' + lgOff("reg") + '" data-lface="reg">' + (lgRegOn() ? '<div class="srch lgbars">' + lgBar("m", "Храненията от режима") + (lgOldOn() ? lgBar("o", "От стария режим") : "") + "</div>"
         : '<p class="lnoreg">' + esc(logMeasure() ? LG_NOREG_M : LG_NOREG) + "</p>" + (lgOldOn() ? '<div class="srch lgbars">' + lgBar("o", "От стария режим") + "</div>" : "")) + "</div>";   // Т223: под сегашните — старите режими
   }
-  function lgMount() { if (!logFull()) return; var S = SRCH.log; if (S && srchRoot(S)) srchList(S); lgBarsSync(); }
-  function lgBarsSync() { ["d", "r", "m", "o"].forEach(function (k) { var c = P.hrana && P.hrana.querySelector('[data-lbc="' + k + '"]'); if (c) c.textContent = lgItems(k).length + " ▾"; }); }
-  function lgTab(v) {
+  function lgFacesHtml_t250() {   // черновата 05.12 (Chris 21:02–21:10): логът — Текст · Храни · Рецепти · Моите (огледалото на кухнята); „Режим“ — най-горе в „Моите“; „Храни“ — само храните
+    return '<div class="lgtray" id="lgTray">' + lgTrayHtml() + "</div>"
+      + '<div class="lfc' + lgOff("base") + '" data-lface="base">' + srchHtml(lgSrch()) + "</div>"
+      + '<div class="lfc' + lgOff("cat") + '" data-lface="cat"><div class="srch lgbars lbars lbmine"><div class="lbwrap">' + lgCatBarsHtml() + "</div></div></div>"   // черновата 05.12 (Chris 23:18 „всичко от кухня рецепти като акордеон но мини тесен в стила на лога … отваряш … стигаш до храната и пак имаш количеството или порцията … и линк към рецептата“)
+      + '<div class="lfc' + lgOff("mine") + '" data-lface="mine"><div class="srch lgbars lbars lbmine"><div class="lbwrap">' + (lgRegOn() ? lgBar("m", "Режим", "regime") : "") + (lgOldOn() ? lgBar("o", "От стария режим", "regime") : "")
+        + lgBar("d", "Ядене (1 бр)", "dishes") + lgBar("r", "Моите рецепти", "recipes") + "</div></div></div>";   // Chris 23:26: иконите — като картите в кухнята   // черновата 05.12 (Chris 22:02 „всичко от моите да се вижда тук в редове … само 3 реда всеки се отваря/листва и скролваш“): имената — като в кухнята
+  }
+  function lgMount() { if (KU.on) return lgMount_t250.apply(this, arguments); if (!logFull()) return; var S = SRCH.log; if (S && srchRoot(S)) srchList(S); lgBarsSync(); }
+  function lgMount_t250() { if (!logFull()) return; ["log", "logcat"].forEach(function (k) { var S = SRCH[k]; if (S && srchRoot(S)) srchList(S); }); lgBarsSync(); }
+  function lgBarsSync() { if (KU.on) return lgBarsSync_t250.apply(this, arguments); ["d", "r", "m", "o"].forEach(function (k) { var c = P.hrana && P.hrana.querySelector('[data-lbc="' + k + '"]'); if (c) c.textContent = lgItems(k).length + " ▾"; }); }
+  function lgBarsSync_t250() { ["d", "r", "m", "o", "t", "g"].forEach(function (k) { var c = P.hrana && P.hrana.querySelector('[data-lbc="' + k + '"]'); if (c) c.textContent = lgItems(k).length + " ▾"; }); }
+  function lgTab(v) { if (KU.on) return lgTab_t250.apply(this, arguments);
     if (!LG_TABS.some(function (t) { return t[0] === v; })) return;
     lgClose(); LG.tab = v;
     Array.prototype.forEach.call(document.querySelectorAll("#p-hrana [data-ltab]"), function (b) { var on = b.getAttribute("data-ltab") === v; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
     Array.prototype.forEach.call(document.querySelectorAll("#p-hrana .lface > .lfc"), function (f) { f.classList.toggle("off", f.getAttribute("data-lface") !== v); });
     var S = SRCH.log; if (v === "base" && S && srchRoot(S)) srchCnt(S, S.list.length);   // броят — измерен, когато се вижда
   }
-  function lgClose() { if (FPK && FPK.ov) fpkClose(true); lgDdClose(); var S = SRCH.log; if (S && S.sdd) srchDdOpen(S, false); }   // смяна на таба / раздела, прерисуване
+  function lgTab_t250(v) {
+    if (!LG_TABS.some(function (t) { return t[0] === v; })) return;
+    lgClose(); LG.tab = v;
+    Array.prototype.forEach.call(document.querySelectorAll("#p-hrana [data-ltab]"), function (b) { var on = b.getAttribute("data-ltab") === v; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
+    Array.prototype.forEach.call(document.querySelectorAll("#p-hrana .lface > .lfc"), function (f) { f.classList.toggle("off", f.getAttribute("data-lface") !== v); });
+    var S = SRCH[v === "cat" ? "logcat" : "log"]; if ((v === "base" || v === "cat") && S && srchRoot(S)) srchCnt(S, S.list.length);   // броят — измерен, когато се вижда
+  }
+  function lgClose() { if (KU.on) return lgClose_t250.apply(this, arguments); if (FPK && FPK.ov) fpkClose(true); lgDdClose(); var S = SRCH.log; if (S && S.sdd) srchDdOpen(S, false); }   // смяна на таба / раздела, прерисуване
+  function lgClose_t250() { if (FPK && FPK.ov) fpkClose(true); lgDdClose(); ["log", "logcat"].forEach(function (k) { var S = SRCH[k]; if (S && S.sdd) srchDdOpen(S, false); }); }   // смяна на таба / раздела, прерисуване
   // ── т. 15–18: „Ястия“ / „Рецепти“ / „Храненията от режима“ — редовете (името · П · В · М · ккал, като храните — kitRow)
   function lgUnit(d) { return String(d.un == null ? "" : d.un).trim() || "порция"; }   // мярката на рецептата (ястия т. 17; празно — „порция“)
-  function lgItems(k) {
+  function lgCatBarsHtml() { return (FIT.on && FIT.recipes.length ? lgBar("t", "Fit рецепти", "fit") : "") + lgBar("g", BGD_LBL, "bgdishes"); }
+  function lgCatBars() { var el = P.hrana && P.hrana.querySelector('.lfc[data-lface="cat"] .lbwrap'); if (!el || (LG.dd && el.contains(LG.dd.bar))) return; el.innerHTML = lgCatBarsHtml(); lgBarsSync(); }
+  function fitFoods() {   // Fit рецептите → редове като готовите ястия (числата на 100 г; порцията; „Цялата рецепта ›“)
+    if (FIT._ff && FIT._ff.src === FIT.recipes) return FIT._ff.a;
+    var a = (FIT.recipes || []).filter(function (r) { return Number(r.g1) > 0; }).map(function (r) {
+      var k = 100 / Number(r.g1), f = { id: "fit" + r.id, n: r.n, _n: r._n || kitNorm(r.n), _w: r._w, t: "dish", k: r.k, kc: r.kc * k, p: r.p * k, c: r.c * k, f: r.f * k, dpo: Number(r.g1), rec: "fit:" + r.id, tg: r.tg || [], pg: r.pg || [], fitr: r };
+      KIT.byId[f.id] = f; return f;
+    });
+    FIT._ff = { src: FIT.recipes, a: a }; return a;
+  }
+  function lgItems(k) { if (KU.on) return lgItems_t250.apply(this, arguments);
+    if (k === "m") return lgMeals();
+    if (k === "o") return lgOldMeals().slice();   // Т223
+    return (KIT.dishes || []).filter(function (d) { return k === "r" ? d.k === "recipe" && d.m : d.st === "sized" && d.m && d.k !== "recipe"; }).sort(kitAlpha).map(function (d) {
+      var m = d.m, lb = "";
+      if (k === "r") { var b = kitRecBase(d), pn = Number(d.pn) || 0, g = pn > 0 ? b / pn : 100, kk = b > 0 ? g / b : 0; m = { p: m.p * kk, c: m.c * kk, f: m.f * kk, kc: m.kc * kk }; lb = pn > 0 ? lgUnit(d) : Number(d.w) > 0 ? "100 г" : "100 г сурово"; }   // като в банката: на мярка (без порции — на 100 г)
+      return { id: k + ":" + d.id, n: d.n + (lb ? " · " + lb : ""), nm: d.n, p: m.p, c: m.c, f: m.f, kc: m.kc, x: d, fitk: k === "r" && fitSrc(d) };   // Т234 т. 9 (DEC-0141; Chris 28.11 09:47): без тенджерата   // Т233 (Chris 27.11 22:3x): bgk — тенджерата   // Т229: fitk — знакът на Fit
+    });
+  }
+  function lgItems_t250(k) {
+    if (k === "g") return BGD.items.slice().sort(kitAlpha).map(function (r) { var f = KIT.byId[r.id]; return { id: "g:" + r.id, n: r.n, nm: r.n, p: r.p, c: r.c, f: r.f, kc: r.kc, fo: f, mk: KIT.marks[r.id] || null }; }).filter(function (x) { return !!x.fo; });
+    if (k === "t") return fitFoods().slice().sort(kitAlpha).map(function (f) { var r = f.fitr; return { id: "t:" + r.id, n: r.n, nm: r.n, p: r.p, c: r.c, f: r.f, kc: r.kc, fo: f, mk: fitMk(r) }; });
     if (k === "m") return lgMeals();
     if (k === "o") return lgOldMeals().slice();   // Т223
     return (KIT.dishes || []).filter(function (d) { return k === "r" ? d.k === "recipe" && d.m : d.st === "sized" && d.m && d.k !== "recipe"; }).sort(kitAlpha).map(function (d) {
@@ -10975,11 +11489,19 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     return (LG_OLD = out);
   }
   function lgOldOn() { return lgOldMeals().length > 0 || ((COACH || VIEW_AS) && lgRegOn()); }
-  function lgDdHtml() {
+  function lgDdHtml() { if (KU.on) return lgDdHtml_t250.apply(this, arguments);
     var D = LG.dd, s = LG.ds, items = lgItems(D.k);
     if (s.sort) items.sort(function (x, y) { return (D.k === "o" ? x.g - y.g : 0) || s.dir * ((Number(x[s.sort]) || 0) - (Number(y[s.sort]) || 0)) || kitAlpha(x, y); });   // колоната — като в книгата (↓ · ↑ · без); Т223: старите — в своя режим
     D.items = items;
     return srchHead(s) + '<div class="sdr">' + items.map(function (it, i) { return (D.k === "o" && (!i || items[i - 1].g !== it.g) ? '<div class="kgh">' + esc(it.gl) + "</div>" : "") + kitRow(it, true); }).join("") + "</div>"   // Т223: заглавният ред на режима
+      + (items.length ? "" : '<p class="kempty">' + (D.k === "d" ? "Още нямаш ястия." : D.k === "r" ? "Още нямаш рецепти." : "Няма хранения в режима.") + "</p>");
+  }
+  function lgDdHtml_t250() {
+    var D = LG.dd, s = LG.ds, items = lgItems(D.k), cat = D.k === "g" || D.k === "t";
+    if (s.sort === "mk") { if (cat) mkSortA(s, items, function (x, k) { return x.mk === k; }); }
+    else if (s.sort) items.sort(function (x, y) { return (D.k === "o" ? x.g - y.g : 0) || s.dir * ((Number(x[s.sort]) || 0) - (Number(y[s.sort]) || 0)) || kitAlpha(x, y); });   // колоната — като в книгата (↓ · ↑ · без); Т223: старите — в своя режим
+    D.items = items;
+    return srchHead(cat ? { sort: s.sort, dir: s.dir } : s) + '<div class="sdr">' + items.map(function (it, i) { return (D.k === "o" && (!i || items[i - 1].g !== it.g) ? '<div class="kgh">' + esc(it.gl) + "</div>" : "") + kitRow(it, true); }).join("") + "</div>"   // Т223: заглавният ред на режима
       + (items.length ? "" : '<p class="kempty">' + (D.k === "d" ? "Още нямаш ястия." : D.k === "r" ? "Още нямаш рецепти." : "Няма хранения в режима.") + "</p>");
   }
   // Т203 (Chris 12:03 „… искам да отваря 4 реда с ястия + реда за протеин и ккал и в двете менюта, да се качват автоматично до над ботом
@@ -11025,10 +11547,36 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     lgDdPlace(true);   // Т203: целият над лентата
   }
   function lgRecDesc(d) { var b = kitRecBase(d), pn = Number(d.pn) || 0; return pn > 0 && b > 0 ? "излиза " + pn + (pn === 1 ? " порция" : " порции") + " · 1 " + lgUnit(d) + " = " + kitG(Math.round(b / pn * 10) / 10) + " г" : kitDishFoods(d); }   // грамовете — като в мярката на балона
-  function lgPick(v) {   // ред от падащия на лента → балонът за добавяне над него (т. 15, 17, 18, 20)
+  function lgPick(v) { if (KU.on) return lgPick_t250.apply(this, arguments);   // ред от падащия на лента → балонът за добавяне над него (т. 15, 17, 18, 20)
     var D = LG.dd; if (!D) return;
     var it = (D.items || []).filter(function (x) { return x.id === v; })[0]; if (!it) return;
     var o = { log: true, over: D.el }, d = it.x;
+    o.ok = function (r, P) { return lgSave({ k: D.k, it: it }, r, P); };
+    if (D.k === "r") {   // рецептата: количество × мярката (ястия т. 17) или г
+      var b = kitRecBase(d), pn = Number(d.pn) || 0, us = [];
+      if (pn > 0 && b > 0) us.push([lgUnit(d), Math.round(b / pn * 10) / 10]);
+      us.push(["г", 1]);
+      o.units = us; o.amt = us.length > 1 ? "1" : ""; o.remember = false;   // Т221: само в грамове — празно; с порции — 1 порция (Chris 21:47)
+      o.base = b > 0 ? { kc: d.m.kc * 100 / b, p: d.m.p * 100 / b, c: d.m.c * 100 / b, f: d.m.f * 100 / b } : null;
+      o.desc = lgRecDesc(d); o.link = { t: "Виж цялата рецепта ›", go: function () { kitVpOpen(d.id); } };   // Т234 (Chris 28.11 07:43–08:41) (т. 3): страницата (беше „Виж в кухнята ›“ → кухнята)
+      if (fitSrc(d)) o.mark = fitMkHtml();   // Т234 т. 9 (DEC-0141; Chris 28.11 09:47): без тенджерата   // Т233 (Chris 27.11 22:3x)   // Т229: знакът на Fit — и до името в балона
+    } else if (D.k === "d") {   // ястието — само дроб (т. 18)
+      o.frac = true; o.what = "ястие"; o.base = { kc: d.m.kc, p: d.m.p, c: d.m.c, f: d.m.f }; o.desc = kitDishFoods(d) || "";
+      o.link = { t: "Виж в кухнята ›", go: function () { lgKitGo(d); } };
+    } else {   // храненето от режима — само дроб (т. 18); числата — от картата (Т56)
+      o.frac = true; o.what = "хранене"; o.base = d.num ? { kc: d.num.k, p: d.num.p, c: d.num.c, f: d.num.f } : null; o.desc = d.foods || "";
+      o.link = { t: "Виж целия режим ›", go: function () { regPgOpen(d.gk || null); } };   // Т234 (Chris 28.11 07:43–08:41) (т. 3): страницата „Режимът“ (беше кухнята, Т223); старият — неговият режим
+    }
+    fpkOpen(D.bar.closest(".lgbars"), { id: it.id, n: it.nm }, o);
+  }
+  function lgPick_t250(v) {   // ред от падащия на лента → балонът за добавяне над него (т. 15, 17, 18, 20)
+    var D = LG.dd; if (!D) return;
+    var it = (D.items || []).filter(function (x) { return x.id === v; })[0]; if (!it) return;
+    var o = { log: true, over: D.el }, d = it.x;
+    if (it.fo) {   // каталогът: порция · парче · г (като ястията); „Цялата рецепта ›“; „＋ Още“ — в храненето
+      Object.assign(o, bgPk(it.fo), { tray: true, info: "kd_pick", ok: function (r, P) { return lgSave({ k: "f" }, r, P); } });
+      fpkOpen(D.bar.closest(".lgbars"), it.fo, o); return;
+    }
     o.ok = function (r, P) { return lgSave({ k: D.k, it: it }, r, P); };
     if (D.k === "r") {   // рецептата: количество × мярката (ястия т. 17) или г
       var b = kitRecBase(d), pn = Number(d.pn) || 0, us = [];
@@ -11093,12 +11641,103 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (whole) return head + (fd ? "\n" + fd : "") + (it.x.num ? "\n" + numLine(it.x.num) : "");   // цялото — като „Изядох“ от картата на режима
     return head + "\n" + fpkFrLbl(r.frac) + " от храненето" + (fd ? ": " + fd : "") + num;
   }
-  function lgSave(s, r, P) {
+  function lgTrAmt(r) { return r.unit && r.unit !== "г" && r.amt != null ? String(r.amt).replace(".", ",") + " " + r.unit : r.g != null ? kitG(r.g) + " г" : ""; }   // черновата 05.12 (Chris 22:22–22:24; Полина 04.12 „не ми дава всичко да се запише заедно“): „＋ Още“ → тавичката „Хранене“ — един час, „Запиши всичко“; една храна — „Запиши“, както е
+  document.addEventListener("click", function (e) { if (!KU.on) return;   // Т250: само при ключа (своят акаунт на Chris)
+   // черновата 05.12 (Chris 22:58–23:01): ✎ и 🗑 на храната — само днес (вчера — не); една храна — балонът „Промени“; храненето — тавичката; 🗑 — цялото
+    var b = e.target.closest && e.target.closest("#p-hrana .lrows [data-afix]"); if (!b || b.disabled || !CAN_WRITE || LFIX) return;
+    var id = b.getAttribute("data-afix"), rw = b.closest(".lrow"), grp = rw && rw.getAttribute("data-grp"), ids = grp ? grp.split(",") : [id];
+    var es = ids.map(function (x) { return fixEntry(x); }), ps = es.map(lgParse); if (ps.some(function (x) { return !x; })) return;
+    lgTab("base");
+    if (ids.length > 1) {   // храненето → тавичката, попълнена
+      LG.tray = ps.map(function (p) { return { s: { k: "f" }, r: lgMkR(p) }; }); LG.ttm = ps[0].tm; LG.tfix = ids; LG.terr = false; lgTrayDraw();
+      var t = document.getElementById("lgTray"); if (t) try { t.scrollIntoView({ block: "center" }); } catch (x) {}
+      return;
+    }
+    var p = ps[0], S = SRCH.log, host = S && srchRoot(S); if (!host) return;
+    var dish = p.f.t === "dish", amt = dish && Number(p.f.dpo) > 0 ? String(Math.round(p.g / Number(p.f.dpo) * 10) / 10) : String(p.g);
+    fpkOpen(host, p.f, Object.assign({}, S.so.pk || {}, dish ? bgPk(p.f) : null, { tray: false, fixid: id, amt: amt, tm: p.tm, ok: function (r) { return lgFixSave(id, r); } }));
+  });
+  function lgMkR(p) {   // запис → редът на тавичката (като от балона)
+    var f = p.f, n = f.t === "dish" ? { kc: f.kc, p: f.p, c: f.c, f: f.f } : (kitStN(f.id, p.st) || f), k = p.g / 100;
+    return { f: f, id: f.id, amt: p.g, unit: null, ug: null, g: p.g, st: p.st || "", size: null, frac: null, kc: Math.round((Number(n.kc) || 0) * k), p: kitR1((Number(n.p) || 0) * k), c: kitR1((Number(n.c) || 0) * k), fat: kitR1((Number(n.f) || 0) * k), tm: p.tm };
+  }
+  function lgFixSave(id, r) {   // една храна — същият запис, новият текст (грамовете · часът)
+    var hm = /^\d{2}:\d{2}$/.test(r.tm || "") ? r.tm : nowHM();
+    return wr("update_food_entry", { p_token: token, p_id: id, p_text: lgText({ k: "f" }, r, hm) }).then(function (res) {
+      if (!res || res.error || res.data !== true) throw new Error("fail");
+      if (FPK) fpkClose(false); ["log", "logcat"].forEach(function (k) { var S = SRCH[k]; if (S && S.sdd) srchDdOpen(S, false); });
+      return refreshFood();
+    });
+  }
+  function lgTrayHtml() {   // Chris 22:29: малък балон, като балона за първата храна — расте с храните; бутоните — като неговите
+    var T = LG.tray; if (!T.length) return "";
+    var t = { kc: 0, p: 0, c: 0, f: 0 }; T.forEach(function (x) { t.kc += Number(x.r.kc) || 0; t.p += Number(x.r.p) || 0; t.c += Number(x.r.c) || 0; t.f += Number(x.r.fat) || 0; });
+    var pc = ftPc(t), pct = t.p + t.c + t.f > 0 ? [pc(t.p, 4), pc(t.c, 4), pc(t.f, 9)] : null;   // Chris 22:48: общото — като реда в историята (ккал · % · П В М)
+    var sum = t.kc > 0 ? '<div class="lgtrsum"><span class="lgtrl1">Общо</span><span class="lgtrk1">' + fmtInt(t.kc) + " ккал</span>"
+      + '<span class="lgtrl2">' + (pct ? "П " + pct[0] + " % · В " + pct[1] + " % · М " + pct[2] + " %" : "") + '</span><span class="lgtrk2">П ' + Math.round(t.p) + " · В " + Math.round(t.c) + " · М " + Math.round(t.f) + "</span></div>" : "";
+    return '<div class="fpk lay lgtrk" role="group" aria-label="Хранене"><div class="fpkh"><b class="fpkn">Хранене</b><input type="text" class="fpkt tpin lgtrt" readonly inputmode="none" autocomplete="off" value="' + esc(LG.ttm) + '" aria-label="Час на храненето" aria-haspopup="dialog" aria-expanded="false"></div>'   // Chris 22:53: без „Като ядене ›“ — логът е бърз; яденето се сглобява в кухнята   // черновата 05.12 (Chris 22:40–22:42): часът в храненето — натискаем (нашият часовник); „Като ядене ›“ — отиваш, записваш, връщаш се в лога
+      + '<div class="lgtrl">' + T.map(function (x, i) { return '<div class="lgtrr"><button type="button" class="lgtre" data-tre="' + i + '" aria-label="Смени количеството: ' + esc(x.r.f.n) + '"><span class="lgtrn">' + esc(x.r.f.n) + '</span><span class="lgtra">' + esc(lgTrAmt(x.r)) + '</span></button><button type="button" class="lgtrx" data-trx="' + i + '" aria-label="Махни: ' + esc(x.r.f.n) + '">✕</button></div>'; }).join("") + "</div>"   // Chris 22:32: „или да махаш дадена храна с Х или да кликваш сменяш грамажа“
+      + sum
+      + '<div class="fpkb"><div class="fpkbb"><button type="button" class="btn" data-trsave="1"' + (LG.tbusy ? " disabled" : "") + ">Запиши (" + T.length + ')</button><button type="button" class="btn ghost" data-trno="1">Откажи</button></div></div>'
+      + (LG.terr ? '<div class="fpkm">Неуспешно. Опитай пак.</div>' : "") + "</div>";
+  }
+  document.addEventListener("change", function (e) { if (!KU.on) return;   // Т250: само при ключа (своят акаунт на Chris)
+ var t = e.target; if (t && t.classList && t.classList.contains("lgtrt") && /^\d{2}:\d{2}$/.test(t.value)) LG.ttm = t.value; });   // часът — за всички храни в храненето
+  function lgTrayDraw() { var el = document.getElementById("lgTray"); if (el) el.innerHTML = lgTrayHtml(); }
+  function lgTrayAdd(P) {
+    if (FPK !== P || P.busy || !fpkOk(P)) return;
+    var r = fpkRes(P), tf = P.el.querySelector(".fpkt"); r.tm = tf ? tf.value : LG.ttm || P.tm;
+    if (!LG.tray.length) LG.ttm = /^\d{2}:\d{2}$/.test(r.tm || "") ? r.tm : nowHM();
+    if (P.o.tedit != null && LG.tray[P.o.tedit]) LG.tray[P.o.tedit].r = r; else LG.tray.push({ s: { k: "f" }, r: r }); LG.terr = false;
+    fpkClose(false); ["log", "logcat"].forEach(function (k) { var S = SRCH[k]; if (S) srchClear(S); });
+    lgTrayDraw();
+  }
+  function lgTraySave() {
+    if (LG.tbusy || !LG.tray.length) return;
+    var hm = /^\d{2}:\d{2}$/.test(LG.ttm || "") ? LG.ttm : nowHM(), T = LG.tray.slice();   // Chris 22:31: един общ час — от балона на първата храна
+    LG.tbusy = true; LG.terr = false; lgTrayDraw();
+    if (FPK) fpkClose(true); lgDdClose(); ["log", "logcat"].forEach(function (k) { var S = SRCH[k]; if (S && S.sdd) srchDdOpen(S, false); });   // Chris 22:59: след „Запиши“ падащият се прибира
+    var old = LG.tfix || []; LG.tfix = null;   // поправка на хранене — първо старите редове излизат
+    old.reduce(function (q, x) { return q.then(function () { return wr("delete_food_entry", { p_token: token, p_id: x }); }); }, Promise.resolve()).then(function () { return null; }).then(function () { return T.slice().reverse().reduce(function (q, x) {   // обратно: в лога най-новото е горе → храните излизат в реда на въвеждане
+       return q.then(function () { return wr("add_food_entry", { p_token: token, p_text: lgText(x.s, x.r, hm), p_weight: null, p_waist: null, p_height: null }).then(function (res) { if (!res || res.error || res.data === false) throw new Error("fail"); LG.tray.splice(LG.tray.indexOf(x), 1); }); }); }, Promise.resolve())
+      ; })
+      .then(function () { LG.tbusy = false; LG.ttm = ""; lgTrayDraw(); return refreshFood(); }, function () { LG.tbusy = false; LG.terr = true; lgTrayDraw(); });   // записаното до грешката — излиза от тавичката; остатъкът — „Опитай пак“
+  }
+  function lgTrayDish() {   // „Запази като ядене“ → „Ядене (1 бр)“, попълнено; тавичката остава
+    if (!kitCanW() || !LG.tray.length) return;
+    var items = LG.tray.map(function (x) { return { id: x.r.f.id, s: null, g: x.r.g != null ? kitG(x.r.g) : "", lk: false, st: x.r.st || "" }; });
+    if (P.kuhnya) P.kuhnya.innerHTML = "";
+    LG.tret = true; LG.tok = false;
+    KIT.ed = kitEdNew("build", { items: items }); KIT.ask = null; KIT.derr = ""; KIT.seg = "dishes"; switchTab("kuhnya");
+  }
+  document.addEventListener("click", function (e) { if (!KU.on) return;   // Т250: само при ключа (своят акаунт на Chris)
+
+    var b = e.target.closest && e.target.closest("#lgTray button"); if (!b || b.disabled) return;
+    var v;
+    if ((v = b.getAttribute("data-trx")) != null) { if (FPK) fpkClose(true); LG.tray.splice(Number(v), 1); if (!LG.tray.length) LG.ttm = ""; lgTrayDraw(); }
+    else if ((v = b.getAttribute("data-tre")) != null) {   // смяна на количеството — същият балон, попълнен
+      var x = LG.tray[Number(v)]; if (!x) return; var f = x.r.f, S = SRCH[f.t === "dish" ? "logcat" : "log"], host = S && srchRoot(S); if (!host) return;
+      fpkOpen(host, f, Object.assign({}, S.so.pk || {}, f.t === "dish" ? bgPk(f) : null, { tedit: Number(v), amt: x.r.unit && x.r.unit !== "г" && x.r.amt != null ? String(x.r.amt) : x.r.g != null ? String(x.r.g) : "" }));
+    }
+    else if (b.hasAttribute("data-trsave")) lgTraySave();
+    else if (b.hasAttribute("data-trdish")) lgTrayDish();
+    else if (b.hasAttribute("data-trno")) { LG.tray = []; LG.ttm = ""; LG.terr = false; LG.tfix = null; lgTrayDraw(); }
+  });
+  function lgSave(s, r, P) { if (KU.on) return lgSave_t250.apply(this, arguments);
     var hm = /^\d{2}:\d{2}$/.test(r.tm || "") ? r.tm : nowHM(), text = lgText(s, r, hm);
     return wr("add_food_entry", { p_token: token, p_text: text, p_weight: null, p_waist: null, p_height: null }).then(function (res) {
       if (!res || res.error || res.data === false) throw new Error("fail");
       if (FPK === P) fpkClose(false);
       lgDdClose(); var S = SRCH.log; if (S) { if (S.sdd) srchDdOpen(S, false); srchClear(S); }
+      return refreshFood();
+    });
+  }
+  function lgSave_t250(s, r, P) {
+    var hm = /^\d{2}:\d{2}$/.test(r.tm || "") ? r.tm : nowHM(), text = lgText(s, r, hm);
+    return wr("add_food_entry", { p_token: token, p_text: text, p_weight: null, p_waist: null, p_height: null }).then(function (res) {
+      if (!res || res.error || res.data === false) throw new Error("fail");
+      if (FPK === P) fpkClose(false);
+      lgDdClose(); ["log", "logcat"].forEach(function (k) { var S = SRCH[k]; if (S) { if (S.sdd) srchDdOpen(S, false); srchClear(S); } });   // и в „Рецепти“
       return refreshFood();
     });
   }
@@ -11111,7 +11750,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       if ((v = b.getAttribute("data-lbar"))) { lgDdOpen(v); return; }
       if (!LG.dd || !LG.dd.el.contains(b)) return;
       if ((v = b.getAttribute("data-ks"))) {   // ↓ / ↑ / без — като в книгата (заключено: само стрелката до буквата)
-        var s = LG.ds; if (s.sort !== v) { s.sort = v; s.dir = -1; } else if (s.dir < 0) s.dir = 1; else { s.sort = ""; s.dir = 0; }
+        var s = LG.ds; if (KU.on && v === "mk") { if (s.sort !== "mk") { s.sort = "mk"; s.dir = 1; } else if (s.dir < 3) s.dir++; else { s.sort = ""; s.dir = 0; } }   // Т250: знакът
+        else if (s.sort !== v) { s.sort = v; s.dir = -1; } else if (s.dir < 0) s.dir = 1; else { s.sort = ""; s.dir = 0; }
         if (FPK && FPK.ov === LG.dd.el) fpkClose(true);
         LG.dd.el.innerHTML = lgDdHtml(); LG.dd.el.scrollTop = 0; lgDdPlace(true); return;   // Т203: други 4 реда отгоре — пак целите
       }
@@ -11211,8 +11851,21 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     });
   }
   function trLine(day) { var t = trOn() ? TRD[day] : null; return t ? '<div class="lrow ltr" data-trday="' + esc(day) + '"><span class="tm">' + esc(t) + '</span><span class="tx"><span class="wt">' + ic("training", "icl") + "Тренировка</span></span></div>" : ""; }
-  function trMerge(day, rows) {   // редовете на деня (най-късното горе) + тренировката на мястото си по часа
+  function trMerge(day, rows) { if (KU.on) return trMerge_t250.apply(this, arguments);   // редовете на деня (най-късното горе) + тренировката на мястото си по часа
     var h = rows.map(logLine), tl = trLine(day);
+    if (!tl) return h.join("");
+    var tm = hmNum(TRD[day]), i = 0;
+    while (i < rows.length && hmNum(rows[i].tm) > tm) i++;
+    h.splice(i, 0, tl);
+    return h.join("");
+  }
+  function trMerge_t250(day, rows) {   // редовете на деня (най-късното горе) + тренировката на мястото си по часа
+    var gs = rows.map(function (v, i) { var pv = rows[i - 1]; return !!(pv && v.ate && pv.ate && v.tm && v.tm === pv.tm && Math.abs(tsNum(v.e.created_at) - tsNum(pv.e.created_at)) < 5000); });   // едно хранене — записано заедно от тавичката (при строежа — белег в базата)
+    var h = rows.map(function (v, i) {
+      var x = logLine(v); if (gs[i]) return x.replace('<div class="lrow', '<div class="lrow lgrp');
+      var ids = [v.e.id], j = i + 1; while (j < rows.length && gs[j]) { ids.push(rows[j].e.id); j++; }
+      return ids.length > 1 ? x.replace('<div class="lrow', '<div data-grp="' + esc(ids.join(",")) + '" class="lrow') : x;
+    }), tl = trLine(day);   // черновата 05.12 (Chris 22:56): храненето (един час) — един час и без линии, като едно ядене
     if (!tl) return h.join("");
     var tm = hmNum(TRD[day]), i = 0;
     while (i < rows.length && hmNum(rows[i].tm) > tm) i++;
@@ -11579,13 +12232,28 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       else if (e.key === "Escape" && !LFIX.busy) { e.preventDefault(); var id0 = LFIX.id; LFIX = null; lfRender(id0); }
     });
   })();
-  function delEntry(id) {   // Т113
+  function delEntry(id) { if (KU.on) return delEntry_t250.apply(this, arguments);   // Т113
     if (!LFIX || LFIX.id !== id || !LFIX.ask || LFIX.busy) return;
     var e0 = fixEntry(id), past = !!e0 && logDayOf(e0) !== foodToday();   // Т128: ред от историята → и тя се пресъбира
     LFIX.busy = true; LFIX.err = false; lfRender(id);
     wr("delete_food_entry", { p_token: token, p_id: id }).then(function (res) {
       if (res.error || res.data !== true) throw (res.error || new Error("fail"));
       F.entries = F.entries.filter(function (e) { return e.id !== id; }); computeLastClient();
+      LFIX = null; if (past) calcRefresh(); else refreshLogView(); refreshMealMarks();
+      if (START) renderNachalo();
+      return refreshFood();
+    }).catch(function () {
+      if (LFIX && LFIX.id === id) { LFIX.busy = false; LFIX.err = true; lfRender(id); }
+    });
+  }
+  function delEntry_t250(id) {   // Т113
+    if (!LFIX || LFIX.id !== id || !LFIX.ask || LFIX.busy) return;
+    var e0 = fixEntry(id), past = !!e0 && logDayOf(e0) !== foodToday();   // Т128: ред от историята → и тя се пресъбира
+    var rw = document.querySelector('#p-hrana .lrow[data-grp][data-f="' + String(id).replace(/"/g, "") + '"]'), ids = rw ? rw.getAttribute("data-grp").split(",") : [id];   // черновата: храненето — цялото
+    LFIX.busy = true; LFIX.err = false; lfRender(id);
+    ids.reduce(function (q, x) { return q.then(function () { return wr("delete_food_entry", { p_token: token, p_id: x }).then(function (res) { if (res.error || res.data !== true) throw (res.error || new Error("fail")); }); }); }, Promise.resolve()).then(function () { return { data: true }; }).then(function (res) {
+      if (res.error || res.data !== true) throw (res.error || new Error("fail"));
+      F.entries = F.entries.filter(function (e) { return ids.indexOf(e.id) < 0; }); computeLastClient();
       LFIX = null; if (past) calcRefresh(); else refreshLogView(); refreshMealMarks();
       if (START) renderNachalo();
       return refreshFood();
@@ -12848,6 +13516,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   window.__app.t238old = function () { VU.off = true; vuKey(); if (P.merki && P.merki.querySelector(".mnew")) renderMerki(); };   // Т238: старият вид на своя акаунт — само за старите тестове (vu=0)
   window.__app.t247 = function () { var st = KB.stay; return { on: mvOn(), key: !MV.off && !!(COACH_SELF || COACH_OWN), stay: !!st, kit: !!(st && st.kit), place: st && st.place ? (st.place.id || st.place.className || st.place.tagName) : null }; };   // Т247 Е1: ключът и стоенето
   window.__app.t247old = function () { MV.off = true; mvKey(); };   // Т247: старите тестове на своя акаунт (без mv=1 в адреса) — старото поведение
+  window.__app.t250 = function () { return { on: KU.on, key: kuKey() }; };   // Т250: ключът на кухнята и лога по черновата
+  window.__app.t250old = function () { KU.off = true; kuKey(); };   // Т250: старите тестове на своя акаунт — старата кухня и логът
   window.__app.t247mv = function () { return { t: MV_T, ease: MV_EASE, acc: ACC_MS }; };   window.__app.accStop = accStop;   // Т247 Е2: таблицата на скоростите (за проверката CSS = JS); краят на движението (тестовете във виртуално време)
   window.__app.t236 = function () { return { on: ldNew(), x: LDN.x, bk: LD.bk }; };
   window.__app.t245 = function () { tagTone(); var t = document.getElementById("tagBtn"); return { tlk: !!t && t.classList.contains("tlk"), nfl: !!t && t.classList.contains("nflash") }; };   // Т245: цветът на надписа наново (тестът сменя темата направо)
@@ -12978,6 +13648,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
         if (res.error || !res.data) { coachGate(res.error ? "Няма достъп или няма връзка. Влез отново." : "Няма такъв клиент."); return; }
         var b = res.data, cl = b.client || {};
         COACH_OWN = cl.coach_self === true;   // Т123
+        kuKey();   // Т250: ?c= на своя акаунт — кухнята и логът по черновата
         if (cl.coach_self === true) {   // Т75: своят акаунт → токенът за клиентските неща (без пренасочване)
           return safe(sb.rpc("coach_client_link", { p_client_id: COACH_CID })).then(function (lk) {
             var L = lk && !lk.error && lk.data;
@@ -13032,6 +13703,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     COACH_SELF = !COACH && diary.coach_self === true;   // Т73: липсва ли ключът → false (както досега)
     vuKey();   // Т238: видът — само своят акаунт
     mvKey();   // Т247 (DEC-0241): цялостното усещане — само своят акаунт
+    kuKey();   // Т250 (DEC-0246…0260): кухнята и логът по черновата — само своят акаунт на Chris
     VIEW_AS = !COACH && VIEWER && !isDev && !COACH_SELF;   // треньорът на това устройство → само за преглед; DEV и своят акаунт (Т73) остават за запис
     var TOKH = window.__cdbTok;   // Т183: устройство с вход на треньор — бележката за токена чака данните: пише се само своят акаунт
     if (!COACH && TOKH && TOKH.hold) { var ht = TOKH.hold; TOKH.hold = null; TOKH.last = { t: ht, saved: ht === token && (!VIEWER || COACH_SELF) }; if (TOKH.last.saved) TOKH.save(ht); }
