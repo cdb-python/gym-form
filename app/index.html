@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.111.0">
+<meta name="version" content="v1.111.1">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -11704,7 +11704,20 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     return edAnchor(true);
   }
   function ancIn(el) { return lgIn(el) || edIn(el); }   // котвата — логът или редакторът в кухнята
-  function ancKbEl(el) { return lgKbEl(el) || edKbEl(el); }
+  function ancKbEl(el) { return lgKbEl(el) || edKbEl(el) || kitKbEl(el); }   // Т250з: и книгата / „Рецепти“ в кухнята
+  // ════════ Т250з (Chris 06.12.2026 15:48–15:50, андроид; само при ключа): КУХНЯТА — ПИСАНЕ В ТЪРСАЧКАТА НА „ХРАНИ“ (КНИГАТА) И НА „РЕЦЕПТИ“ ════════
+  //   „при клавиатура страницата се вдига до търсачката и табовете на кухнята излизат над екрана; прибере ли се клавиатурата — списъкът е почти целият
+  //   екран и се превърта сам → няма за какво да хване“. Както в лога: при писане горе са ТАБОВЕТЕ НА КУХНЯТА (котвата), под тях търсачката, списъкът — до
+  //   клавиатурата (книгата — kbSize); прибиране — нищо не мърда (табовете са на екрана; книгата — до долната лента, mvKitFill). Търсачките в „Рецепти“
+  //   (Fit рецепти · Готови ястия) — същото. Не се ли събира (полето е далеч под табовете: под тях да остане поне 160 px списък) — както досега, полето горе.
+  //   „Моите“ — търсачка има само в редактора (Т250д: табовете на прозореца горе). Редакторът отворен — неговото правило.
+  function kitKbEl(el) {
+    if (!KU.on || KIT.ed || current !== "kuhnya" || !el || el.tagName !== "INPUT" || !P.kuhnya || !P.kuhnya.contains(el)) return null;
+    var S = srchOf(el); if (!S || el.id !== S.si.q || (S !== KIT && S.sk !== "fit" && S.sk !== "bg")) return null;
+    var t = P.kuhnya.querySelector(":scope > .kseg"), vv = window.visualViewport; if (!t || !t.getClientRects().length) return null;
+    var room = (vv ? vv.height : window.innerHeight) - kbTop() - ACC_GAP;
+    return el.getBoundingClientRect().bottom - t.getBoundingClientRect().top <= room - LAY_LMIN ? t : null;
+  }
   function ancAnchor(el, kb) { return lgIn(el) ? lgAnchor(kb) : edIn(el) ? edAnchor(kb) : false; }
   function ancKbFit(el) { return lgKbFit(el) || edKbFit(el); }
   function kitSegLock() {   // (3) табовете на кухнята — заключени, докато редакторът е отворен
