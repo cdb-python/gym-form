@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.109.0">
+<meta name="version" content="v1.110.0">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -2813,7 +2813,10 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .rgo table.fitt tr.tot > td { border-top: 1.5px solid var(--border); font-weight: 800; }
   .rgm { display: flex; justify-content: space-between; gap: 8px; margin: 0; padding: 6px 2px 0; color: var(--muted); font-size: var(--vu-rgm, clamp(9px, calc((100cqi - 12px) / 22), 13px)); font-variant-numeric: tabular-nums; }   /* % вляво, грамовете вдясно — един ред, шрифтът се свива по ширината (≈ 22 знака ширина на 1 px шрифт за двата реда с празното) */
   .rgm > span { white-space: nowrap; }
-  :where(html.t250k) .fitpc { margin: 6px 2px 0; color: var(--muted); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }   /* Т250б (черновата v44–v48, само при ключа) (Chris 10:51): процентите под „МАКРОСИТЕ“ — рецептите (Fit, Готови, Моите) */
+  /* Т250в (черновата v49 т. 1, само при ключа; Chris 12:18 „процентите макроси … искам да ги организираме прегледно в табличките при останалите“): ред „дял“ в табличките —
+     рецептите (МАКРОСИТЕ), ястието (под „Цялото ястие“), режимът (малката таблица П · В · М · ккал: „г“ и „дял“); сивият ред (.fitpc, .dpcv, .rgm) — вън при ключа */
+  :where(html.t250k) .ktb > .dyl { font-weight: var(--vu-w4, 500); }
+  :where(html.t250k) .rgo table.fitt.rgmt { margin-top: 6px; }
   .rglk { margin: 0; }
   .fitpg .rgph { margin: 18px 0 6px; color: var(--accent-dark); font-size: var(--vu-f17, 16.5px); font-weight: var(--vu-w6, 700); line-height: 1.35; }
   .fitpg .rgph:first-child { margin-top: 0; }
@@ -5359,6 +5362,10 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     function n(x) { return (x < 10 ? "\u2007" : "") + x; }   // цифров интервал: едноцифреното заема мястото на две цифри
     return "<span>П " + n(r[0]) + " %</span> · <span>В " + n(r[1]) + " %</span> · <span>М " + n(r[2]) + " %</span>";
   }
+  // Т250в (черновата v49 т. 1; Chris 12:18): процентите — ред „дял“ в табличките: П % · В % · М % в своите колони, ккал — празно; числото — без
+  //   празното място на pctCell (дясно, като числата; alignCols не го подравнява до знака — tr.dyl). Викат се само при ключа.
+  function pctRow(m) { var r = m ? macroPct(Number(m.p) || 0, Number(m.c) || 0, Number(m.f) || 0) : null; return r ? r.map(function (x) { return x + "\u00a0%"; }) : null; }
+  function pctTr(m) { var r = pctRow(m); return r ? '<tr class="dyl"><td>дял</td><td>' + r.join("</td><td>") + '</td><td class="kk"></td></tr>' : ""; }   // таблиците .fitt (МАКРОСИТЕ, режимът)
   function sumCells(s) {
     return '<span class="d-kc">' + Math.round(s.k) + " ккал</span>"
       + (CALC && !s.nc ? '<span class="d-nc d-pc">' + pctCell(s) + "</span>" : '<span class="d-nc">' + (s.nc ? "+ " + s.nc + " без сметка" : "") + "</span>")
@@ -7166,8 +7173,10 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     barFit(pop);   // Т203: целият над лентата — общата функция
   }
   function popUnfit() {
+    if (KU.on && LG_STAY) return;   // Т250в (черновата v49 т. 3, само при ключа): смяната на табовете в лога — страницата стои
     if (FPK && FPK.ov) { barFit(FPK.el, null, FPK.y); return; }   // Т203 (т. 6, Chris 07:17): балонът над списък още е отворен (часовникът / ⓘ се затвори) — страницата не слиза под лентата; обратно — до мястото му
     if (LG && LG.dd) { barFit(LG.dd.el, LG.dd.bar.getBoundingClientRect().top, LG.dd.y); return; }   // … и падащият на лента (балонът над него се затвори)
+    if (KU.on) { var ls = SRCH && SRCH.log; if (ls && ls.sdd && lgIn(document.getElementById(ls.si.dd))) return; }   // Т250в (v49 т. 3, само при ключа): … и списъкът на „Храни“ — страницата стои там, където я сложи котвата
     var sp = document.getElementById("popSpacer"); if (!sp || !sp.parentNode) return;
     var y = window.scrollY, m = document.getElementById("main"), cs = getComputedStyle(document.body);
     var natH = m.getBoundingClientRect().bottom + y + (parseFloat(cs.paddingBottom) || 0), max = Math.max(0, Math.max(natH, layEnd()) - window.innerHeight);   // без маркера; Т227: още отворен слой — до мястото му (#layRoom)
@@ -7203,7 +7212,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function layNeed() {   // докъде трябва да стига страницата заради отворените слоеве (0 — няма такъв)
     var b = document.body, e = 0, bh = null;
     if (b.classList.contains("chat-on") || kitInBox()) return 0;   // страницата стои — слоевете са в своята кутия
-    Array.prototype.forEach.call(document.querySelectorAll(".lay"), function (el) {   // и ⓘ, преди да е в стека (popFit е преди записа в историята)
+    Array.prototype.forEach.call(document.querySelectorAll(KU.on ? ".lay:not(.t247g)" : ".lay"), function (el) {   // и ⓘ, преди да е в стека (popFit е преди записа в историята); Т250в (черновата v49 т. 3, само при ключа — за всички при пускането): без призрака на затворения слой (mvGhost) — иначе мястото му остава и излизането не слиза
       if (!el.getClientRects().length) return;
       for (var p = el; p && p !== b; p = p.offsetParent) if (getComputedStyle(p).position === "fixed") return;   // закован — сам си знае мястото на екрана
       if (bh === null) bh = layBarH();
@@ -7438,6 +7447,13 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     return false;
   }
   function ldAtTop(t, root) { for (var n = t; n && n !== root.parentNode; n = n.parentNode) if (n.nodeType === 1 && n.scrollTop > 0) return false; return true; }
+  // Т250в (черновата v49 т. 4, само при ключа; Chris 12:39–12:44): БАЛОНИТЕ СЪС СПИСЪК (.lay-r — списъкът на търсачката, лентите в лога) — надолу се затварят САМО от дръжката:
+  //   дръжката — горната ивица (LD_GRIP), само докато списъкът е най-горе (тя е там — превърта се със съдържанието, както сега); дърпане вътре
+  //   в списъка — само превърта (браузърът); на върха продължението надолу — нищо („n“: не се затваря, страницата не мърда, списъкът стои); настрани
+  //   — както при всички; балоните без списък — както сега. С клавиатура от дръжката — Т211 („p“), както беше. Без ключа ldList — false (както досега).
+  var LD_GRIP = 24;
+  function ldList(h) { return KU.on && !!h && !!h.classList && h.classList.contains("lay-r"); }
+  function ldGrip(h, p) { return ldList(h) && h.scrollTop <= 0 && p.clientY - h.getBoundingClientRect().top <= LD_GRIP; }
   function ldSet(el, dx, dy) {   // translate — събира се с transform на слоя (менюто с линка е центрирано с него)
     el.style.transition = "none"; el.style.translate = dx + "px " + dy + "px";
     el.style.opacity = String(Math.max(0.35, 1 - Math.max(Math.abs(dx) / window.innerWidth, dy / window.innerHeight)));
@@ -7459,20 +7475,20 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     function ts(e) {
       g = null;
       if (L.done || e.touches.length !== 1 || LY[LY.length - 1] !== L) return;   // само горният слой, един пръст
-      var t = e.target, el = D.sel ? t.closest && t.closest(D.sel) : host;
-      var no = t.closest && t.closest(LD_NO); if (!el || (no && !no.hasAttribute("data-ldrow"))) return;   // Т199 Е1: ред от списък (data-ldrow) — и от него
-      var p = e.touches[0];
-      g = { el: el, x0: p.clientX, y0: p.clientY, lx: p.clientX, ly: p.clientY, lt: e.timeStamp, v: 0, m: null, dx: 0, dy: 0, top: D.down !== false && ldAtTop(t, el), sx: D.side !== false && !ldScrollsX(t, el) };
+      var t = e.target, el = D.sel ? t.closest && t.closest(D.sel) : host, p = e.touches[0], ls = ldList(host), gr = ls && ldGrip(host, p);   // Т250в (v49 т. 4): списъкът — дръжката (без ключа ls, gr — false: както досега)
+      var no = t.closest && t.closest(LD_NO); if (!el || (no && !no.hasAttribute("data-ldrow") && !gr)) return;   // Т199 Е1: ред от списък (data-ldrow) — и от него; v49 т. 4: дръжката — и над бутоните на заглавния ред
+      g = { el: el, x0: p.clientX, y0: p.clientY, lx: p.clientX, ly: p.clientY, lt: e.timeStamp, v: 0, m: null, dx: 0, dy: 0, top: D.down !== false && ldAtTop(t, el) && (!ls || gr), sx: D.side !== false && !ldScrollsX(t, el), ls: ls && !gr };
     }
     function tm(e) {
       if (!g || L.done || e.touches.length !== 1) { g = null; return; }
       var p = e.touches[0], dx = p.clientX - g.x0, dy = p.clientY - g.y0;
       if (!g.m) {   // посоката — от първото движение (после браузърът вече скролва)
         if (!dx && !dy) return;
-        g.m = Math.abs(dx) > Math.abs(dy) * 1.5 ? (g.sx ? "x" : "") : dy > 0 && g.top ? (L.k === "sdd" && KB.on ? "p" : "y") : "";
+        g.m = Math.abs(dx) > Math.abs(dy) * 1.5 ? (g.sx ? "x" : "") : dy > 0 && g.top ? (L.k === "sdd" && KB.on ? "p" : "y") : g.ls && (dy > 0 ? host.scrollTop <= 0 : host.scrollTop + host.clientHeight >= host.scrollHeight - 1) ? "n" : "";   // Т250в (v49 т. 4): вътре в списъка, на ръба — „n“ (g.ls — само при ключа)
         if (!g.m) { g = null; return; }
       }
       e.preventDefault();
+      if (g.m === "n") { var dn = Math.round(g.ly - p.clientY); g.ly -= dn; host.scrollTop += dn; return; }   // Т250в (v49 т. 4): само списъкът се превърта (на ръба — нищо); не се мести, не се затваря, страницата стои
       if (g.m === "p") {   // Т211: страницата — след пръста (цели пиксели, остатъкът — за следващото движение)
         if (dy > 8 && KB.on) try { document.activeElement.blur(); } catch (x) {}   // клавиатурата се прибира (докосване на ред с леко мърдане — не)
         var d = Math.round(g.ly - p.clientY); g.ly -= d;
@@ -7488,7 +7504,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     host.addEventListener("touchmove", tm, { passive: false });
     function end(cancel) {
       var x = g; g = null;
-      if (!x || !x.m || x.m === "p") return;   // "p" (Т211) — страницата остава, където е
+      if (!x || !x.m || x.m === "p" || x.m === "n") return;   // "p" (Т211) — страницата остава, където е; "n" (Т250в, v49 т. 4) — списъкът стои
       var d = x.m === "x" ? x.dx : x.dy, size = x.m === "x" ? window.innerWidth : window.innerHeight;
       var shut = !cancel && (Math.abs(d) > size * LD_FRAC || (Math.abs(d) > 30 && Math.abs(x.v) > LD_FLICK && x.v * d > 0));
       if (!shut || L.done) { ldBack(x.el); return; }
@@ -8050,8 +8066,10 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     kitFiltFill();
     infoPlace(); window.addEventListener("resize", infoPlace);
     layCover(pop, IPOP.over);
-    if (!kitInBox()) popFit(pop);
+    var anc = KU.on && lgIn(btn) && lgAnchor(false);   // Т250в (черновата v49 т. 3, само при ключа): логът — разглеждане: картата „Лог“ горе; балонът — до долната лента
+    if (anc) kitFiltPlace(); else if (!kitInBox()) popFit(pop);
     ipPush();
+    if (anc && IPOP && IPOP.L) IPOP.L.lift = false;   // Т250в (v49 т. 3): мястото — от котвата (автоматичното вдигане мери балона в изплуването — +6 px)
     kitLpWire(pop);   // Т198: ✕ на дървото — в kitTreeClick (редът се прерисува); задържането
     pop.addEventListener("click", kitFiltClick);
     try { pop.focus({ preventScroll: true }); } catch (x) {}
@@ -8067,7 +8085,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function kitFiltPlace() {   // целият над лентата долу; иначе — вътрешен скрол
     if (!IPOP || !IPOP.pop.classList.contains("kfpop")) return;
     var pop = IPOP.pop, nav = document.querySelector("nav.tabs"), lim = (nav && nav.getClientRects().length ? nav.getBoundingClientRect().top : window.innerHeight) - 8;
-    pop.style.maxHeight = Math.max(180, Math.floor(lim - pop.getBoundingClientRect().top)) + "px";
+    pop.style.maxHeight = Math.max(180, Math.floor(lim - (pop.getBoundingClientRect().top - (KU.on && lgIn(IPOP.btn) ? kbDy() : 0)))) + "px";   // Т250в (v49 т. 3, само при ключа): в лога — за мястото, където страницата отива
   }
   function kitFiltApply(ctx) { srchApply(SRCH[ctx] || KIT); kitFiltFill(); }   // промяна във филтрите → веднага: редът, списъкът (зад балона), балонът (Т199 Е1: книгата и другите места)
   function kitFiltClick(e) { var b = e.target.closest && e.target.closest("button"); if (!b || !IPOP) return; kitTreeClick(b); }   // Т198: дървото
@@ -8335,8 +8353,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function srchDdPlace(S) {   // под реда с филтрите, върху съдържанието; височината — до лентата долу (и над клавиатурата)
     var d = S.sdd && document.getElementById(S.si.dd), row = d && d.parentNode.querySelector(".kfrow"); if (!d || !row) return;
     layPlace(d, { y: row.getBoundingClientRect().bottom });   // Т219: 6 px под реда с филтрите, на линиите на колоната
-    var kb = KB.on && KB.S === S, st = !KB.on && !!KB.stay && KB.stay.S === S, room = Math.floor(popLim().lim - d.getBoundingClientRect().top + (kb ? kbDy() : 0));   // Т201: клавиатурата — до нея (лентата е скрита), без 160 / 420
-    d.style.maxHeight = (kb ? Math.max(0, room) : st ? Math.max(160, room) : Math.max(160, Math.min(420, room))) + "px";   // Т247 Е1 (V-062 v3): клавиатурата се прибра, човекът е още там — до долната лента
+    var kb = KB.on && KB.S === S, st = !KB.on && !!KB.stay && KB.stay.S === S, lg = KU.on && lgIn(d), room = Math.floor(popLim().lim - d.getBoundingClientRect().top + (kb || lg ? kbDy() : 0));   // Т201: клавиатурата — до нея (лентата е скрита), без 160 / 420
+    d.style.maxHeight = (kb ? Math.max(0, room) : st || lg ? Math.max(160, room) : Math.max(160, Math.min(420, room))) + "px";   // Т250в (черновата v49 т. 3, само при ключа): логът — до долната лента (за мястото, където страницата отива — kbDy), без 420   // Т247 Е1 (V-062 v3): клавиатурата се прибра, човекът е още там — до долната лента
   }
   function srchDdOpen(S, on, keep) {
     if (!S || S.so.mode !== "dd" || !!S.sdd === !!on) return;
@@ -8350,6 +8368,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       var d = document.getElementById(S.si.dd);
       S.sddL = layerOpen({ k: "sdd", st: { sdd: 1 }, el: d, close: function () { srchDdOpen(S, false); } });   // Т181: един механизъм
       S.sddR = function () { srchDdPlace(S); }; window.addEventListener("resize", S.sddR); if (window.visualViewport) window.visualViewport.addEventListener("resize", S.sddR);
+      if (KU.on && lgIn(root)) lgAnchor(KB.on && KB.S === S);   // Т250в (черновата v49 т. 3, само при ключа): логът — разглеждане: картата „Лог“ горе; писане: табовете горе
       srchDdPlace(S);
     } else {
       S.sdd = false;
@@ -8359,6 +8378,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       if (S.sddR) { window.removeEventListener("resize", S.sddR); if (window.visualViewport) window.visualViewport.removeEventListener("resize", S.sddR); S.sddR = null; }
       var L = S.sddL; S.sddL = null; layerDone(L, false, !!keep);   // keep — записът в историята минава към балона за добавяне
       if (KB.stay && KB.stay.S === S) mvExit();   // Т247 Е1: списъкът се затвори (избрано / затворено) — излизане: страницата се връща
+      else if (KU.on && lgIn(root) && !EAT && !IPOP && !TP && !(FPK && FPK.ov)) popUnfit();   // Т250в (черновата v49 т. 3, само при ключа): излизане — както навсякъде: само изкуственото място отдолу се маха
     }
     if (inp) inp.setAttribute("aria-expanded", String(!!on));
   }
@@ -8381,8 +8401,18 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       });
     }, true);
     document.addEventListener("mousedown", function (e) { if (e.target.closest && e.target.closest(".sdl")) e.preventDefault(); });   // списъкът не взема фокуса от полето
+    document.addEventListener("mousedown", function (e) { if (!KU.on) return;   // Т250в (черновата v49 т. 2, само при ключа; Chris 12:31): полето на търсачката — първото натискане — само списъкът (без фокус — без клавиатура);
+      var t = e.target, S = t && t.tagName === "INPUT" ? srchOf(t) : null;   //   второто (списъкът е отворен) — фокусът, клавиатурата; като лентата-търсачка в „Рецепти“ / „Моите“
+      if (!S || t.id !== S.si.q || S.so.mode !== "dd" || t.disabled) return;
+      S.fq = document.activeElement === t; if (!S.sdd && !S.fq) e.preventDefault();
+    });
     document.addEventListener("click", function (e) {
       var t = e.target, S = srchOf(t); if (!S) return;
+      if (t.id === S.si.q && KU.on) {   // Т250в (v49 т. 2, само при ключа): отворен и без фокус — натискането дава клавиатурата (списъкът стои); на фокус — прибира го (Chris 05.12 18:02)
+        var fq = S.fq != null ? S.fq : document.activeElement === t; S.fq = null;
+        if (S.so.mode === "dd" && !t.disabled) { if (!S.sdd) srchDdOpen(S, true); else if (fq) srchDdOpen(S, false); }
+        return;
+      }
       if (t.id === S.si.q) { if (S.so.mode === "dd" && !t.disabled) srchDdOpen(S, KU.on ? !S.sdd : true); return; }   /* Т250 (Chris 05.12 18:02): ново натискане — прибира */   // натискане на полето — пада списъкът
       var b = t.closest && t.closest("button"); if (!b || b.disabled) return;
       var v;
@@ -8469,7 +8499,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function kbPlace(scroll) {   // scroll — полето горе (клавиатурата се отвори / смени височината); иначе — само списъкът (страницата е преместена)
     var S = KB.S, vv = window.visualViewport, inp = S && document.getElementById(S.si.q); if (!inp || !vv) return;
     if (scroll) {
-      kbGo(Math.max(0, Math.round(window.scrollY + inp.getBoundingClientRect().top - (vv.offsetTop + kbTop()))));
+      kbGo(Math.max(0, Math.round(window.scrollY + ((KU.on && lgKbEl(inp)) || inp).getBoundingClientRect().top - (vv.offsetTop + kbTop()))));   // Т250в (черновата v49 т. 3, само при ключа): в лога — табовете горе
       clearTimeout(KB.t); KB.t = setTimeout(function () { if (KB.on) kbSize(KB.S); }, ACC_MS + 60);   // след движението — мерено наново
     }
     kbSize(S);
@@ -8659,7 +8689,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   }
   function mvIos(S) {   // V-092: айфон сам мести видимото (visualViewport.offsetTop) след отварянето — полето отиде от горе? (само първите 900 ms; после превъртането е на човека)
     var vv = window.visualViewport, inp = S && document.getElementById(S.si.q);
-    return !!(mvOn() && vv && inp && !ACC_RUN && Date.now() - KB.t0 < 900 && Math.abs(inp.getBoundingClientRect().top - (vv.offsetTop + kbTop())) > 2);
+    return !!(mvOn() && vv && inp && !ACC_RUN && Date.now() - KB.t0 < 900 && Math.abs(((KU.on && lgKbEl(inp)) || inp).getBoundingClientRect().top - (vv.offsetTop + kbTop())) > 2);   // Т250в (v49 т. 3, само при ключа): в лога — табовете
   }
   function kbSync(why) {
     var vv = window.visualViewport; if (!vv) return;
@@ -8678,7 +8708,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     }
     var nw = !KB.on || KB.el !== el;   // Т202: всяко друго поле — лентата скрита; полето и бутонът му — над клавиатурата
     KB.on = true; KB.el = el; document.body.classList.add("kbopen");
-    if (nw || why === "rs") kbFit(el);   // ново поле / клавиатурата смени височината; превъртането от човека — не се пипа
+    if (nw || why === "rs") { if (!(KU.on && lgKbFit(el))) kbFit(el); }   // ново поле / клавиатурата смени височината; превъртането от човека — не се пипа; Т250в (v49 т. 3, само при ключа): в лога — табовете горе
   }
   (function kbWire() {
     var vv = window.visualViewport; if (!vv) return;
@@ -9197,6 +9227,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     function v(x, d) { return x == null || x === "" || !isFinite(Number(x)) ? "—" : d ? kitN1(kitR1(Number(x))) : kitKc(x); }
     var h = '<div class="ktb' + (cls ? " " + cls : "") + '"><span></span><span class="h ml">г</span>' + macHead("h");
     rows.forEach(function (r) {
+      if (r.pct) { h += '<span class="n per dyl">' + esc(r.n) + '</span><b class="per dyl"></b>' + r.pct.map(function (x) { return '<b class="per dyl">' + x + "</b>"; }).join("") + '<b class="kk per dyl"></b>'; return; }   // Т250в (черновата v49 т. 1; само при ключа — kitDishTbl(d, true)): ред „дял“ — П % · В % · М %; г и ккал — празно
       var c = r.cls ? " " + r.cls : "", cb = r.cls ? ' class="' + r.cls + '"' : "";
       h += '<span class="n' + c + '">' + esc(r.n) + (r.st ? " <i>" + esc(r.st) + "</i>" : "") + "</span><b" + cb + ">" + (r.g == null || r.g === "" ? "—" : kitG(Math.round(Number(r.g)))) + "</b>"
         + MAC4.map(function (k) { return k[0] === "kc" ? '<b class="kk' + c + '">' + v(r.kc) + "</b>" : "<b" + cb + ">" + v(r[k[0]], 1) + "</b>"; }).join("");
@@ -9409,7 +9440,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     Array.prototype.forEach.call(p.querySelectorAll('#kBody > .card.panel.kreg .card[data-key^="kd_r"]'), function (c) { KIT.dopen[c.getAttribute("data-key").slice(3)] = wantOpen(c); });   // Т223: „Архив“ в „Режим“ и старите режими
   }
   function kitVpHtml(d) {   // т. 18: страницата — таблицата, % и целият „Начин на приготвяне“ (редовете — както са написани)
-    return '<div class="dish dpage">' + kitDishInner(d) + (d.m ? '<p class="dpcv">' + pctCell(d.m) + "</p>" : "")
+    return '<div class="dish dpage">' + (KU.on && d.k !== "recipe" && d.st === "sized" && d.m ? kitDishTbl(d, true) : kitDishInner(d)) + (!KU.on && d.m ? '<p class="dpcv">' + pctCell(d.m) + "</p>" : "")   // Т250в (черновата v49 т. 1, само при ключа): процентите — ред „дял“ под „Цялото ястие“ (сивият ред .dpcv — вън)
       + (d.note ? '<div class="dprep"><b>Начин на приготвяне</b><p>' + esc(d.note) + "</p></div>" : "") + "</div>";
   }
   function kitVpOpen(id) {   // „Цялата рецепта ›“ / „Цялото ястие ›“ → страница-слой (vpOpen — „назад“, дръпване); затваря се → обратно в отворения акордеон
@@ -9426,7 +9457,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var h = m && g1 > 0 ? '<p class="fitk"><b>' + kitKc(m.kc * g1 / base) + " ккал</b><span>на 1 " + un + " · " + kitG(Math.round(g1)) + " г " + gl + "</span></p>" : "";
     if (base > 0) h += '<p class="fits">ПОРЦИЯТА</p><table class="fitt">' + fitTr(["Цялото " + gl, kitG(Math.round(base)) + " г", { t: "", c: "fitd" }])
       + (pn > 0 ? fitTr(["Порции", String(pn), { t: "1 " + un + " = " + kitG(Math.round(g1)) + " г", c: "fitd" }]) : "") + "</table>";
-    if (m && base > 0) h += '<p class="fits">МАКРОСИТЕ</p><table class="fitt">' + fitTr([""].concat(MAC4.map(function (k) { return k[1]; })), true) + (g1 > 0 ? mac("1 " + un, g1) : "") + mac("100 г " + gl, 100) + "</table>" + (KU.on ? '<p class="fitpc">' + pctCell(m) + "</p>" : "");   // Т250б (v46; Chris 10:51): процентите — на всяка страница
+    if (m && base > 0) h += '<p class="fits">МАКРОСИТЕ</p><table class="fitt">' + fitTr([""].concat(MAC4.map(function (k) { return k[1]; })), true) + (g1 > 0 ? mac("1 " + un, g1) : "") + mac("100 г " + gl, 100) + (KU.on ? pctTr(m) : "") + "</table>";   // Т250б (v46; Chris 10:51): процентите — на всяка страница; Т250в (v49 т. 1) — ред „дял“ в МАКРОСИТЕ
     h += '<p class="fits">ПРОДУКТИТЕ · нето</p><table class="fitt">' + fitTr(["продукт", "състояние", "г"], true)
       + items.map(function (it) { return fitTr([esc(kitFN(it.id)), { t: esc(it.st || kitState(KIT.byId[it.id]) || ""), c: "fitd" }, kitGOk(it.g) ? kitG(kitGNum(it.g)) : "—"]); }).join("") + "</table>";
     return h + (d.note ? '<p class="fits">ПРИГОТВЯНЕ</p><p class="fitnote">' + esc(d.note) + "</p>" : "");   // начинът — както е написан (редовете — както са)
@@ -9437,7 +9468,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     vpOpen("kdish");
   }
   function vpRecLink(spec) { return '<p class="vprl"><button type="button" class="dlink" data-vprec="' + esc(spec) + '">Цялата рецепта ›</button></p>'; }   // Т234 (Chris 28.11 07:43–08:41): в балона — най-долу в съдържанието (след начина)
-  function kitDishTbl(d) {   // Т158: оразмереното ястие — съставките (г готово · числата по състоянието) + „Цялото ястие“ = записаният сбор; Т223 — без „на 100 г“, с линиите
+  function kitDishTbl(d, pc) {   // Т158: оразмереното ястие — съставките (г готово · числата по състоянието) + „Цялото ястие“ = записаният сбор; Т223 — без „на 100 г“, с линиите
     var rows = [], g = 0;
     (d.items || []).forEach(function (it) {
       var n = kitStN(it.id, it.st), x = Number(it.g) || 0; g += x;
@@ -9445,6 +9476,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
         c: n ? (Number(n.c) || 0) * x / 100 : null, f: n ? (Number(n.f) || 0) * x / 100 : null });
     });
     rows.push({ n: "Цялото ястие", g: g, kc: d.m.kc, p: d.m.p, c: d.m.c, f: d.m.f, cls: "sum" });
+    if (pc) { var pr = pctRow(d.m); if (pr) rows.push({ n: "дял", pct: pr }); }   // Т250в (черновата v49 т. 1; pc — само при ключа, kitVpHtml): страницата „Ястие“ — ред „дял“ под „Цялото ястие“
     // Т223 (Chris 26.11 09:37 „тук нямаме нужда от разкладката и реда на 100г това е ястие и го ядем цялото … 100г има нужда само в рецептите“): без „на 100 г“;
     //   „… сиви разделителни линии и на другите редове да стои като табличка“ — линиите между продуктите (kln; CSS Т223)
     return kitTbl(rows, "kln");
@@ -9634,7 +9666,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     return '<table class="fitt rgtb">' + fitTr(["продукт", "г" + (any ? " " + kitG(Math.round(g * 10) / 10) : "")], true)
       + m.it.map(function (x) { return fitTr([esc(x[0]), x[1] == null ? "—" : kitG(x[1])]); }).join("")
       + '<tr class="tot"><td>Общо</td><td>ккал ' + (n ? kitKc(n.k) : "—") + "</td></tr></table>"
-      + (n ? '<p class="rgm"><span>' + pctCell({ p: n.p, c: n.c, f: n.f }) + "</span><span>П " + kitG(n.p) + " · В " + kitG(n.c) + " · М " + kitG(n.f) + " г</span></p>" : "");
+      + (n && KU.on ? '<table class="fitt rgmt">' + fitTr([""].concat(MAC4.map(function (k) { return k[1]; })), true) + fitTr(["г", kitG(n.p), kitG(n.c), kitG(n.f), { t: kitKc(n.k), c: "kk" }]) + pctTr({ p: n.p, c: n.c, f: n.f }) + "</table>"   // Т250в (черновата v49 т. 1, само при ключа): под продуктите — малка таблица П · В · М · ккал: „г“ и „дял“ (сивият ред .rgm — вън)
+        : n ? '<p class="rgm"><span>' + pctCell({ p: n.p, c: n.c, f: n.f }) + "</span><span>П " + kitG(n.p) + " · В " + kitG(n.c) + " · М " + kitG(n.f) + " г</span></p>" : "");
   }
   function regRowHtml(m, key) {
     var on = !!REGO[key];
@@ -9918,7 +9951,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     return '<p class="fitk"><b>' + kitKc(r.kc) + " ккал</b><span>на 1 " + un + " · " + kitG(r.g1) + " г готово</span></p>"
       + '<p class="fits">ПОРЦИЯТА</p><table class="fitt">' + fitTr(["Цялото готово", kitG(Math.round(r.w)) + " г", { t: how, c: "fitd" }]) + fitTr(["Порции", String(r.pn), { t: "1 " + un + " = " + kitG(r.g1) + " г", c: "fitd" }]) + "</table>"
       + (wn ? '<p class="fitf">Готовото тегло — ' + how + ": " + wn + "</p>" : "")
-      + '<p class="fits">МАКРОСИТЕ</p><table class="fitt">' + fitTr([""].concat(MAC4.map(function (k) { return k[1]; })), true) + mac("1 " + un, 1 / r.pn) + (r.w > 0 ? mac("100 г готово", 100 / r.w) : "") + "</table>" + (KU.on && r.m ? '<p class="fitpc">' + pctCell(r.m) + "</p>" : "")   // Т250б (v46)
+      + '<p class="fits">МАКРОСИТЕ</p><table class="fitt">' + fitTr([""].concat(MAC4.map(function (k) { return k[1]; })), true) + mac("1 " + un, 1 / r.pn) + (r.w > 0 ? mac("100 г готово", 100 / r.w) : "") + (KU.on ? pctTr(r.m) : "") + "</table>"   // Т250б (v46); Т250в (v49 т. 1, само при ключа): ред „дял“
       + '<p class="fits">ПРОДУКТИТЕ · нето</p><table class="fitt">' + fitTr(["продукт", "състояние", "г"], true)
       + r.items.map(function (it) { var f = KIT.byId[it.id]; return fitTr([esc(kitFN(it.id)), { t: esc(it.st || (f && f.bs) || ""), c: "fitd" }, kitG(it.g)]); }).join("") + "</table>"
       + (r.note ? '<p class="fitf">' + esc(r.note) + "</p>" : "")
@@ -10207,7 +10240,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       + '<p class="fits">ПОРЦИЯТА</p><table class="fitt">' + fitTr(["Цялото готово", kitG(Math.round(w)) + " г", { t: "изчислено", c: "fitd" }])
       + fitTr(["Порции", cnt(r.po), { t: "1 порция = " + kitG(r.po) + " г", c: "fitd" }]) + (u2 ? fitTr([u2[1], cnt(u2[2]), { t: "1 " + u2[0] + " = " + kitG(u2[2]) + " г", c: "fitd" }]) : "") + "</table>"
       + (fr ? '<p class="fitf">Готовото тегло — изчислено: ' + fr + "</p>" : "")
-      + '<p class="fits">МАКРОСИТЕ</p><table class="fitt">' + fitTr([""].concat(MAC4.map(function (m) { return m[1]; })), true) + mac("1 порция", r.po) + (u2 ? mac("1 " + u2[0], u2[2]) : "") + mac("100 г готово", 100) + "</table>" + (KU.on ? '<p class="fitpc">' + pctCell(k) + "</p>" : "")   // Т250б (v46)
+      + '<p class="fits">МАКРОСИТЕ</p><table class="fitt">' + fitTr([""].concat(MAC4.map(function (m) { return m[1]; })), true) + mac("1 порция", r.po) + (u2 ? mac("1 " + u2[0], u2[2]) : "") + mac("100 г готово", 100) + (KU.on ? pctTr(k) : "") + "</table>"   // Т250б (v46); Т250в (v49 т. 1, само при ключа): ред „дял“
       + '<p class="fits">ПРОДУКТИТЕ · нето</p><table class="fitt">' + fitTr(["продукт", "състояние", "г"], true)
       + (x.it || []).map(function (i) { var fd = KIT.byId[i[0]]; return fitTr([esc(kitFN(i[0])), { t: esc(i[1] || (fd && fd.bs) || ""), c: "fitd" }, kitG(i[2])]); }).join("") + "</table>"
       + bgSteps(x);
@@ -11456,13 +11489,13 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   }
   function lgTab_t250(v) {
     if (!LG_TABS.some(function (t) { return t[0] === v; })) return;
-    lgClose(); LG.tab = v;
+    lgPin(); lgClose(true); LG.tab = v;   // Т250в (черновата v49 т. 3): смяната на табовете — страницата стои
     Array.prototype.forEach.call(document.querySelectorAll("#p-hrana [data-ltab]"), function (b) { var on = b.getAttribute("data-ltab") === v; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
     Array.prototype.forEach.call(document.querySelectorAll("#p-hrana .lface > .lfc"), function (f) { f.classList.toggle("off", f.getAttribute("data-lface") !== v); });
     var S = SRCH[v === "cat" ? "logcat" : "log"]; if ((v === "base" || v === "cat") && S && srchRoot(S)) srchCnt(S, S.list.length);   // броят — измерен, когато се вижда
   }
   function lgClose() { if (KU.on) return lgClose_t250.apply(this, arguments); if (FPK && FPK.ov) fpkClose(true); lgDdClose(); var S = SRCH.log; if (S && S.sdd) srchDdOpen(S, false); }   // смяна на таба / раздела, прерисуване
-  function lgClose_t250() { if (FPK && FPK.ov) fpkClose(true); lgDdClose(); ["log", "logcat"].forEach(function (k) { var S = SRCH[k]; if (S && S.sdd) srchDdOpen(S, false); }); }   // смяна на таба / раздела, прерисуване
+  function lgClose_t250(stay) { LG_STAY = !!stay; try { if (FPK && FPK.ov) fpkClose(true); lgDdClose(!!stay); ["log", "logcat"].forEach(function (k) { var S = SRCH[k]; if (S && S.sdd) srchDdOpen(S, false); }); } finally { LG_STAY = false; } }   // смяна на таба / раздела, прерисуване; Т250в (v49 т. 3): stay — смяната на табовете (страницата стои)
   // ── т. 15–18: „Ястия“ / „Рецепти“ / „Храненията от режима“ — редовете (името · П · В · М · ккал, като храните — kitRow)
   function lgUnit(d) { return String(d.un == null ? "" : d.un).trim() || "порция"; }   // мярката на рецептата (ястия т. 17; празно — „порция“)
   function lgCatBarsHtml() { return (FIT.on && FIT.recipes.length ? lgBar("t", "Fit рецепти", "fit") : "") + lgBar("g", BGD_LBL, "bgdishes"); }
@@ -11542,9 +11575,56 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   //   над лентата — повече, до 420 px (както досега); останалите — превъртат се вътре. При отваряне (fit) страницата се вдига по правилото на
   //   barFit, докато целият е над лентата: лентата, от която пада, остава видима, ако се събират; горе — никога под ивицата (не се събира →
   //   горният ръб на списъка, той — по-нисък, превърта се вътре). Смяна на размера на прозореца — само височината, без превъртане (не под 160).
+  // ════════ Т250в — черновата v49 т. 3 (Chris 12:31, 12:48 „не могат да са различни“), САМО ПРИ КЛЮЧА: КОТВИТЕ В ЛОГА ════════
+  //   Смяната на табовете — страницата стои (lgPin: мястото отдолу остава; popUnfit — не). Разглеждане (отворен списък от търсачката „Храни“ или от
+  //   лента, балонът „Филтри“) — страницата се качва, докато горният ръб на картата „Лог“ е горе (kbTop — под ивицата на часовника); писане (клавиатурата
+  //   — полетата в лицата на лога, не в балон над тях) — табовете на лога горе. Списъкът и балонът „Филтри“ — до долната лента (8 px въздух — popLim,
+  //   правило 25) или до клавиатурата, за мястото, където страницата отива (kbDy); никога смачкани (поне 160 / 180). Вече горе — нищо не мърда.
+  //   Прибиране на клавиатурата — екранът стои (V-062, mvStay). Излизане — както навсякъде в аппа: стои; само изкуственото място отдолу се маха (popUnfit).
+  //   Функциите се викат само при ключа (KU.on); клиентите и огледалото — както досега.
+  var LG_STAY = false;
+  window.addEventListener("click", function (e) { if (!KU.on) return;   // табът е и „извън“ за отворения списък / лентата (техните слушатели — по-рано, в document): затварянето им — без popUnfit
+    var t = e.target; if (!t || !t.closest || !t.closest('#p-hrana [data-ltab]') || !lgSec()) return;
+    lgPin(); LG_STAY = true; setTimeout(function () { LG_STAY = false; }, 0);
+  }, true);
+  function lgSec() { var s = P.hrana && P.hrana.querySelector(':scope > .sec[data-key="logsec"][data-full="1"]'); return s && s.getClientRects().length ? s : null; }
+  function lgIn(el) { var s = lgSec(); return !!s && !!el && el.nodeType === 1 && s.contains(el); }
+  function lgKbEl(el) {   // полето за писане в лицата на лога (не в балон над тях) → табовете на лога; иначе null
+    var s = lgSec(); if (!s || !el || !el.closest || !s.contains(el) || !el.closest(".lface") || el.closest(".fpk, .lay, .tp, .eatpop")) return null;
+    var t = s.querySelector(".lseg"); return t && t.getClientRects().length ? t : null;
+  }
+  function lgAnchor(kb) {   // kb — писане: табовете горе; иначе картата „Лог“ горе; → true, ако котвата е приложена (или вече е там)
+    var s = lgSec(); if (!s) return false;
+    var el = kb ? s.querySelector(".lseg") : s.querySelector(":scope > .card.panel"), vv = window.visualViewport; if (!el || !el.getClientRects().length) return false;
+    var y1 = Math.max(0, Math.round(window.scrollY + el.getBoundingClientRect().top - ((kb && vv ? vv.offsetTop : 0) + kbTop())));
+    if (Math.abs(y1 - barY()) >= 1) kbGo(y1);   // вече горе — нищо не мърда
+    return true;
+  }
+  function lgKbFit(el) {   // писане в лицата на лога: табовете горе; полето на лентата — списъкът до клавиатурата
+    if (!lgKbEl(el) || !lgAnchor(true)) return false;
+    if (LG.dd && LG.dd.bar.contains(el)) { lgDdPlace(); clearTimeout(KB.t); KB.t = setTimeout(function () { if (KB.on && LG.dd) lgDdPlace(); }, ACC_MS + 60); }   // след движението — мерено наново
+    return true;
+  }
+  function lgPin() {   // смяната на табовете: страницата стои — и в изкуственото място отдолу (маркерът остава, докато човекът излезе)
+    var y = barY(), want = Math.ceil(y + window.innerHeight), sp = document.getElementById("popSpacer"), E = Math.max(layNat(), sp && sp.parentNode ? sp.getBoundingClientRect().bottom + window.scrollY : 0);
+    if (E >= want - 0.5) return;
+    if (!sp) { sp = document.createElement("div"); sp.id = "popSpacer"; sp.setAttribute("aria-hidden", "true"); document.body.appendChild(sp); }
+    sp.style.top = (want - 1) + "px";
+  }
   function lgDdPlace(fit) {
     var D = LG.dd; if (!D) return;
     var el = D.el, st = el.style, sc0 = el.scrollTop; st.maxHeight = "none"; layPlace(el, { y: D.bar.getBoundingClientRect().bottom });   // Т219; sc0 — превъртането вътре остава (мери се за миг без височина)
+    if (KU.on) {   // Т250в (черновата v49 т. 3, само при ключа): полето на лентата пише — табовете горе; иначе — картата „Лог“ горе
+      var kb = KB.on && !!KB.el && D.bar.contains(KB.el);
+      st.maxHeight = "160px";   // докато котвата мери — целият списък (абсолютен) не удължава страницата (иначе маркерът не се слага и превъртането спира в края)
+      if (fit === true ? lgAnchor(kb) : !!lgSec()) {   // списъкът — до долната лента / клавиатурата (за мястото, където страницата отива — kbDy); никога смачкан (поне 160)
+        var full = el.scrollHeight, room = Math.floor(popLim().lim - (el.getBoundingClientRect().top - kbDy())), h0 = kb ? Math.max(0, room) : Math.max(160, room);
+        st.maxHeight = h0 >= full - 0.5 ? "none" : h0 + "px"; el.scrollTop = sc0;
+        if (fit === true) D.y = barY();
+        return;
+      }
+      st.maxHeight = "none";
+    }
     var r = el.getBoundingClientRect(), full = r.height, rows = el.querySelectorAll(".sdr > .krow"), n = Math.min(4, rows.length);
     var h4 = n < rows.length ? rows[n - 1].getBoundingClientRect().bottom - r.top + (parseFloat(getComputedStyle(el).borderBottomWidth) || 0) : full;   // заглавният ред + 4 реда
     var lim = barLim(), want = Math.min(full, Math.max(h4, Math.min(420, lim - r.top))), d = 0;
@@ -12638,7 +12718,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     rows.forEach(function (r) { ncol = Math.max(ncol, r.cells.length); });
     for (var c = 0; c < ncol; c++) {
       var cells = [];
-      rows.forEach(function (r) { var td = r.cells[c]; if (!td || td.tagName !== "TD" || td.colSpan > 1) return; var p = numParts(td); if (p) cells.push([td, p]); });
+      rows.forEach(function (r) { if (KU.on && r.classList.contains("dyl")) return; var td = r.cells[c]; if (!td || td.tagName !== "TD" || td.colSpan > 1) return; var p = numParts(td); if (p) cells.push([td, p]); });   // Т250в (черновата v49 т. 1, само при ключа): редът „дял“ — дясно, като числата (не до знака)
       if (cells.length < 2) continue;
       var wi = 0, wf = 0, pre = false;
       cells.forEach(function (x) { wi = Math.max(wi, x[1].int.length); wf = Math.max(wf, x[1].frac.length); if (x[1].pre.trim()) pre = true; });
