@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.112.0">
+<meta name="version" content="v1.113.0">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -1010,6 +1010,39 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .vpage .tpg .tp-go:hover, .vpage .tpg .tp-go:focus{text-decoration:underline}
   .vpage .tpg button.vlink { justify-self: start; display: inline-flex; align-items: center; min-height: 32px; margin: -4px 0; padding: 0; border: 0; background: none; font: inherit; font-weight: var(--vu-w6, 700); color: var(--accent-dark); text-align: left; cursor: pointer; }
   .vpage .tpg .tp-chain i { color: #fff; }
+  /* Т251 (Chris 06.12.2026 20:59–21:47): „Как се работи“ — страницата-слой (vpOpen("kak")), видът от infografiki/kak_se_raboti.html (чернова 3), под
+     .vpage .kakr (класовете и id-тата — kakr-*). Цветовете — свои токени (--kakr-*, както --tp-* на дървото), само светли като образеца (Chris 20:59
+     „по бледи, светли … тюркуаз, виолет, розе“): фонът — бледата преливка по цялата височина (background-attachment: local — тече с текста), белите
+     карти, ръбът и номерата по глави — тюркоаз · виолет · розе (3n+1 · 3n+2 · 3n), „Добрият запис“ — бледо тюркоазено. Буквите — var(--vu-…, числото
+     на образеца) (Т238). Тъмната тема — светла за всички (Chris 22:2x „качваме сега, тъмната после“; тъмната версия — първо в черновата). */
+  .vpage[data-vp="kak"] { --kakr-bg: #f7f6fc; --kakr-bg-img: linear-gradient(165deg, #ecf9f7 0%, #f4f1fd 50%, #fcf0f5 100%);
+    --kakr-card: #ffffff; --kakr-ink: #2f2c42; --kakr-muted: #6c6983; --kakr-line: #ebe7f4; --kakr-note: #f6f4fb;
+    --kakr-tq: #3dbdb5; --kakr-tq-soft: #e2f6f3; --kakr-tq-ink: #137e78; --kakr-vi: #9a82ea; --kakr-vi-soft: #f0ebfd; --kakr-vi-ink: #6748c8;
+    --kakr-ro: #f093b6; --kakr-ro-soft: #fdebf2; --kakr-ro-ink: #ad3366; --kakr-shadow: 0 6px 22px rgba(104, 84, 170, .08); }
+  .vpage[data-vp="kak"] .vpb { background-color: var(--kakr-bg); background-image: var(--kakr-bg-img); background-attachment: local; color-scheme: light; }
+  .vpage .kakr { --kakr-c: var(--kakr-tq); --kakr-c-soft: var(--kakr-tq-soft); --kakr-c-ink: var(--kakr-tq-ink); display: grid; gap: 20px; color: var(--kakr-ink); font-size: var(--vu-f155, 16px); line-height: 1.55; }
+  .vpage .kakr, .vpage .kakr * { box-sizing: border-box; }
+  .vpage .kakr p { margin: 0; }
+  .vpage .kakr .kakr-lead { color: var(--kakr-muted); }
+  .vpage .kakr .kakr-toc { display: flex; flex-wrap: wrap; gap: 8px; }
+  .vpage .kakr .kakr-toc a { text-decoration: none; color: var(--kakr-ink); background: var(--kakr-card); border: 1px solid var(--kakr-line); border-radius: 999px; padding: 6px 12px; font-size: var(--vu-f14, 14px); font-weight: var(--vu-w6, 600); }
+  .vpage .kakr .kakr-toc a:nth-child(3n+2) { --kakr-c-ink: var(--kakr-vi-ink); }
+  .vpage .kakr .kakr-toc a:nth-child(3n) { --kakr-c-ink: var(--kakr-ro-ink); }
+  .vpage .kakr .kakr-toc a b { color: var(--kakr-c-ink); margin-right: 4px; }
+  .vpage .kakr .kakr-ch { background: var(--kakr-card); border-radius: 16px; box-shadow: var(--kakr-shadow); border-left: 4px solid var(--kakr-c); padding: 18px 18px 20px; display: grid; gap: 14px; }
+  .vpage .kakr .kakr-ch:nth-of-type(3n+2) { --kakr-c: var(--kakr-vi); --kakr-c-soft: var(--kakr-vi-soft); --kakr-c-ink: var(--kakr-vi-ink); }
+  .vpage .kakr .kakr-ch:nth-of-type(3n) { --kakr-c: var(--kakr-ro); --kakr-c-soft: var(--kakr-ro-soft); --kakr-c-ink: var(--kakr-ro-ink); }
+  .vpage .kakr .kakr-ch h2 { margin: 0; color: var(--kakr-ink); font-size: var(--vu-f21, 20px); font-weight: var(--vu-w8, 800); display: flex; gap: 10px; align-items: baseline; text-wrap: balance; }
+  .vpage .kakr .kakr-ch h2 .kakr-n { color: var(--kakr-c-ink); font-size: var(--vu-f14, 15px); font-weight: var(--vu-w8, 800); min-width: 1.4em; }
+  .vpage .kakr .kakr-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .vpage .kakr .kakr-shot { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--kakr-line); background: var(--kakr-note); max-width: 100%; }
+  .vpage .kakr .kakr-shot img { display: block; width: 100%; height: auto; }
+  .vpage .kakr ol.kakr-st { margin: 0; padding: 0; list-style: none; counter-reset: kakr-s; display: grid; gap: 10px; }
+  .vpage .kakr ol.kakr-st li { counter-increment: kakr-s; display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; }
+  .vpage .kakr ol.kakr-st li::before { content: counter(kakr-s); width: 26px; height: 26px; border-radius: 50%; background: var(--kakr-c-soft); color: var(--kakr-c-ink); box-shadow: inset 0 0 0 1.5px var(--kakr-c); font-size: var(--vu-f14, 13.5px); font-weight: var(--vu-w8, 800); display: grid; place-items: center; }
+  .vpage .kakr .kakr-note { font-size: var(--vu-f14, 14.5px); color: var(--kakr-muted); background: var(--kakr-note); border-radius: 10px; padding: 8px 12px; }
+  .vpage .kakr .kakr-good { background: var(--kakr-c-soft); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; }
+  .vpage .kakr .kakr-good b { color: var(--kakr-c-ink); }
   /* Т143: страницата „Victus“ — цял екран над всичко (и над лентата долу); горе [←] „Victus“ като шапката; текстът в колоната на картите */
   html.vp-on, html.vp-on body { overflow: hidden; }
   /* Т164: картинка от линк в чата — слой на целия екран; тъмен фон, картинката цяла; жестовете — наши (touch-action: none) */
@@ -4079,6 +4112,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     SEEN_P.forEach(function (k) { track("seen_p_" + k, "", "1"); });   // Т147: панелите, балоните, страниците, „Кухня“, архивните карти —
     Object.keys(INFO).forEach(function (k) { track("seen_i_" + k, "", "1"); });   //   без раздел: не светят при клиента, само се записват
     track("seen_vpage_victus", "", "1"); track("seen_vpage_path", "", "1"); track("seen_tab_kuhnya", "", "1");
+    track("seen_vpage_kak", "", "1");   // Т251 (Chris 22:2x „Да, искам да виждам“): „Как се работи“ — както „Твоят път“ (без раздел — без вълна)
     ARCH.forEach(function (r) { track(cardKey(r), "", (r.title || "") + "\n" + (r.body || "")); });
     seenSync(false);   // Т84: видяното в базата (друг телефон) → и тук
   }
@@ -7696,6 +7730,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     }
     if (key === "push") pushBody(pop);   // Т85: бутонът / редовете „само при нужда“
     if (key === "ld_nday") ldnHistInto(pop);   // Т236: „Целите“ — таблицата под текста
+    if (Object.prototype.hasOwnProperty.call(KAKR_INFO, key)) pop.querySelector(".ipbody").insertAdjacentHTML("beforeend", '<p class="kakr-il"><a data-go="kak:' + KAKR_INFO[key] + '">Как се работи ›</a></p>');   // Т251: отделен ред най-долу — одобреният текст на ⓘ не се пипа
     if (btn.closest && btn.closest(".vpage")) {   // Т144б: от страница — балонът над нея; бутонът — в горната третина (място отдолу)
       pop.classList.add("invp");
       var vpb = btn.closest(".vpb"), rb1 = btn.getBoundingClientRect(); if (vpb && rb1.bottom > window.innerHeight * 0.4) vpb.scrollTop += rb1.bottom - window.innerHeight * 0.25;
@@ -7718,6 +7753,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (IPOP.pop.contains(e.target)) {
       var g = e.target.closest("[data-go]");   // линк в балона → затваря и отива
       if (g && /^vpage:/.test(g.getAttribute("data-go"))) { e.preventDefault(); e.stopPropagation(); var vgk = g.getAttribute("data-go").slice(6), vgt = vpTop(); if (vgt && vgt.key === vgk) { infoClose(true); vpScrollTo(vgt.el.querySelector(".vpb"), 0); return; } vpOpen(vgk); return; }   // Т239: страницата вече е отдолу (балонът е от нея — „Какво е Victus ›“ в „Твоят път“) → балонът се затваря и страницата отива най-горе   // Т234 (Chris 28.11 07:43–08:41) (т. 8): балонът остава под страницата, „назад“ — обратно в него (беше Т181: страницата взимаше записа му)   // Т143
+      if (g && /^kak(:|$)/.test(g.getAttribute("data-go"))) { e.preventDefault(); e.stopPropagation(); kakOpen(g.getAttribute("data-go").slice(4)); return; }   // Т251: „Как се работи ›“ — страницата на главата над балона; „назад“ — обратно в него (както vpage:, Т234 т. 8)
       if (g) { e.preventDefault(); e.stopPropagation(); var spec = g.getAttribute("data-go"); infoClose(); go(spec); }
       return;
     }
@@ -7834,7 +7870,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function vpClick(e, L) {   // Т144б: котвите — превъртат в .vpb (адресът не се сменя); „Прочети повече ›“ — страницата Victus отгоре
     var pr = e.target.closest && e.target.closest("[data-vpprn]");   // Т234 (Chris 28.11 07:43–08:41): „Принтирай“ — печатът на браузъра (@media print: само страницата)
     if (pr) { e.preventDefault(); try { window.print(); } catch (x) {} return; }
-    var a = e.target.closest && e.target.closest('a[href^="#tp-"]');
+    var a = e.target.closest && e.target.closest('a[href^="#tp-"], a[href^="#kakr-"]');   // Т251: и чиповете на „Как се работи“
     if (a) {
       e.preventDefault();
       var t = L.el.querySelector(a.getAttribute("href")), vb = L.el.querySelector(".vpb");
@@ -7845,6 +7881,24 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (m) { e.preventDefault(); vpOpen(m.getAttribute("data-vpmore"), false); }
   }
   document.addEventListener("keydown", function (e) { if (vpTop() && (!IPOP || ipUnderVp()) && !e.defaultPrevented && e.key === "Escape") { e.preventDefault(); vpClose(false); } });   // Т234 (Chris 28.11 07:43–08:41): и с балон под нея
+
+  // ════════ Т251 (Chris 06.12.2026 20:59–22:2x): СТРАНИЦАТА „КАК СЕ РАБОТИ“ — слой като „Твоят път“ (vpOpen: [←] „Как се работи“, назад, скролът) ════════
+  //   Съдържанието — дословно infografiki/kak_se_raboti.html (чернова 3): уводът, чиповете, главите 1–6 и „✓ Добрият запис“; без хапчето „Чернова 3“,
+  //   без <h1> (заглавието — в шапката) и без футъра. Класовете и id-тата — kakr-* (котвите #kakr-… — vpClick, както дървото). Снимките —
+  //   kak_se_raboti/*.webp (750 px; %%B%% = PWA_BASE — пробата е в test/), loading="lazy", width / height — мястото им е запазено (главата не
+  //   се мести, докато се зареждат); офлайн — без кеш (sw.js не кешира картинки, както иконите). Входовете (без менюто на акаунта — Chris 22:2x
+  //   „това е само за кухнята и лога … не слагаме там“): ⓘ „Лог“ → 1, ⓘ „Търсенето“ → 3, ⓘ на картите в кухнята — Fit рецепти · Готови ястия ·
+  //   Моите рецепти → 4, Ядене с цел → 5 (ред „Как се работи ›“ под текста — KAKR_INFO) · data-go="kak" / "kak:<глава>" (go; картата в „Ново за
+  //   теб“). За всички; огледалото (?c=, изгледът като клиента) — същото. Видяното — seen_vpage_kak (както „Твоят път“): клиентът — записва се
+  //   при отваряне (vpOpen → markSeen / svNote); треньорът — „видяно …“ / „не е видяно“ горе на страницата (seenLine).
+  var KAKR_CH = ["zapis", "hranene", "namiram", "gotovo", "yadene", "popravka", "dobar"], KAKR_INFO = { log: "zapis", kd_srch: "namiram", kd_fit: "gotovo", kd_bg: "gotovo", kd_recs: "gotovo", kd_dishes: "yadene" };
+  var KAKR_HTML = "<p class=\"kakr-lead\">Кухнята и логът — шестте неща, които правиш всеки ден. Подробностите са в <b>ⓘ</b> до всяко заглавие в аппа.</p><nav class=\"kakr-toc\" aria-label=\"Съдържание\"><a href=\"#kakr-zapis\"><b>1</b>Записвам какво съм ял</a><a href=\"#kakr-hranene\"><b>2</b>Цяло хранене наведнъж</a><a href=\"#kakr-namiram\"><b>3</b>Намирам храна</a><a href=\"#kakr-gotovo\"><b>4</b>Готово ястие или рецепта</a><a href=\"#kakr-yadene\"><b>5</b>Ядене с цел</a><a href=\"#kakr-popravka\"><b>6</b>Поправям запис</a><a href=\"#kakr-dobar\"><b>✓</b>Добрият запис</a></nav><section class=\"kakr-ch\" id=\"kakr-zapis\"><h2><span class=\"kakr-n\">1</span>Записвам какво съм ял</h2><div class=\"kakr-shots\"><figure class=\"kakr-shot\"><img src=\"%%B%%kak_se_raboti/l_tabs.webp\" width=\"750\" height=\"1400\" alt=\"Логът „Днес“ с четирите таба: Текст, Храни, Рецепти, Моите\" loading=\"lazy\"></figure></div><ol class=\"kakr-st\"><li><span>Отваряш <b>„Храна“</b>. Горе са четири таба: <b>Текст · Храни · Рецепти · Моите</b>.</span></li><li><span><b>Текст</b> — пишеш с думи какво и колко. Бързо е, сметката е приблизителна. <b>Храни</b> — търсиш храната и пишеш количеството. Така числата са точни.</span></li><li><span><b>Рецепти</b> — готовите ястия и Fit рецептите. <b>Моите</b> — твоите ядения, рецепти и режимът.</span></li></ol><p class=\"kakr-note\">През първите 21 дни е само „Текст“. Останалите табове идват след анализа.</p></section><section class=\"kakr-ch\" id=\"kakr-hranene\"><h2><span class=\"kakr-n\">2</span>Цяло хранене наведнъж</h2><div class=\"kakr-shots\"><figure class=\"kakr-shot\"><img src=\"%%B%%kak_se_raboti/l_hranene.webp\" width=\"750\" height=\"1017\" alt=\"Балонът „Хранене“ с три храни, „Общо“ и „Запиши (3)“\" loading=\"lazy\"></figure></div><ol class=\"kakr-st\"><li><span>Избираш храната и натискаш <b>„＋ Още“</b> вместо „Запиши“.</span></li><li><span>Храните се трупат в <b>„Хранене“</b> над търсачката — с часа и с <b>„Общо“</b>: калориите, белтъка, въглехидратите и мазнините.</span></li><li><span><b>„Запиши“</b> записва всичко наведнъж, с един час. <b>×</b> отказва.</span></li></ol></section><section class=\"kakr-ch\" id=\"kakr-namiram\"><h2><span class=\"kakr-n\">3</span>Намирам храна</h2><div class=\"kakr-shots\"><figure class=\"kakr-shot\"><img src=\"%%B%%kak_se_raboti/k_hrani.webp\" width=\"750\" height=\"1324\" alt=\"Кухнята, таб „Храни“: списъкът и „Филтри“\" loading=\"lazy\"></figure><figure class=\"kakr-shot\"><img src=\"%%B%%kak_se_raboti/k_balon.webp\" width=\"750\" height=\"772\" alt=\"Балонът на храна със знаците Харесвам, Не ям, Ще опитам\" loading=\"lazy\"></figure></div><ol class=\"kakr-st\"><li><span>Пишеш част от името — излиза всичко, което я съдържа.</span></li><li><span><b>„Филтри“</b> стеснява списъка: какво носи храната (белтък, фибри…), група, произход. <b>„Име“</b> и буквите <b>П · В · М</b> горе подреждат.</span></li><li><span>В балона на храната отбелязваш <b>★ Харесвам · ⊘ Не ям · ? Ще опитам</b>. По тях треньорът ти подрежда режима.</span></li></ol></section><section class=\"kakr-ch\" id=\"kakr-gotovo\"><h2><span class=\"kakr-n\">4</span>Готово ястие или Fit рецепта</h2><div class=\"kakr-shots\"><figure class=\"kakr-shot\"><img src=\"%%B%%kak_se_raboti/k_retsepti.webp\" width=\"750\" height=\"1436\" alt=\"Табът „Рецепти“: Fit рецепти и Готови ястия\" loading=\"lazy\"></figure><figure class=\"kakr-shot\"><img src=\"%%B%%kak_se_raboti/l_gotovo.webp\" width=\"750\" height=\"606\" alt=\"Балонът на готово ястие: порция, парче, грамове\" loading=\"lazy\"></figure></div><ol class=\"kakr-st\"><li><span>Табът <b>„Рецепти“</b>: <b>Fit рецепти</b> и <b>Готови ястия</b> — супи, яхнии, салати, сосове и разядки, тестени, десерти.</span></li><li><span>Записваш направо — на порция, на парче или на грамове. Числата идват сами.</span></li><li><span><b>„Виж цялата рецепта ›“</b> горе вдясно показва продуктите. <b>„Направи своя версия“</b> — копие, което променяш, както го готвиш ти.</span></li></ol></section><section class=\"kakr-ch\" id=\"kakr-yadene\"><h2><span class=\"kakr-n\">5</span>Ядене с цел</h2><div class=\"kakr-shots\"><figure class=\"kakr-shot\"><img src=\"%%B%%kak_se_raboti/k_moite.webp\" width=\"750\" height=\"862\" alt=\"Табът „Моите“: Ядене с цел, Моите рецепти, Режим\" loading=\"lazy\"></figure><figure class=\"kakr-shot\"><img src=\"%%B%%kak_se_raboti/k_yadene.webp\" width=\"750\" height=\"1282\" alt=\"Редакторът на ядене с предложените грамове\" loading=\"lazy\"></figure></div><ol class=\"kakr-st\"><li><span>Табът <b>„Моите“</b> → <b>„Ядене с цел“</b> → <b>„+“</b> до броя.</span></li><li><span>Добавяш храните. Ако имаш цел, аппът предлага грамовете така, че храненето да я стигне. Напишеш ли свое количество, то остава, а аппът нагласява другите.</span></li><li><span>Готовото стои в „Моите“. В лога го записваш с едно натискане — колкото пъти го ядеш.</span></li></ol></section><section class=\"kakr-ch\" id=\"kakr-popravka\"><h2><span class=\"kakr-n\">6</span>Поправям или махам запис</h2><div class=\"kakr-shots\"><figure class=\"kakr-shot\"><img src=\"%%B%%kak_se_raboti/l_entry.webp\" width=\"750\" height=\"1444\" alt=\"Запис от днес с молива и кошчето\" loading=\"lazy\"></figure></div><ol class=\"kakr-st\"><li><span>До записа от днес: <b>✎</b> го поправя, <b>🗑</b> го маха.</span></li><li><span>Поправя се само днешното. Вчерашното вече е в сметката.</span></li></ol></section><section class=\"kakr-ch\" id=\"kakr-dobar\"><h2><span class=\"kakr-n\">✓</span>Добрият запис</h2><div class=\"kakr-good\"><p><b>Теглото — всяка сутрин,</b> след ставане и тоалетна.</p><p><b>Пишеш готовата храна</b> — сварена, изпечена, както я ядеш.</p><p><b>Без везна — на око:</b> лъжица, купа, парче. И така върши работа.</p><p><b>Каквото не е записано, го няма.</b> От лога и теглото излиза при колко храна тялото ти стои на място — на това число се строи планът ти.</p></div></section>";
+  VPAGE.kak = { t: "Как се работи", h: function () { return '<div class="kakr">' + KAKR_HTML.replace(/%%B%%/g, esc(window.PWA_BASE || "")) + "</div>"; } };
+  function kakOpen(ch) {   // най-горе или на главата — наведнъж; страницата вече е горе — само превърта
+    var t = vpTop(); if (!t || t.key !== "kak") { vpOpen("kak", false); t = vpTop(); } if (!t || t.key !== "kak") return;
+    var vb = t.el.querySelector(".vpb"), el = KAKR_CH.indexOf(ch) > -1 ? t.el.querySelector("#kakr-" + ch) : null;
+    vb.scrollTop = el ? Math.max(0, Math.min(vb.scrollHeight - vb.clientHeight, vb.scrollTop + el.getBoundingClientRect().top - vb.getBoundingClientRect().top - 8)) : 0;
+  }
 
   // ════════ Т97: ТЕКСТОВИТЕ ПОЛЕТА РАСТАТ С ТЕКСТА ════════
   // Chris 11.11 18:31. textarea.ag — височината е колкото текста (scrollHeight); data-agmax — горна граница, над нея скрол. textarea.ag1 —
@@ -13734,6 +13788,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   // Старите препратки към мерките в Храна (hrana:meas) водят към бутона Мерки.
   function go(spec, keep, instant) {   // Т88: keep — отворено от натиснато известие; instant — при студен старт (наведнъж, без анимация)
     spec = String(spec || "").replace(/^hrana:meas$/, "merki");
+    if (/^kak(:|$)/.test(spec)) { kakOpen(spec.slice(4)); return; }   // Т251: data-go="kak" / "kak:<глава>" (напр. картата в „Ново за теб“) — страницата „Как се работи“
     var p = spec.split(":"), tab = p[0], key = p.slice(1).join(":"), same = tab === current;
     KIT.goReg = null;
     if (tab === "hrana" && key) {   // Т224: картата на режима — при пълния лог (режимът не е в „Храна“) в кухнята, „Режим“; още не е → може да стане (hranaFullSync)
