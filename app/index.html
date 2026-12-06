@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.114.0">
+<meta name="version" content="v1.114.1">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -8366,6 +8366,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function srchQ(S) { var q = kitNorm(S.q), w = q ? q.split(" ") : []; return { q: q, w: w, r: w.map(function (x) { return x.slice(0, Math.max(3, x.length - 2)); }) }; }   // r — корените (окончанията отрязани, като старото търсене на книгата: „яйце“ → „яйц“)
   function srchHit(f, w, r) {   // 1 — всяка дума е подниз на името или на синонимите (тракерът; и вътре в думата: „чер дом“ → „Домати чери“); 2 — не, но по корена; 0 — нищо
     if (!w.length) return 1;
+    if (f._hn != null) return rclHit(f, w, r);   // Т254+ (Chris 07.12 01:13–01:20 „А + В“): общият списък „Рецепти“ — коренът само в името, синонимите и начина; продуктите — само цялата дума
     var h = f._h || (f._h = (f._w || [f._n || ""]).join(" ")), i;
     for (i = 0; i < w.length; i++) if (h.indexOf(w[i]) < 0) break;
     if (i === w.length) return 1;
@@ -8708,8 +8709,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   //   „От абонатите“: в базата функцията я няма → не се вика (на живо нищо); копчето „От абонатите“ във „Вид“ — само ако има поне една (тестът — __app.t254shr).
   var RCK = { off: false, on: false, old: null };
   var INFO_T254 = {
-    kd_rcl: { t: "Рецептите", b: ["Тук е общият каталог с рецепти: Fit рецептите, готовите ястия и рецептите, които абонатите споделят. Знакът с човека до името казва, че рецептата е от абонат. Числата в реда са на порция, а под името е колко грама е порцията.", "Всяка рецепта е сметната по нашата база храни: продуктите са нето, а готовото тегло е претеглено или изчислено. „Филтри“ стеснява списъка по вид, категория, какво носи и основен продукт.", "В лога рецептите са в „Рецепти“ и се записват направо — на порция, на парче или на грамове. „Направи своя версия“ отваря рецептата като твоя, със същите продукти: тя отива в „Моите рецепти“ със своя знак, а тук остава същата."] },
-    kd_srch_k: { t: "Търсенето", b: ["„Филтри“ стеснява списъка — при храните по група, произход и какво носи храната, при рецептите по вид, категория, какво носи и основен продукт. П, В, М и ккал подреждат от най-много към най-малко.", "Знакът след ккал подрежда отбелязаните — първо ★ харесвам, после ? ще опитам, после ⊘ не ям — горе, по азбука. Знакът се слага в балона на храната или на рецептата."] } };   // „Търсенето“ — + „категория“ (филтрите на общия списък)
+    kd_rcl: { t: "Рецептите", b: ["Тук е общият каталог с рецепти: Fit рецептите, готовите ястия и рецептите, които абонатите споделят. Знакът с човека до името казва, че рецептата е от абонат. Числата в реда са на порция, а под името е колко грама е порцията.", "Всяка рецепта е сметната по нашата база храни: продуктите са нето, а готовото тегло е претеглено или изчислено. „Филтри“ стеснява списъка по вид, категория, начин на приготвяне, какво носи и основен продукт.", "В лога рецептите са в „Рецепти“ и се записват направо — на порция, на парче или на грамове. „Направи своя версия“ отваря рецептата като твоя, със същите продукти: тя отива в „Моите рецепти“ със своя знак, а тук остава същата."] },
+    kd_srch_k: { t: "Търсенето", b: ["„Филтри“ стеснява списъка — при храните по група, произход и какво носи храната, при рецептите по вид, категория, начин на приготвяне, какво носи и основен продукт. П, В, М и ккал подреждат от най-много към най-малко.", "Знакът след ккал подрежда отбелязаните — първо ★ харесвам, после ? ще опитам, после ⊘ не ям — горе, по азбука. Знакът се слага в балона на храната или на рецептата."] } };   // „Търсенето“ — + „категория“ (филтрите на общия списък)
   function rcKey() { var on = !RCK.off && (COACH_SELF || COACH_OWN); RCK.on = on; document.documentElement.classList.toggle("t254k", on); rcData(on); return on; }
   function rcData(on) {   // ⓘ на ключа — подмяна при ключа; без него — старите (връщат се)
     if (on && !RCK.old) { RCK.old = { kd_srch: INFO.kd_srch }; INFO.kd_rcl = INFO_T254.kd_rcl; INFO.kd_srch = INFO_T254.kd_srch_k; }   // kd_srch_k — свое име под ключа, за да остане одобреното kd_srch едно (approvals-valid)
@@ -10532,7 +10533,36 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function rclBook(S) { return !!S && !!S.so && !!S.so.rcl && S.so.mode === "list"; }   // кухнята — „книга“ (бокс, клавиатурата), като „Храни“
   function rclSk(S) { var sk = S && S.so && S.so.skip; return sk && S.so.rcl ? function (x) { return sk(KIT.byId[x.fid] || x); } : sk; }   // „вече в яденето“ — по храната на реда
   function rclMake(src, r, fid, cat, g1, un) {
-    return { id: src + ":" + r.id, fid: fid, src: src, ref: r, n: r.n, _n: r._n || kitNorm(r.n), _w: r._w, cat: cat || "", ci: rclCi(cat || ""), p: r.p, c: r.c, f: r.f, kc: r.kc, g1: Number(g1) || 0, un: un || "порция", tg: r.tg || [], pg: r.pg || [], by: r.by || "" };
+    var x = { id: src + ":" + r.id, fid: fid, src: src, ref: r, n: r.n, _n: r._n || kitNorm(r.n), _w: r._w, cat: cat || "", ci: rclCi(cat || ""), p: r.p, c: r.c, f: r.f, kc: r.kc, g1: Number(g1) || 0, un: un || "порция", tg: r.tg || [], pg: r.pg || [], by: r.by || "" };
+    rclSrch(x, src, r); return x;   // Т254+ (Chris 07.12 01:13–01:20 „А + В“)
+  }
+  // ── Т254+ (Chris 07.12.2026 01:13 „тъся пържено, няма нищо пържено а ми васи доста неща“ → 01:20 „съгласен А + В. действай“) — само при ключа:
+  //   А — думата: в името, синонимите и начина — като подниз и по корена (отрязаните окончания); в имената на продуктите — само цялата написана дума
+  //   (подниз), никога по корена („пърже“ → коренът „пър“ вече не хваща „ко-пър“). В — „Начин“: от състоянията на продуктите (готовите — fb_dish_item.state
+  //   през it[1]; Fit и абонатските — items[].st); няколко на рецепта; „сурово“ — без нито едно сготвено състояние. Думите на начина — в търсените думи.
+  var RCL_MET = [["fried", "Пържено"], ["baked", "Печено"], ["boiled", "Варено"], ["grill", "На скара"], ["stewed", "Задушено"], ["raw", "Сурово"]];
+  var RCL_ST = { "пържено": "fried", "бъркано/омлет": "fried", "печено": "baked", "препечено": "baked", "варено": "boiled", "сварено": "boiled", "поширано": "boiled", "на скара": "grill", "задушено": "stewed" };   // състоянието (fb_state) → начинът
+  var RCL_MW = { fried: "пържено пържени пържена пържен", baked: "печено печени печена печен", boiled: "варено варени варена варен", grill: "на скара", stewed: "задушено задушени задушена задушен", raw: "сурово сурови сурова суров" };
+  function rclSrch(x, src, r) {   // начинът и думите на реда: _hn — името, синонимите, начинът (подниз и корен); _hp — имената на продуктите (само подниз)
+    var its = src === "bg" ? ((r.x && r.x.it) || []).map(function (i) { return { id: i[0], st: typeof i[1] === "string" ? i[1] : "" }; })
+      : (r.items || []).map(function (i) { return { id: i.id, st: i.st || "" }; });
+    var met = [], pw = [];
+    its.forEach(function (i) {
+      var k = RCL_ST[String(i.st || "").trim().toLowerCase()]; if (k && met.indexOf(k) < 0) met.push(k);
+      var f = KIT.byId[i.id]; if (f && f.t !== "dish" && f._n) pw.push(f._n);
+    });
+    x.met = met.length ? RCL_MET.map(function (z) { return z[0]; }).filter(function (z) { return met.indexOf(z) > -1; }) : ["raw"];
+    x._hn = (src === "bg" && r.x && r.x._w ? r.x._w.join(" ") : (r._n || kitNorm(r.n))) + " " + x.met.map(function (z) { return RCL_MW[z]; }).join(" ");
+    x._hp = pw.join(" ");
+  }
+  function rclHit(f, w, r) {   // 1 — всяка дума е подниз (името · синонимите · начинът · продуктите); 2 — някоя само по корена (името · синонимите · начинът); 0 — нищо
+    var root = false;
+    for (var i = 0; i < w.length; i++) {
+      if (f._hn.indexOf(w[i]) > -1 || f._hp.indexOf(w[i]) > -1) continue;
+      if (r && r[i] && f._hn.indexOf(r[i]) > -1) { root = true; continue; }
+      return 0;
+    }
+    return root ? 2 : 1;
   }
   function rclItems() {
     var ff = fitFoods(), sf = shrFoods(), k0 = FIT.recipes, k1 = BGD.items, k2 = SHRD.recipes;
@@ -10545,15 +10575,16 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   }
   function rclCats() { var ks = []; rclItems().forEach(function (x) { if (ks.indexOf(x.cat) < 0) ks.push(x.cat); }); return ks.sort(function (a, b) { return rclCi(a) - rclCi(b) || kitCmp(a, b); }); }
   function rclMk(x) { var r = x.ref; return x.src === "fit" ? fitMk(r) : x.src === "bg" ? KIT.marks[r.id] || null : SHRD.mk[r.id] || null; }
-  var RCL_TREE = { fold: [["m", "Моите"], ["s", "Вид"], ["k", "Категория"], ["t", "Какво носи"], ["g", "Основен продукт"]], tok: "rcl_tree_open_v1", dflt: ["s", "k"], to: null,
+  var RCL_TREE = { fold: [["m", "Моите"], ["s", "Вид"], ["k", "Категория"], ["h", "Начин"], ["t", "Какво носи"], ["g", "Основен продукт"]],   /* Т254+ (Chris 07.12 01:13–01:20 „А + В“): + „Начин“ */ tok: "rcl_tree_open_v1", dflt: ["s", "k"], to: null,
     nodes: function (b) {
       var it = rclItems(), a = b === "m" ? [{ id: "like", label: "★ Любими", short: "Любими" }]
         : b === "s" ? RCL_SRC.filter(function (x) { return it.some(function (y) { return y.src === x[0]; }); }).map(function (x) { return { id: x[0], label: x[1] }; })   // „От абонатите“ — само ако има
         : b === "k" ? rclCats().map(function (k) { return { id: k, label: k ? kitCap(k) : "Други" }; })
+        : b === "h" ? RCL_MET.map(function (z) { return { id: z[0], label: z[1] }; })   // Т254+ (Chris 07.12 01:13–01:20 „А + В“): „Начин“ — всичките шест (без рецепти — бледи, както другите папки)
         : (b === "t" ? FIT_TG : b === "g" ? FIT_PG : []).map(function (x) { return { id: x[0], label: x[1] }; });
       a.forEach(function (n) { n.leaves = [n.id]; }); return a;
     },
-    leaf: function (x, b) { return b === "m" ? (rclMk(x) === "like" ? ["like"] : []) : b === "s" ? [x.src] : b === "k" ? [x.cat] : b === "t" ? x.tg : b === "g" ? x.pg : []; },
+    leaf: function (x, b) { return b === "m" ? (rclMk(x) === "like" ? ["like"] : []) : b === "s" ? [x.src] : b === "k" ? [x.cat] : b === "h" ? x.met : b === "t" ? x.tg : b === "g" ? x.pg : []; },
     items: function () { return rclItems(); }, cnt: function (n) { return n + (n === 1 ? " рецепта" : " рецепти"); }, list: function () { rclList(); } };
   function rclSort(S, a, Q) {   // ★ ⊘ ? · по име · по колона (на порция) · търсенето (★ отпред) · иначе: кухнята — по категория (заглавия), падащите — азбучно
     if (S.sort === "mk") return mkSortA(S, a, function (x, k) { return rclMk(x) === k; });
