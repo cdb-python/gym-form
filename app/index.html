@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.108.0">
+<meta name="version" content="v1.109.0">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -856,6 +856,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .eatpop .epl { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 14px; font-weight: 600; color: var(--accent-dark); }
   .eatpop .epb { display: flex; gap: 8px; margin-left: auto; }   /* двата бутона заедно, вдясно */
   .eatpop .eptm { box-sizing: border-box; width: 112px; height: 42px; margin: 0; padding: 0 8px; font-size: var(--vu-f155, 16px); font-family: inherit; color: var(--ink); background: #fff; border: 1px solid var(--fbd); border-radius: 10px; }
+  :where(html.t250k) .eatpop .eptm { width: 64px; padding: 0 4px; text-align: center; }   /* Т250б (черновата v44–v48, само при ключа): часът — 64 px, като в храненето */
   .eatpop .epok, .eatpop .epno { height: 40px; margin: 0; padding: 0 14px; border-radius: 10px; font-family: inherit; font-size: var(--vu-f155, 15px); font-weight: var(--vu-w6, 700); cursor: pointer; }
   .eatpop .epok { border: 1px solid var(--accent); background: var(--accent); color: #fff; }
   .eatpop .epno { border: 1px solid var(--border); background: #fff; color: var(--ink); font-weight: 600; }
@@ -1141,7 +1142,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   :where(html.t250k) .lgtray:empty { display: none; } :where(html.t250k) .lgtrk { margin: 0 0 8px; } :where(html.t250k) .lgtrl { display: flex; flex-direction: column; }
   :where(html.t250k) .lgtrr { display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; align-items: center; gap: 8px; min-height: 30px; font-size: var(--vu-f14, 14px); } :where(html.t250k) .lgtrr + .lgtrr { border-top: 1px solid var(--border); }
   :where(html.t250k) .lgtrn { overflow-wrap: anywhere; } :where(html.t250k) .lgtra { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  :where(html.t250k) .lgtrk .fpkh { align-items: center; } :where(html.t250k) .lgtrk .fpkh .lgtrt { flex: 0 0 auto; width: 72px; height: 32px; padding: 0 6px; font-size: var(--vu-f155, 15px); text-align: center; } :where(html.t250k) .lgtrok { color: var(--accent-dark); font-size: var(--vu-f125, 13px); font-weight: 600; }
+  :where(html.t250k) .lgtrk .fpkh { align-items: center; } :where(html.t250k) .lgtrk .fpkh .lgtrt { flex: 0 0 auto; width: 64px; height: 32px; padding: 0 4px; font-size: var(--vu-f155, 15px); text-align: center; } :where(html.t250k) .lgtrok { color: var(--accent-dark); font-size: var(--vu-f125, 13px); font-weight: 600; }
   :where(html.t250k) .lgtrsum { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; row-gap: 2px; column-gap: 10px; padding: 6px 0 0; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
   :where(html.t250k) .lgtrl1, :where(html.t250k) .lgtrl2 { color: var(--muted); font-size: var(--vu-f125, 13px); } :where(html.t250k) .lgtrk1 { font-size: var(--vu-f155, 16px); font-weight: 600; text-align: right; } :where(html.t250k) .lgtrk2 { color: var(--muted); font-size: var(--vu-f125, 13px); text-align: right; white-space: nowrap; }
   :where(html.t250k) .lgtre { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 30px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } :where(html.t250k) .lgtrr { grid-template-columns: minmax(0, 1fr) 28px !important; }
@@ -2199,8 +2200,14 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .fpk .fpkb { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }   /* часът · Запиши · Отказ; тясно (320) — бутоните под часа */
   .fpk .fpkbb { flex: 1 1 150px; min-width: 150px; display: flex; gap: 8px; }
   .fpk .fpkb .btn { flex: 1 1 0; min-width: 0; width: auto; margin: 0; padding-left: 8px; padding-right: 8px; white-space: nowrap; }
+  :where(html.t250k) .fpk .fpkbb { min-width: max-content; gap: 6px; }   /* Т250б (черновата v44–v48, само при ключа) (Chris 10:12, снимките 08:21): текстът никога не се реже — няма ли място, бутоните минават под часа */
+  :where(html.t250k) .fpk .fpkb .btn { min-width: max-content; padding-left: 6px; padding-right: 6px; }
   .fpk .fpkb .btn.ghost { background: #fff; color: var(--accent-dark); border: 1px solid var(--accent); }
   .fpk .fpkt, .trpop .fpkt { flex: 0 0 112px; box-sizing: border-box; width: 112px; height: 42px; margin: 0; padding: 0 8px; font-family: inherit; font-size: var(--vu-f155, 16px); color: var(--ink); background: #fff; border: 1px solid var(--fbd); border-radius: 10px; }
+  :where(html.t250k) .fpk .fpkb .fpkt { flex-basis: 64px; width: 64px; padding: 0 4px; text-align: center; }   /* Т250б (черновата v44–v48, само при ключа): малкият час, както в храненето */
+  :where(html.t250k) .fpk .fpkb .btn.btnx, :where(html.t250k) .eatpop .epb > .btnx { flex: 0 0 auto; width: 42px; min-width: 42px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }   /* Т250б (черновата v44–v48, само при ключа) (Chris 10:28–10:30): „Отказ“ → × в квадратен бутон — балонът за добавяне, „Изядох“ и храненето */
+  html.vu:where(.t250k) .btnx { width: 34px !important; min-width: 34px !important; }
+  :where(html.t250k) .btnx svg.ic { width: 18px; height: 18px; }
   .fpk .fpkm { margin: -2px 0 0; color: #9a3b3b; font-size: var(--vu-f14, 13.5px); font-weight: 600; }
   .fpk .fpkm:empty { display: none; }
   /* (4) изтриването: „Да изтрия ли?“ → „Изтрива се завинаги — сигурен ли си?“ — същата кутия (.mask / .cask), сменят се думите */
@@ -2221,6 +2228,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   @media (max-width: 340px) { .kpop .kbtns { gap: 4px; } .kpop .kbtns > .kb { padding: 0 3px; font-size: var(--vu-f125, 13px); } }   /* 320: по-малки отстояния и надпис — пак на един ред */
   .eatpop .epb { flex: 1 1 150px; min-width: 150px; margin-left: 0; }   /* Т199 Е2 (Chris за Е1): „Изядох“ — като балона за добавяне (без думата „Час“): часът · Запиши · Отказ на един ред; до 340 px — бутоните под часа */
   .eatpop .epb > button { flex: 1 1 0; min-width: 0; padding-left: 8px; padding-right: 8px; white-space: nowrap; }
+  :where(html.t250k) .eatpop .epb { min-width: max-content; gap: 6px; }   /* Т250б (черновата v44–v48, само при ключа): като балона за добавяне — текстът не се реже */
+  :where(html.t250k) .eatpop .epb > button { min-width: max-content; padding-left: 6px; padding-right: 6px; }
   .kfpop.kftree .kfoh .ipx { margin-right: 0; }   /* тялото на дървото е 7 px по-широко (Т199 Е1) → ✕ е там, където беше */
   .fpk .fpkr.fpk-frac > .fpkf { padding: 0 1px; }
   .fpk .fpkr.fpk-frac > .fpkf:first-child { flex: 2 1 0; }
@@ -2271,6 +2280,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .dish .dprep p { margin: 2px 0 0; color: var(--ink); font-size: 14px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
   .dish .dprep p.clamp { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }   /* т. 18: в акордеона — началото */
   .dish .dlink, .ipop.fitpop .dlink, .kreg .dlink { margin: 4px 0 0; padding: 0; border: 0; background: none; color: var(--accent-dark); font-family: inherit; font-size: 14px; font-weight: var(--vu-w6, 700); cursor: pointer; text-decoration: underline; text-decoration-color: var(--accent-a40); text-underline-offset: 2px; }
+  :where(html.t250k) .fpk .dlink { margin: 4px 0 0; padding: 0; border: 0; background: none; color: var(--accent-dark); font-family: inherit; font-size: 14px; font-weight: var(--vu-w6, 700); cursor: pointer; text-decoration: underline; text-decoration-color: var(--accent-a40); text-underline-offset: 2px; }   /* Т250б (черновата v44–v48, само при ключа) */
   .vpage .dpage .ktb { margin: 0 0 10px; }
   .vpage .dpage .dpcv { margin: 0 0 12px; color: var(--muted); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .vpage .dpage .dprep p { font-size: 15.5px; }
@@ -2333,6 +2343,16 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .lbar > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .lbar .lbc { flex: none; color: var(--muted); font-size: var(--vu-f125, 13px); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .lbar:disabled { cursor: not-allowed; opacity: 0.55; }
+  :where(html.t250k) .lbar.lbs { cursor: default; padding-right: 2px; border-color: var(--accent); }   /* Т250б (черновата v44–v48, само при ключа) (Chris 11:10–11:23): отворената лента — търсачка в своята група, на нейното място */
+  html.t247k:where(.t250k) .lbar.lbs::after { content: none; }   /* невидимата зона за натискане на лентата — не върху полето */
+  :where(html.t250k) .lbar[hidden] { display: none !important; }   /* Chris 11:23 („не искам … още един дублиран бар“): лентата се превръща в търсачката, не под нея */
+  :where(html.t250k) .lbar.lbs .lbq { flex: 1 1 auto; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); font-family: inherit; font-size: 16px; outline: none; -webkit-appearance: none; appearance: none; }
+  :where(html.t250k) .lbar.lbs .lbq::placeholder { color: var(--muted); opacity: 1; }
+  :where(html.t250k) .lbar.lbs .lbq::-webkit-search-cancel-button { display: none; }
+  :where(html.t250k) .lbar.lbs .lbx { flex: none; width: 34px; height: 34px; margin: 0; padding: 0; border: 0; background: none; color: var(--muted); font-family: inherit; font-size: 13px; cursor: pointer; }
+  :where(html.t250k) .khead > .khn { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; padding: 0; }   /* Т250б (черновата v44–v48, само при ключа): „Име“ — подредбата по име; „на порция“ — вдясно, както беше */
+  :where(html.t250k) .khead > .khn > button { text-align: left; }
+  :where(html.t250k) .khead > .khn > .khl { color: var(--muted); font-size: 12.5px; font-weight: var(--vu-w6, 700); white-space: nowrap; }
   .lnoreg { margin: 2px 2px 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
   body.skin2.dark .lbar { background: var(--g-field); }   /* като полето на търсачката до нея */
   body.skin2.dark .lbar .lbc { color: var(--g-ph); }   /* броят — като броят в полето на търсачката */
@@ -2793,6 +2813,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .rgo table.fitt tr.tot > td { border-top: 1.5px solid var(--border); font-weight: 800; }
   .rgm { display: flex; justify-content: space-between; gap: 8px; margin: 0; padding: 6px 2px 0; color: var(--muted); font-size: var(--vu-rgm, clamp(9px, calc((100cqi - 12px) / 22), 13px)); font-variant-numeric: tabular-nums; }   /* % вляво, грамовете вдясно — един ред, шрифтът се свива по ширината (≈ 22 знака ширина на 1 px шрифт за двата реда с празното) */
   .rgm > span { white-space: nowrap; }
+  :where(html.t250k) .fitpc { margin: 6px 2px 0; color: var(--muted); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }   /* Т250б (черновата v44–v48, само при ключа) (Chris 10:51): процентите под „МАКРОСИТЕ“ — рецептите (Fit, Готови, Моите) */
   .rglk { margin: 0; }
   .fitpg .rgph { margin: 18px 0 6px; color: var(--accent-dark); font-size: var(--vu-f17, 16.5px); font-weight: var(--vu-w6, 700); line-height: 1.35; }
   .fitpg .rgph:first-child { margin-top: 0; }
@@ -7269,7 +7290,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var rcp = el.hasAttribute("data-rec") ? KIT.dishes.filter(function (x) { return String(x.id) === el.getAttribute("data-dish"); })[0] : null;   // Т158б
     pop.innerHTML = '<div class="eph">' + esc(name) + "</div>" + (rcp ? kitEatAmtHtml(rcp) : "")
       + '<div class="epr"><input type="text" class="eptm tpin" readonly inputmode="none" autocomplete="off" value="' + nowHM() + '" aria-label="Час" aria-haspopup="dialog" aria-expanded="false">'   // Т199 Е2: като балона за добавяне — без думата „Час“
-      + '<div class="epb"><button type="button" class="epok">Запиши</button><button type="button" class="epno">Отказ</button></div></div>'
+      + '<div class="epb"><button type="button" class="epok">Запиши</button>' + (KU.on ? '<button type="button" class="epno btnx" aria-label="Отказ">' + ic("close") + "</button>" : '<button type="button" class="epno">Отказ</button>') + "</div></div>"   // Т250б (v45): при ключа — × в квадрат
       + '<div class="epmsg" role="status"></div>';
     document.body.appendChild(pop);
     EAT = { el: el, btn: btn, pop: pop, name: name, busy: false };
@@ -8216,6 +8237,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   }
   function srchSort_t250(S, a, Q) {
     if (S.sort === "mk") return mkSortA(S, a, function (f, k) { return !f.lic && KIT.marks[f.id] === k; });
+    if (S.sort === "n") return srchNameSort(S, a);   // Т250б (v47): по име
     if (S.sort) { var k = S.sort, d = S.dir; return a.sort(function (x, y) { return d * ((Number(x[k]) || 0) - (Number(y[k]) || 0)) || kitAlpha(x, y); }); }   // колоната — ↓ / ↑
     if (Q.w.length) return srchRank(a, Q);   // пишеш → търсенето
     if (S.so.mode !== "dd" && !(S.fs && S.fs.m && S.fs.m.indexOf("like") > -1)) return a.sort(function (x, y) { return x.cgi - y.cgi || kitAlpha(x, y); });   // книгата — „По рафт“; при ★ — азбучно, и с филтри (DEC-0128, Chris 26.11 10:25: „да както предлагаш“)
@@ -8256,11 +8278,17 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     }).join("") + "<span></span></div>";
   }
   function srchHead_t250(S) {   // заглавният ред — бутоните на колоните (↓ · ↑ · без)
-    return '<div class="khead">' + (S.so && S.so.hl ? '<span class="khl">' + esc(S.so.hl) + "</span>" : "<span></span>") + MAC4.map(function (s) {   // Т199 Е4: редът — MAC4 (бутоните и видът — заключени, 00:11); Т228: „на порция“ в колоната на името
+    return '<div class="khead">' + srchNameHead(S) + MAC4.map(function (s) {   // Т199 Е4: редът — MAC4 (бутоните и видът — заключени, 00:11); Т228: „на порция“ в колоната на името
       var on = S.sort === s[0];
       return '<button type="button" data-ks="' + s[0] + '"' + (on ? ' class="on"' : "") + ' aria-pressed="' + on + '">' + s[1] + (on ? (S.dir < 0 ? "↓" : "↑") : "") + "</button>";
     }).join("") + (S.nomk || (S.so && S.so.mine) ? "<span></span>" : mkHeadBtn(S)) + "</div>";   // черновата 05.12 (Chris 22:06): „Моите“ — без колоната на знака
   }
+  function srchNameHead(S) {   // Т250б (v47; Chris 11:13–11:17 „да сложим и по име … давай и двете“): подредба и по име — ↓ А → Я · ↑ Я → А · без, като колоните
+    var on = S.sort === "n";
+    return '<span class="khn"><button type="button" data-ks="n"' + (on ? ' class="on"' : "") + ' aria-pressed="' + on + '" aria-label="Подреди по име">Име' + (on ? (S.dir < 0 ? "↓" : "↑") : "") + "</button>"
+      + (S.so && S.so.hl ? '<span class="khl">' + esc(S.so.hl) + "</span>" : "") + "</span>";
+  }
+  function srchNameSort(S, a) { var d = S.dir < 0 ? 1 : -1; return a.sort(function (x, y) { return d * kitAlpha(x, y); }); }   // ↓ (първото натискане) — А → Я
   function mkOrd(S) { return ["like", "try", "no"]; }   // черновата 05.12 (Chris 20:41–20:44): знакът — колона след ккал, само подрежда (★ → ? → ✕ → без); бутонът „Любими“ и папката „Моите“ — вън
   function mkHeadBtn(S) { var on = S.sort === "mk", o = mkOrd(S), k = on ? o[S.dir - 1] : o[0]; return '<button type="button" class="kmk' + (on ? " on" : "") + '" data-ks="mk" aria-pressed="' + on + '" aria-label="Подреди по знака">' + (k === "added" ? "✓" : KIT_SYM[k]) + "</button>"; }
   function mkSortA(S, a, has) { var k = mkOrd(S)[S.dir - 1]; return a.sort(function (x, y) { return (has(y, k) ? 1 : 0) - (has(x, k) ? 1 : 0) || kitAlpha(x, y); }); }   // знакът — горе, азбучно; останалите — под тях, азбучно
@@ -8416,9 +8444,10 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   }
   var KB_BTN = [["#logWrite", "#f_save"], [".cform", "#cSend"], [".mcard", "#lgBtn"], [".ded", "[data-dsave]"], [".qa", ".qabtn"], [".fpk", "[data-fpkok]"], [".eatpop", ".epok"], ["#mtokForm", "button"], [".tp", ""]];   // Т202: мястото → бутонът му ("" — целият балон)
   function kbBtn(el) {
-    for (var i = 0; i < KB_BTN.length; i++) {
-      var c = el.closest(KB_BTN[i][0]); if (!c) continue;
-      var b = KB_BTN[i][1] ? c.querySelector(KB_BTN[i][1]) : c; return b && b.getClientRects().length ? b : null;
+    var L = KU.on ? [[".lgbars", "#lgDd"]].concat(KB_BTN) : KB_BTN;   // Т250б (v47): при ключа — и лентата-търсачка (полето и списъкът над клавиатурата)
+    for (var i = 0; i < L.length; i++) {
+      var c = el.closest(L[i][0]); if (!c) continue;
+      var b = L[i][1] ? c.querySelector(L[i][1]) : c; return b && b.getClientRects().length ? b : null;
     }
     return null;
   }
@@ -8752,7 +8781,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       + '<div class="fpkc">' + fpkCalc(P) + "</div>"
       + '<div class="fpkb">' + (o.log && !(o.tray && LG.tray.length) ? '<input type="text" class="fpkt tpin" readonly inputmode="none" autocomplete="off" value="' + esc(P.tm) + '" aria-label="Час" aria-haspopup="dialog" aria-expanded="false">' : "")
       + '<div class="fpkbb">' + (o.log && o.tray && LG.tray.length ? '<button type="button" class="btn" data-fpkmore="1"' + ok + ">" + (o.tedit != null ? "Промени" : "＋ В храненето") + "</button>"
-        : '<button type="button" class="btn" data-fpkok="1"' + ok + ">" + (o.fixid ? "Промени" : o.log ? "Запиши" : "Добави") + "</button>" + (o.log && o.tray ? '<button type="button" class="btn ghost" data-fpkmore="1"' + ok + ">＋ Още</button>" : "")) + '<button type="button" class="btn ghost" data-fpkx="1">Отказ</button></div></div>'   // черновата 05.12 (Chris 22:22–22:24; Полина 04.12 „не ми дава всичко да се запише заедно“): „＋ Още“ → тавичката „Хранене“ — един час, „Запиши всичко“; една храна — „Запиши“, както е
+        : '<button type="button" class="btn" data-fpkok="1"' + ok + ">" + (o.fixid ? "Промени" : o.log ? "Запиши" : "Добави") + "</button>" + (o.log && o.tray ? '<button type="button" class="btn ghost" data-fpkmore="1"' + ok + ">＋ Още</button>" : "")) + '<button type="button" class="btn ghost btnx" data-fpkx="1" aria-label="Отказ">' + ic("close") + '</button></div></div>'   // черновата 05.12 (Chris 22:22–22:24; Полина 04.12 „не ми дава всичко да се запише заедно“): „＋ Още“ → тавичката „Хранене“ — един час, „Запиши всичко“; една храна — „Запиши“, както е
       + '<div class="fpkm" role="status"></div></div>';
   }
   function fpkSync(P) { if (KU.on) return fpkSync_t250.apply(this, arguments);   // сметката на живо, сивото число, бутонът
@@ -8813,9 +8842,9 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (!host || !f || !host.parentNode) return null;
     if (FPK) fpkClose(true);
     o = o || {};
+    if (o.rec && !o.link) { var rspec = o.rec; o.link = { t: "Виж цялата рецепта ›", go: function () { recPgOpen(rspec); } }; }   // Т250б (v46; Chris 10:38–10:56): връзката — горе вдясно, като в „Моите“; страницата, „назад“ — пак в балона
     var m = fpkMode(o), P = { f: f, o: o, m: m, host: host, unit: m === "units" ? 0 : -1, amt: o.amt == null ? (m === "units" ? "1" : "") : String(o.amt), st: o.remember === false || m === "units" || m === "frac" ? "" : fpkSt0(f), s: null, fr: 1, tm: o.log ? o.tm || nowHM() : "", busy: false };
     var w = document.createElement("div"); w.innerHTML = fpkHtml(P); P.el = w.firstChild;
-    if (o.rec) P.el.insertAdjacentHTML("beforeend", '<p class="vprl fpkrec"><button type="button" class="dlink" data-vprec="' + esc(o.rec) + '">Цялата рецепта ›</button></p>');
     P.ov = o.over && o.over.isConnected ? o.over : null;   // Т199 Е3: над списъка (логът) — в body, по правилото на балона над списък (fpkPlace)
     if (P.ov) { P.el.classList.add("fpkov"); document.body.appendChild(P.el); fpkPlace(P); layCover(P.el, P.ov); popFit(P.el); P.y = barY(); P.rs = function () { fpkPlace(P); }; window.addEventListener("resize", P.rs); if (window.visualViewport) window.visualViewport.addEventListener("resize", P.rs); }   // целият балон — над лентата долу (страницата се вдига, както при „Изядох“)
     else { host.hidden = true; host.parentNode.insertBefore(P.el, host.nextSibling); }
@@ -9397,7 +9426,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var h = m && g1 > 0 ? '<p class="fitk"><b>' + kitKc(m.kc * g1 / base) + " ккал</b><span>на 1 " + un + " · " + kitG(Math.round(g1)) + " г " + gl + "</span></p>" : "";
     if (base > 0) h += '<p class="fits">ПОРЦИЯТА</p><table class="fitt">' + fitTr(["Цялото " + gl, kitG(Math.round(base)) + " г", { t: "", c: "fitd" }])
       + (pn > 0 ? fitTr(["Порции", String(pn), { t: "1 " + un + " = " + kitG(Math.round(g1)) + " г", c: "fitd" }]) : "") + "</table>";
-    if (m && base > 0) h += '<p class="fits">МАКРОСИТЕ</p><table class="fitt">' + fitTr([""].concat(MAC4.map(function (k) { return k[1]; })), true) + (g1 > 0 ? mac("1 " + un, g1) : "") + mac("100 г " + gl, 100) + "</table>";
+    if (m && base > 0) h += '<p class="fits">МАКРОСИТЕ</p><table class="fitt">' + fitTr([""].concat(MAC4.map(function (k) { return k[1]; })), true) + (g1 > 0 ? mac("1 " + un, g1) : "") + mac("100 г " + gl, 100) + "</table>" + (KU.on ? '<p class="fitpc">' + pctCell(m) + "</p>" : "");   // Т250б (v46; Chris 10:51): процентите — на всяка страница
     h += '<p class="fits">ПРОДУКТИТЕ · нето</p><table class="fitt">' + fitTr(["продукт", "състояние", "г"], true)
       + items.map(function (it) { return fitTr([esc(kitFN(it.id)), { t: esc(it.st || kitState(KIT.byId[it.id]) || ""), c: "fitd" }, kitGOk(it.g) ? kitG(kitGNum(it.g)) : "—"]); }).join("") + "</table>";
     return h + (d.note ? '<p class="fits">ПРИГОТВЯНЕ</p><p class="fitnote">' + esc(d.note) + "</p>" : "");   // начинът — както е написан (редовете — както са)
@@ -9790,6 +9819,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   }
   function fitSort_t250(S, a, Q) {   // колоната (↓ · ↑) — като книгата; пишеш — редът на търсенето (★ отпред); иначе — по вид, вътре азбучно
     if (S.sort === "mk") return mkSortA(S, a, function (r, k) { return fitMk(r) === k; });
+    if (S.sort === "n") return srchNameSort(S, a);   // Т250б (v47): по име
     if (S.sort) { var k = S.sort, d = S.dir; return a.sort(function (x, y) { return d * ((Number(x[k]) || 0) - (Number(y[k]) || 0)) || kitAlpha(x, y); }); }
     if (Q.w.length) {
       var R = {};
@@ -9888,7 +9918,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     return '<p class="fitk"><b>' + kitKc(r.kc) + " ккал</b><span>на 1 " + un + " · " + kitG(r.g1) + " г готово</span></p>"
       + '<p class="fits">ПОРЦИЯТА</p><table class="fitt">' + fitTr(["Цялото готово", kitG(Math.round(r.w)) + " г", { t: how, c: "fitd" }]) + fitTr(["Порции", String(r.pn), { t: "1 " + un + " = " + kitG(r.g1) + " г", c: "fitd" }]) + "</table>"
       + (wn ? '<p class="fitf">Готовото тегло — ' + how + ": " + wn + "</p>" : "")
-      + '<p class="fits">МАКРОСИТЕ</p><table class="fitt">' + fitTr([""].concat(MAC4.map(function (k) { return k[1]; })), true) + mac("1 " + un, 1 / r.pn) + (r.w > 0 ? mac("100 г готово", 100 / r.w) : "") + "</table>"
+      + '<p class="fits">МАКРОСИТЕ</p><table class="fitt">' + fitTr([""].concat(MAC4.map(function (k) { return k[1]; })), true) + mac("1 " + un, 1 / r.pn) + (r.w > 0 ? mac("100 г готово", 100 / r.w) : "") + "</table>" + (KU.on && r.m ? '<p class="fitpc">' + pctCell(r.m) + "</p>" : "")   // Т250б (v46)
       + '<p class="fits">ПРОДУКТИТЕ · нето</p><table class="fitt">' + fitTr(["продукт", "състояние", "г"], true)
       + r.items.map(function (it) { var f = KIT.byId[it.id]; return fitTr([esc(kitFN(it.id)), { t: esc(it.st || (f && f.bs) || ""), c: "fitd" }, kitG(it.g)]); }).join("") + "</table>"
       + (r.note ? '<p class="fitf">' + esc(r.note) + "</p>" : "")
@@ -10102,6 +10132,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   }
   function bgSort_t250(S, a, Q) {   // колоната (↓ · ↑); пишеш — редът на търсенето (★ отпред); иначе — по вид, вътре азбучно
     if (S.sort === "mk") return mkSortA(S, a, function (r, k) { return KIT.marks[r.id] === k; });
+    if (S.sort === "n") return srchNameSort(S, a);   // Т250б (v47): по име
     if (S.sort) { var k = S.sort, d = S.dir; return a.sort(function (x, y) { return d * ((Number(x[k]) || 0) - (Number(y[k]) || 0)) || kitAlpha(x, y); }); }
     if (Q.w.length) {
       var R = {};
@@ -10176,7 +10207,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       + '<p class="fits">ПОРЦИЯТА</p><table class="fitt">' + fitTr(["Цялото готово", kitG(Math.round(w)) + " г", { t: "изчислено", c: "fitd" }])
       + fitTr(["Порции", cnt(r.po), { t: "1 порция = " + kitG(r.po) + " г", c: "fitd" }]) + (u2 ? fitTr([u2[1], cnt(u2[2]), { t: "1 " + u2[0] + " = " + kitG(u2[2]) + " г", c: "fitd" }]) : "") + "</table>"
       + (fr ? '<p class="fitf">Готовото тегло — изчислено: ' + fr + "</p>" : "")
-      + '<p class="fits">МАКРОСИТЕ</p><table class="fitt">' + fitTr([""].concat(MAC4.map(function (m) { return m[1]; })), true) + mac("1 порция", r.po) + (u2 ? mac("1 " + u2[0], u2[2]) : "") + mac("100 г готово", 100) + "</table>"
+      + '<p class="fits">МАКРОСИТЕ</p><table class="fitt">' + fitTr([""].concat(MAC4.map(function (m) { return m[1]; })), true) + mac("1 порция", r.po) + (u2 ? mac("1 " + u2[0], u2[2]) : "") + mac("100 г готово", 100) + "</table>" + (KU.on ? '<p class="fitpc">' + pctCell(k) + "</p>" : "")   // Т250б (v46)
       + '<p class="fits">ПРОДУКТИТЕ · нето</p><table class="fitt">' + fitTr(["продукт", "състояние", "г"], true)
       + (x.it || []).map(function (i) { var fd = KIT.byId[i[0]]; return fitTr([esc(kitFN(i[0])), { t: esc(i[1] || (fd && fd.bs) || ""), c: "fitd" }, kitG(i[2])]); }).join("") + "</table>"
       + bgSteps(x);
@@ -11498,11 +11529,13 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   }
   function lgDdHtml_t250() {
     var D = LG.dd, s = LG.ds, items = lgItems(D.k), cat = D.k === "g" || D.k === "t";
+    if (D.q) { var ws = kitNorm(D.q).split(" ").filter(Boolean); items = items.filter(function (it) { var nm = kitNorm(it.nm || it.n); return ws.every(function (w) { return nm.indexOf(w) > -1; }); }); }   // Т250б (v47; Chris 11:10–11:17): отворената лента — търсачка в своята група
     if (s.sort === "mk") { if (cat) mkSortA(s, items, function (x, k) { return x.mk === k; }); }
+    else if (s.sort === "n") { var dn = s.dir < 0 ? 1 : -1; items.sort(function (x, y) { return (D.k === "o" ? x.g - y.g : 0) || dn * kitAlpha(x, y); }); }   // по име — ↓ А → Я · ↑ Я → А
     else if (s.sort) items.sort(function (x, y) { return (D.k === "o" ? x.g - y.g : 0) || s.dir * ((Number(x[s.sort]) || 0) - (Number(y[s.sort]) || 0)) || kitAlpha(x, y); });   // колоната — като в книгата (↓ · ↑ · без); Т223: старите — в своя режим
     D.items = items;
     return srchHead(cat ? { sort: s.sort, dir: s.dir } : s) + '<div class="sdr">' + items.map(function (it, i) { return (D.k === "o" && (!i || items[i - 1].g !== it.g) ? '<div class="kgh">' + esc(it.gl) + "</div>" : "") + kitRow(it, true); }).join("") + "</div>"   // Т223: заглавният ред на режима
-      + (items.length ? "" : '<p class="kempty">' + (D.k === "d" ? "Още нямаш ястия." : D.k === "r" ? "Още нямаш рецепти." : "Няма хранения в режима.") + "</p>");
+      + (items.length ? "" : D.q ? '<p class="kempty">Няма намерено.</p>' : '<p class="kempty">' + (D.k === "d" ? "Още нямаш ястия." : D.k === "r" ? "Още нямаш рецепти." : "Няма хранения в режима.") + "</p>");
   }
   // Т203 (Chris 12:03 „… искам да отваря 4 реда с ястия + реда за протеин и ккал и в двете менюта, да се качват автоматично до над ботом
   //   бара и да показват 4+ реда“): падащият на лента — заглавният ред (П · В · М · ккал) + поне 4 реда (по-малко — всичките); има ли място
@@ -11529,7 +11562,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (FPK && FPK.ov === D.el) fpkClose(true);
     var pc = D.el.closest("#p-hrana .card.panel"); if (pc) pc.classList.remove("sddo");
     if (D.el.parentNode) D.el.parentNode.removeChild(D.el);
-    D.bar.setAttribute("aria-expanded", "false");
+    if (D.btn && D.bar !== D.btn) { var fq = D.bar.contains(document.activeElement); if (D.bar.parentNode) D.bar.parentNode.removeChild(D.bar); D.btn.hidden = false; if (fq) try { D.btn.focus({ preventScroll: true }); } catch (x) {} }   // Т250б (v47): полето — обратно лентата (D.btn — само при ключа)
+    (D.btn || D.bar).setAttribute("aria-expanded", "false");
     window.removeEventListener("resize", lgDdPlace); if (window.visualViewport) window.visualViewport.removeEventListener("resize", lgDdPlace);
     layerDone(D.L);
     if (!keep && !EAT && !IPOP && !TP && !(FPK && FPK.ov)) popUnfit();   // Т203: удължената страница — до края си
@@ -11541,11 +11575,26 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     root.appendChild(el);
     var pc = root.closest("#p-hrana .card.panel"); if (pc) pc.classList.add("sddo");   // картата не реже падащия
     var D = LG.dd = { k: k, el: el, bar: bar };
+    if (KU.on) {   // Т250б (v47; Chris 11:10 „акордеона … след като го отвориш той самия да става сърч бар“): лентата → поле за търсене в своята група;
+      //   ▴ вдясно затваря (и изчиства); друга лента — също; клавиатурата — само при натискане в полето (kbBtn: полето и списъкът — над нея)
+      D.btn = bar; D.q = "";
+      var lbl = (bar.querySelector(".lbi + span") || bar).textContent.trim(), row = document.createElement("div");
+      row.className = "lbar lbs";
+      row.innerHTML = (bar.querySelector(".lbi") ? bar.querySelector(".lbi").outerHTML : "") + '<input type="search" class="lbq" autocomplete="off" enterkeyhint="search" aria-label="Търси в ' + esc(lbl) + '" placeholder="Търси в ' + esc(lbl) + " · " + lgItems(k).length + '">'
+        + '<button type="button" class="lbx" aria-label="Затвори ' + esc(lbl) + '">▴</button>';
+      bar.hidden = true; bar.parentNode.insertBefore(row, bar.nextSibling); D.bar = row;
+    }
     el.innerHTML = lgDdHtml(); bar.setAttribute("aria-expanded", "true");
     D.L = layerOpen({ k: "sdd", st: { sdd: 1 }, el: el, close: function () { if (LG.dd === D) lgDdClose(); } });   // Т181: един механизъм (Esc · „назад“ · дръпване)
     window.addEventListener("resize", lgDdPlace); if (window.visualViewport) window.visualViewport.addEventListener("resize", lgDdPlace);
     lgDdPlace(true);   // Т203: целият над лентата
   }
+  document.addEventListener("input", function (e) { if (!KU.on) return;   // Т250б (v47): лентата-търсачка — всяка буква филтрира своята група (само при ключа)
+    var t = e.target, D = LG.dd; if (!D || !t || !t.classList || !t.classList.contains("lbq") || t.parentNode !== D.bar) return;
+    D.q = t.value; if (FPK && FPK.ov === D.el) fpkClose(true);
+    D.el.innerHTML = lgDdHtml(); D.el.scrollTop = 0; lgDdPlace();
+  });
+  document.addEventListener("keydown", function (e) { if (!KU.on) return; var t = e.target; if (e.key === "Enter" && t && t.classList && t.classList.contains("lbq")) { e.preventDefault(); t.blur(); } });   // Т250б (v47): „Търси“ на клавиатурата — прибира я, списъкът остава
   function lgRecDesc(d) { var b = kitRecBase(d), pn = Number(d.pn) || 0; return pn > 0 && b > 0 ? "излиза " + pn + (pn === 1 ? " порция" : " порции") + " · 1 " + lgUnit(d) + " = " + kitG(Math.round(b / pn * 10) / 10) + " г" : kitDishFoods(d); }   // грамовете — като в мярката на балона
   function lgPick(v) { if (KU.on) return lgPick_t250.apply(this, arguments);   // ред от падащия на лента → балонът за добавяне над него (т. 15, 17, 18, 20)
     var D = LG.dd; if (!D) return;
@@ -11588,7 +11637,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       if (fitSrc(d)) o.mark = fitMkHtml();   // Т234 т. 9 (DEC-0141; Chris 28.11 09:47): без тенджерата   // Т233 (Chris 27.11 22:3x)   // Т229: знакът на Fit — и до името в балона
     } else if (D.k === "d") {   // ястието — само дроб (т. 18)
       o.frac = true; o.what = "ястие"; o.base = { kc: d.m.kc, p: d.m.p, c: d.m.c, f: d.m.f }; o.desc = kitDishFoods(d) || "";
-      o.link = { t: "Виж в кухнята ›", go: function () { lgKitGo(d); } };
+      o.link = { t: "Виж цялото ястие ›", go: function () { kitVpOpen(d.id); } };   // Т250б (v46; Chris 10:48 „цялото ястие към страница защото там са метаданните на всички храни“): страницата „Ястие“, не кухнята
     } else {   // храненето от режима — само дроб (т. 18); числата — от картата (Т56)
       o.frac = true; o.what = "хранене"; o.base = d.num ? { kc: d.num.k, p: d.num.p, c: d.num.c, f: d.num.f } : null; o.desc = d.foods || "";
       o.link = { t: "Виж целия режим ›", go: function () { regPgOpen(d.gk || null); } };   // Т234 (Chris 28.11 07:43–08:41) (т. 3): страницата „Режимът“ (беше кухнята, Т223); старият — неговият режим
@@ -11678,7 +11727,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     return '<div class="fpk lay lgtrk" role="group" aria-label="Хранене"><div class="fpkh"><b class="fpkn">Хранене</b><input type="text" class="fpkt tpin lgtrt" readonly inputmode="none" autocomplete="off" value="' + esc(LG.ttm) + '" aria-label="Час на храненето" aria-haspopup="dialog" aria-expanded="false"></div>'   // Chris 22:53: без „Като ядене ›“ — логът е бърз; яденето се сглобява в кухнята   // черновата 05.12 (Chris 22:40–22:42): часът в храненето — натискаем (нашият часовник); „Като ядене ›“ — отиваш, записваш, връщаш се в лога
       + '<div class="lgtrl">' + T.map(function (x, i) { return '<div class="lgtrr"><button type="button" class="lgtre" data-tre="' + i + '" aria-label="Смени количеството: ' + esc(x.r.f.n) + '"><span class="lgtrn">' + esc(x.r.f.n) + '</span><span class="lgtra">' + esc(lgTrAmt(x.r)) + '</span></button><button type="button" class="lgtrx" data-trx="' + i + '" aria-label="Махни: ' + esc(x.r.f.n) + '">✕</button></div>'; }).join("") + "</div>"   // Chris 22:32: „или да махаш дадена храна с Х или да кликваш сменяш грамажа“
       + sum
-      + '<div class="fpkb"><div class="fpkbb"><button type="button" class="btn" data-trsave="1"' + (LG.tbusy ? " disabled" : "") + ">Запиши (" + T.length + ')</button><button type="button" class="btn ghost" data-trno="1">Откажи</button></div></div>'
+      + '<div class="fpkb"><div class="fpkbb"><button type="button" class="btn" data-trsave="1"' + (LG.tbusy ? " disabled" : "") + ">Запиши (" + T.length + ')</button><button type="button" class="btn ghost btnx" data-trno="1" aria-label="Откажи храненето">' + ic("close") + '</button></div></div>'
       + (LG.terr ? '<div class="fpkm">Неуспешно. Опитай пак.</div>' : "") + "</div>";
   }
   document.addEventListener("change", function (e) { if (!KU.on) return;   // Т250: само при ключа (своят акаунт на Chris)
@@ -11748,6 +11797,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       if ((v = b.getAttribute("data-ltab")) && b.closest("#p-hrana")) { lgTab(v); return; }
       if (b.disabled || !b.closest("#p-hrana .lgbars")) return;
       if ((v = b.getAttribute("data-lbar"))) { lgDdOpen(v); return; }
+      if (KU.on && b.classList.contains("lbx")) { lgDdClose(); return; }   // Т250б (v47): ▴ — затваря лентата-търсачка
       if (!LG.dd || !LG.dd.el.contains(b)) return;
       if ((v = b.getAttribute("data-ks"))) {   // ↓ / ↑ / без — като в книгата (заключено: само стрелката до буквата)
         var s = LG.ds; if (KU.on && v === "mk") { if (s.sort !== "mk") { s.sort = "mk"; s.dir = 1; } else if (s.dir < 3) s.dir++; else { s.sort = ""; s.dir = 0; } }   // Т250: знакът
