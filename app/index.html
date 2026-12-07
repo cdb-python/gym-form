@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.115.0">
+<meta name="version" content="v1.115.1">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -7760,7 +7760,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (IPOP.pop.contains(e.target)) {
       var g = e.target.closest("[data-go]");   // линк в балона → затваря и отива
       if (g && /^vpage:/.test(g.getAttribute("data-go"))) { e.preventDefault(); e.stopPropagation(); var vgk = g.getAttribute("data-go").slice(6), vgt = vpTop(); if (vgt && vgt.key === vgk) { infoClose(true); vpScrollTo(vgt.el.querySelector(".vpb"), 0); return; } vpOpen(vgk); return; }   // Т239: страницата вече е отдолу (балонът е от нея — „Какво е Victus ›“ в „Твоят път“) → балонът се затваря и страницата отива най-горе   // Т234 (Chris 28.11 07:43–08:41) (т. 8): балонът остава под страницата, „назад“ — обратно в него (беше Т181: страницата взимаше записа му)   // Т143
-      if (g && /^kak(:|$)/.test(g.getAttribute("data-go"))) { e.preventDefault(); e.stopPropagation(); kakOpen(g.getAttribute("data-go").slice(4)); return; }   // Т251: „Как се работи ›“ — страницата на главата над балона; „назад“ — обратно в него (както vpage:, Т234 т. 8)
+      if (g && /^kak(:|$)/.test(g.getAttribute("data-go"))) { e.preventDefault(); e.stopPropagation(); kakOpen(g.getAttribute("data-go").slice(4)); return; }   // Т251: „Как се работи ›“ — страницата (Т251в: най-горе) над балона; „назад“ — обратно в него (както vpage:, Т234 т. 8)
       if (g) { e.preventDefault(); e.stopPropagation(); var spec = g.getAttribute("data-go"); infoClose(); go(spec); }
       return;
     }
@@ -7909,10 +7909,9 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (key === "kd_srch") { var S = btn && btn.closest ? srchOf(btn) : null; if (S && S.so && S.so.rcl) return "gotovo"; }
     return KAKR_INFO[key];
   }
-  function kakOpen(ch) {   // най-горе или на главата — наведнъж; страницата вече е горе — само превърта
+  function kakOpen(ch) {   // Т251в (Chris 07.12 07:30 „…направи го дефолт горе винаги за да се види съдържанието и заглавието“): всеки вход — НАЙ-ГОРЕ (беше Т251: до главата)
     var t = vpTop(); if (!t || t.key !== "kak") { vpOpen("kak", false); t = vpTop(); } if (!t || t.key !== "kak") return;
-    var vb = t.el.querySelector(".vpb"), el = KAKR_CH.indexOf(ch) > -1 ? t.el.querySelector("#kakr-" + ch) : null;
-    vb.scrollTop = el ? Math.max(0, Math.min(vb.scrollHeight - vb.clientHeight, vb.scrollTop + el.getBoundingClientRect().top - vb.getBoundingClientRect().top - 8)) : 0;
+    t.el.querySelector(".vpb").scrollTop = 0;   // ch (kak:<глава> във връзките и data-go) — остава в адреса на връзката, страницата не мести; до главите водят чиповете (vpClick)
   }
 
   // ════════ Т97: ТЕКСТОВИТЕ ПОЛЕТА РАСТАТ С ТЕКСТА ════════
