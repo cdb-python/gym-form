@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.115.1">
+<meta name="version" content="v1.115.2">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -687,6 +687,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .lfmark::before, .lfmark::after { content: ""; flex: 1 1 0; min-width: 12px; border-top: 1px dashed currentColor; }
   .lfmark > span { flex: none; white-space: nowrap; }
   .card.panel.archbox > .body > .acc > .card { border-left-width: 3px; margin: 0 0 10px; }
+  .card.panel.archbox > .body > .acc > .card[data-key^="anx_"] > .body { margin: 8px -16px 0; }   /* Т256: старият анализ — цял, на ширината на реда (до ивицата), като текущия */
   .card.panel.archbox.ro { opacity: 0.55; }
   .card.panel.archbox.ro > .ch { cursor: not-allowed; }
   .card.panel.archbox .acc .body :disabled { cursor: not-allowed; }
@@ -4115,7 +4116,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     A.cards.forEach(function (r) { track("an_" + r.sort, "hrana", (r.title || "") + "\n" + (r.body || "")); });
     labDates().forEach(function (g) { track("lab_" + g.day, "danni", JSON.stringify(g.rows.map(function (r) { return [r.marker, r.value, r.value_text, r.unit, r.ref_text, r.flag]; }))); });
     track("new_victus", "", "1"); track("new_path", "", "1");   // Т144д: новите надписи (без раздел — без вълната на раздела)
-    SEEN_P.forEach(function (k) { track("seen_p_" + k, "", "1"); });   // Т147: панелите, балоните, страниците, „Кухня“, архивните карти —
+    SEEN_P.forEach(function (k) { track("seen_p_" + k, "", "1"); }); if (AN_K) track(spKey("analysis"), "", "1");   // Т147: панелите, балоните, страниците, „Кухня“, архивните карти — (Т256: и панелът на новия анализ)
     Object.keys(INFO).forEach(function (k) { track("seen_i_" + k, "", "1"); });   //   без раздел: не светят при клиента, само се записват
     track("seen_vpage_victus", "", "1"); track("seen_vpage_path", "", "1"); track("seen_tab_kuhnya", "", "1");
     track("seen_vpage_kak", "", "1");   // Т251 (Chris 22:2x „Да, искам да виждам“): „Как се работи“ — както „Твоят път“ (без раздел — без вълна)
@@ -4157,7 +4158,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var add = false;
     Object.keys(NEWC).forEach(function (k) { var s = SEEN_DB[k]; if (s && s.h === NEWC[k] && SEENC[k] !== NEWC[k]) { SEENC[k] = NEWC[k]; add = true; } });
     if (add && !seenOff()) lsSet(SEENC_KEY, JSON.stringify(SEENC));
-    if (up && lsGet("app_seen_analysis_" + KEY_ID)) anaUp(true);   // Т93б
+    if (up && lsGet("app_seen_analysis_" + KEY_ID + AN_K)) anaUp(true);   // Т93б; Т256 — на този анализ
     if (up && seenDbOk()) seenSendAll(Object.keys(NEWC).filter(function (k) { return SEENC[k] === NEWC[k] && !(SEEN_DB[k] && SEEN_DB[k].h === NEWC[k]); }).map(function (k) { return { k: k, h: NEWC[k] }; }), true);
   }
   // ── Т186 (Chris 20.11 14:59–15:09, DEC-0065): „видяно“ = ПОСЛЕДНОТО посещение, не първото на версията. Всяка проследявана карта /
@@ -4172,9 +4173,10 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function svNote(key) {   // видяно в това посещение
     if (!key || SV[key] || !seenDbOk()) return;
     var fp = svFp(key); if (fp) SV[key] = { h: fp, t: Date.now(), tab: current };
-    if (key === "seen_p_analysis") svNote("analysis");   // Т93б: анализът — и неговият ключ
+    if (key === "seen_p_analysis" + AN_K) svNote("analysis" + AN_K);   // Т93б: анализът — и неговият ключ (Т256: на този анализ)
   }
-  function svKey(el) { var k = el && el.getAttribute && el.getAttribute("data-key"); return k ? (el.classList.contains("panel") ? "seen_p_" + k : k) : ""; }
+  function spKey(k) { return "seen_p_" + (k === "analysis" ? k + AN_K : k); }   // Т256: панелът „Анализ“ — видяното на ТОЗИ анализ
+  function svKey(el) { var k = el && el.getAttribute && el.getAttribute("data-key"); return k ? (el.classList.contains("panel") ? spKey(k) : k) : ""; }
   function svScan() {   // отвореното на екрана сега
     if (!seenDbOk() || !current || !P[current]) return;
     Array.prototype.forEach.call(P[current].querySelectorAll(".card[data-key], details[data-key]"), function (el) {
@@ -4232,7 +4234,12 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (!keys && IN.upd) l.push(IN.upd);
     return maxAt(l);
   }
-  function foodWroteAt() { return maxAt((F.entries || []).filter(function (e) { return e.kind !== "coach"; }).map(function (e) { return e.created_at; })); }
+  // Т256 (1) (Chris 07.12 18:50–18:58): записите, вкарани от НАС (AI през ai_food_log_put — храна, която човекът е казал в чата), не местят
+  //   „писа“ в „Лог“ и в „История на храненето“. Базата ги различава в журнала (fn ai_food_log_put · tbl food_log · row_id = id на записа);
+  //   треньорът го чете (coach_journal — само is_coach) веднъж при отваряне, заедно с човека. AIW — id-тата на тези записи.
+  var AIW = {};
+  function aiwRead(res) { (res && !res.error && Array.isArray(res.data) ? res.data : []).forEach(function (j) { if (j && j.fn === "ai_food_log_put" && j.tbl === "food_log" && j.row_id) AIW[String(j.row_id)] = 1; }); }
+  function foodWroteAt() { return maxAt((F.entries || []).filter(function (e) { return e.kind !== "coach" && !(e.id && AIW[String(e.id)]); }).map(function (e) { return e.created_at; })); }
   function measWroteAt() { return maxAt(D.log.filter(function (e) { return e.kind !== "coach" && !e.deleted_at && hasMeas(e); }).map(function (e) { return e.created_at; })); }
   function upWroteAt() { return maxAt((LABS.uploads || []).map(function (u) { return u.uploaded_at; })); }
   function pWrote(key) {
@@ -4251,7 +4258,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (tab === "kuhnya") { markSeen("seen_tab_kuhnya"); svNote("seen_tab_kuhnya"); }   // Т186: и в това посещение
     Array.prototype.forEach.call(P[tab].querySelectorAll(".card.panel.open[data-key]"), function (c) {
       for (var a = c.parentElement; a && a !== P[tab]; a = a.parentElement) if ((a.tagName === "DETAILS" || (a.classList && a.classList.contains("card"))) && !isOpen(a)) return;
-      markSeen("seen_p_" + c.getAttribute("data-key"));
+      markSeen(spKey(c.getAttribute("data-key")));   // Т256
     });
   }
   // Т71 (Chris 10.11 14:19 „аз само мога да разглеждам и да чатя от мое име нищо друго“): треньорът (COACH) и изгледът като клиент
@@ -4259,13 +4266,14 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   //   клиент (пише и вижда) — за него „видяно“ работи както при клиента. Неговите coach_seen_* (coachMarkTab) не са тук.
   function seenOff() { return COACH || VIEW_AS; }
   var ANA_SEEN = false;   // Т82: отворен в това посещение (и в изгледа като клиента / при треньора, където не се пише)
-  function seenAnalysis() { ANA_SEEN = true; if (!seenOff()) { lsSet("app_seen_analysis_" + KEY_ID, "1"); anaUp(false); svNote("analysis"); } }   // Т186
+  function seenAnalysis() { ANA_SEEN = true; if (!seenOff()) { lsSet("app_seen_analysis_" + KEY_ID + AN_K, "1"); anaUp(false); svNote("analysis" + AN_K); } }   // Т186; Т256 — ключовете на този анализ
   // Т93б: „видял анализа“ на клиента — и в базата (ключ analysis), за да го вижда треньорът; паметта на телефона отпреди → веднъж, approx
-  function anaUp(approx) { if (seenDbOk() && !SEEN_DB.analysis) seenSendAll([{ k: "analysis", h: "1" }], approx); }
+  function anaUp(approx) { var k = "analysis" + AN_K; if (seenDbOk() && !SEEN_DB[k]) seenSendAll([{ k: k, h: "1" }], approx); }   // Т256: ключът на този анализ
   function anaRowOn() {
     if (!A.cards.length) return false;
-    if (seenOff()) return !SEEN_DB.analysis && !Object.keys(SEEN_DB).some(function (k) { return /^an_/.test(k); });   // ?c= / VIEW_AS: видяното от клиента (базата)
-    return !ANA_SEEN && !lsGet("app_seen_analysis_" + KEY_ID);
+    if (seenOff()) return AN_K ? !SEEN_DB["analysis" + AN_K] && !A.cards.some(function (r) { var x = SEEN_DB["an_" + r.sort]; return !!x && x.h === h32((r.title || "") + "\n" + (r.body || "")); })   // Т256: новият анализ — неговият ключ или негова видяна карта
+      : !SEEN_DB.analysis && !Object.keys(SEEN_DB).some(function (k) { return /^an_/.test(k); });   // ?c= / VIEW_AS: видяното от клиента (базата)
+    return !ANA_SEEN && !lsGet("app_seen_analysis_" + KEY_ID + AN_K);
   }
   function markSeen(key) {
     if (seenOff() || !key || !isNewItem(key)) return;
@@ -4601,7 +4609,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       + '<div class="body">' + plainBody(r.body) + (extraBody || "") + "</div></div>";
   }
   function panelHtml(key, ico, title, sub, inner, open, chip, info) {
-    var sl = seenLine("seen_p_" + key, pWrote(key));   // Т147: при треньора — кога клиентът е отворил панела (и „писа“)
+    var sl = seenLine(spKey(key), pWrote(key));   // Т147: при треньора — кога клиентът е отворил панела (и „писа“); Т256: анализът — по анализ
     return '<div class="card panel' + (open ? " open" : "") + (sl ? " hasr" : "") + '" data-key="' + key + '">'
       + '<div class="ch">' + (sl ? '<span class="seenrow">' + sl + "</span>" : "") + '<span class="ico">' + ic(ico) + '</span><span class="ttl">' + esc(title) + (info ? infoBtn(info) : "") + (sub ? '<span class="sub">' + esc(sub) + "</span>" : "") + "</span>" + (chip || "") + "</div>"
       + '<div class="body">' + inner + "</div></div>";
@@ -4696,7 +4704,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (!rows.length) return "";
     var html = '<div class="now"><h3>Ново за теб' + infoBtn("now") + (pushAllowed() ? pushBellHtml() : PUSH_RO ? pushRoHtml() : "") + "</h3>";   // Т245 (DEC-0205): „Твоят път ›“ — махнат; вратата е надписът в шапката (#tagBtn)   // Т144   // Т85: камбанката; Т93 огледало: ⓘ и при треньора, камбанката — за преглед
     rows.forEach(function (r) {
-      var nk = COACH && /^(qa|plan_updated|analysis)$/.test(r[0]) ? (r[0] === "analysis" ? "analysis" : String(r[2]).split(":").slice(1).join(":")) : "", nsl = nk ? seenLine(nk) : "";   // Т147: видяно ли е мястото, към което води
+      var nk = COACH && /^(qa|plan_updated|analysis)$/.test(r[0]) ? (r[0] === "analysis" ? "analysis" + AN_K : String(r[2]).split(":").slice(1).join(":")) : "", nsl = nk ? seenLine(nk) : "";   // Т147: видяно ли е мястото, към което води
       html += '<a data-go="' + esc(r[2]) + '"' + (r[3] ? ' id="' + r[3] + '"' : "") + (nsl ? ' class="hasr"' : "") + (NOWK[r[0]] ? ' data-nk="' + esc(r[0] + "|" + r[1]) + '"' : "") + ">" + (nsl ? '<span class="seenrow">' + nsl + "</span>" : "") + '<span class="i">' + ic(r[0]) + '</span><span class="x">' + (r[4] || esc(r[1])) + "</span></a>";
     });   // Т135: r[4] — готов HTML (разликата в цвят)
     return html + "</div>";
@@ -5611,29 +5619,49 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   //   В двете истории (храненето, мерките) на границата — разделител „Ново начало · ДД.ММ“ (Chris 19.11 10:07 — одобрен); нищо не се крие, старото се пипа както досега.
   //   Анализът: има ли карти от log_from нататък — те са текущите, а по-старите отиват в „Архив“ в „Храна“ (сгъваем, като архива на Таблото,
   //   всяка със своята дата); няма ли — старият остава на мястото си (още е актуалният). Без log_from — всичко както досега. Огледалото — същото.
-  var AN_OLD = [], AN_NEW = false;
+  // ── Т256 (Chris 07.12.2026 18:50–18:58 „а, а“ · „а, действай!“; за всички, и огледалото): анализът — ПО АНАЛИЗ.
+  //   Видяното: първият анализ на човека пази старите ключове (analysis · seen_p_analysis · паметта app_seen_analysis_<код>); всеки следващ
+  //   (новото начало) — свой суфикс AN_K = _ГГГГММДД (денят на първата му карта): analysis_ГГГГММДД · seen_p_analysis_ГГГГММДД ·
+  //   app_seen_analysis_<код>_ГГГГММДД → новият светва в „Ново за теб“, при треньора е „не е видяно“; видяното на стария остава за стария.
+  //   Картите (an_<sort>) — както досега (отпечатъкът им е по съдържанието). „Архив“ в „Храна“ — всеки стар анализ ЦЯЛ: един ред „Анализ от
+  //   ДД.ММ“, отворен — същата страница като текущия (къщата, петте части, огледът, „Твоят план“), само за четене (hArchAn). Старите редове
+  //   се делят на анализи по реда на създаването: повтори ли се sort — почва следващият анализ (поправката е на място, не нов ред — 0007).
+  var AN_OLD = [], AN_NEW = false, AN_K = "";   // AN_OLD — старите анализи, най-новият първи: [{ an: { cards, ogl }, day, k }]
   function lfOn() { return !!(F && F.from); }
   function anDay(r) { return r && r.created_at ? sofiaDay(r.created_at) : ""; }
+  function anFirst(rows) { return rows.map(anDay).filter(Boolean).sort()[0] || ""; }
+  function anSfx(rows) { var d = anFirst(rows); return d ? "_" + d.replace(/-/g, "") : ""; }
+  function anGroups(rows) {
+    var gs = [], cur = null;
+    rows.map(function (r, i) { return { r: r, i: i, t: tsNum(r.created_at) }; }).sort(function (a, b) { return a.t - b.t || a.i - b.i; }).forEach(function (x) {
+      var k = String(x.r.sort);
+      if (!cur || cur.has[k]) { cur = { rows: [], has: {} }; gs.push(cur); }
+      cur.has[k] = 1; cur.rows.push(x.r);
+    });
+    return gs.map(function (g) { return g.rows; });
+  }
   function anSplitLf(rows) {
-    rows = rows || []; AN_OLD = []; AN_NEW = false;
+    rows = rows || []; AN_OLD = []; AN_NEW = false; AN_K = "";
     if (!lfOn()) return anSplit(rows);
-    var nw = rows.filter(function (r) { var d = anDay(r); return !!d && d >= F.from; });
-    if (!nw.length) return anSplit(rows);   // няма нов анализ → старият е актуалният
-    AN_NEW = true;
-    AN_OLD = anSplit(rows.filter(function (r) { return nw.indexOf(r) < 0; })).cards;
+    var nw = rows.filter(function (r) { var d = anDay(r); return !!d && d >= F.from; }), old;
+    if (nw.length) { AN_NEW = true; old = anGroups(rows.filter(function (r) { return nw.indexOf(r) < 0; })); }
+    else { old = anGroups(rows); if (old.length < 2) return anSplit(rows); nw = old.pop(); }   // няма нов анализ → последният стар е актуалният (както досега)
+    AN_OLD = old.map(function (g, i) { var k = i ? anSfx(g) : ""; SEEN_FIXH["analysis" + k] = "1"; return { an: anSplit(g), day: anFirst(g), k: k }; })
+      .filter(function (x) { return x.an.cards.length; }).reverse();
+    if (old.length) { AN_K = anSfx(nw); SEEN_FIXH["analysis" + AN_K] = "1"; }
     return anSplit(nw);
   }
   function lfLabel() { var d = String(F.from); return "Ново начало · " + d.slice(8, 10) + "." + d.slice(5, 7); }   // текстът — одобрен (Chris 19.11 10:07)
   function lfFrom() { return lfOn() ? String(F.from) : ""; }   // Т180, кръг 2: за местата със свое F (measCmp)
   function lfMark() { return '<div class="lfmark" role="separator" aria-label="' + esc(lfLabel()) + '"><span>' + esc(lfLabel()) + "</span></div>"; }
-  function hArchCard(r) {   // заменена карта на анализа — затворена, със своята дата (като картите в архива на Таблото)
-    var d = anDay(r);
-    return '<div class="card' + (d ? " hasr" : "") + '" data-key="anx_' + esc(r.sort) + '">' + (d ? '<div class="seenrow"><span class="cdate">' + esc(fmtDate(d)) + "</span></div>" : "")
-      + '<div class="ch"><span>' + esc(r.title || "Виж") + "</span></div>" + '<div class="body">' + plainBody(r.body) + "</div></div>";
+  function hArchAn(g, i) {   // Т256: старият анализ — ЦЯЛ: един ред „Анализ от ДД.ММ“ (затворен); отворен — същата страница като текущия, само за четене
+    var id = (g.day || String(i)).replace(/-/g, ""), sl = seenLine("analysis" + g.k);   // при треньора — видяното на ТОЗИ анализ
+    return '<div class="card' + (sl ? " hasr" : "") + '" data-key="anx_' + esc(id) + '">' + (sl ? '<div class="seenrow">' + sl + "</div>" : "")
+      + '<div class="ch"><span>' + esc(g.day ? "Анализ от " + fmtDate(g.day).slice(0, 5) : "Анализ") + "</span></div>" + '<div class="body">' + analysisHtml(g.an, "anx_" + id + "_") + "</div></div>";
   }
-  function hArchHtml() {   // „Архив“ в „Храна“ — засега само замененият анализ; празен → няма го (и в огледалото)
+  function hArchHtml() {   // „Архив“ в „Храна“ — засега само заменените анализи; празен → няма го (и в огледалото)
     var n = AN_OLD.length; if (!n) return "";
-    return panelHtml("h_arch", "history", "Архив", n + (n === 1 ? " карта" : " карти"), '<div class="acc">' + AN_OLD.map(hArchCard).join("") + "</div>", false)
+    return panelHtml("h_arch", "history", "Архив", n + (n === 1 ? " анализ" : " анализа"), '<div class="acc">' + AN_OLD.map(hArchAn).join("") + "</div>", false)
       .replace('<div class="card panel', '<div class="card panel archbox');
   }
   function anSplit(rows) {
@@ -5642,43 +5670,46 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   }
   function anPart(t) { var k = Object.keys(AN_RX).filter(function (x) { return AN_RX[x].test(String(t || "")); })[0]; return k ? AN_PARTS.filter(function (p) { return p.k === k; })[0] : null; }
   function anH2(t) { t = String(t || "Виж"); var m = /[—–]\s*(.+)$/.exec(t), s = (m ? m[1] : t).trim(); return s.charAt(0).toUpperCase() + s.slice(1); }
-  function anCard(r, cls, head, body) {
-    var key = "an_" + r.sort, sl = seenLine(key);   // Т84б: видяното — горе вдясно, в свой ред
+  function anCard(r, cls, head, body, ro) {   // Т256: ro — представката на архивен анализ (anx_<ден>_): свой ключ, без видяното по карти
+    var key = (ro || "an_") + r.sort, sl = ro ? "" : seenLine(key);   // Т84б: видяното — горе вдясно, в свой ред
     return '<div class="card open anp ' + cls + (sl ? " hasr" : "") + '" data-key="' + esc(key) + '"><div class="ch">' + (sl ? '<span class="seenrow">' + sl + "</span>" : "") + head + "</div>"
       + '<div class="body">' + body + "</div></div>";
   }
-  function anPartHtml(r, p) {
+  function anPartHtml(r, p, ro) {
     return anCard(r, p.k, '<span class="ic" aria-hidden="true">' + p.ic + '</span><div class="tt"><b>' + esc(p.b) + "</b><h2>" + esc(anH2(r.title)) + "</h2></div>",
-      '<p class="why">' + p.why + "</p>" + plainBody(r.body));
+      '<p class="why">' + p.why + "</p>" + plainBody(r.body), ro);
   }
-  function anVerdictHtml(r) {
-    var o = A.ogl, rows = o ? o.rows : [], end = "";
+  function anVerdictHtml(r, o, ro) {   // Т256: o — огледът на този анализ (A.ogl или архивният)
+    var rows = o ? o.rows : [], end = "";
     if (rows.length) {   // поправя се отдолу нагоре: най-долната слаба част, иначе най-долната средна; na — като ok
       var w = rows.filter(function (x) { return x.s === "weak"; })[0] || rows.filter(function (x) { return x.s === "mid"; })[0];
       end = '<p class="end">' + (w ? "Поправя се отдолу нагоре — първо " + w.p.acc + "." : "Къщата стои — пази основите.") + "</p>";
     }
     return anCard(r, "anv", '<span class="stamp">Огледът</span><h2>' + esc(o && o.t ? o.t : String(r.title || "Виж")) + "</h2>",
       (rows.length ? '<div class="rows">' + rows.map(function (x) { return '<div class="row"><span class="dot ' + x.s + '"></span>' + esc(x.p.nm + (x.t ? " — " + x.t : "")) + "</div>"; }).join("") + "</div>" : "")
-      + plainBody(r.body) + end);
+      + plainBody(r.body) + end, ro);
   }
-  function analysisHtml() {
+  function analysisHtml(X, ro) {   // Т256: X — анализът ({ cards, ogl }; без него — текущият A); ro — архивът (anx_<ден>_): само за четене, без видяното
+    X = X || A;
     var parts = [], rest = [], plan = [], ix = {};
     AN_PARTS.forEach(function (p, i) { ix[p.k] = i; });
-    A.cards.forEach(function (r, i) { var p = anPart(r.title); if (AN_PLAN.test(String(r.title || ""))) plan.push({ r: r, i: i }); else if (p) parts.push({ r: r, p: p, i: i }); else rest.push({ r: r, i: i }); });
+    X.cards.forEach(function (r, i) { var p = anPart(r.title); if (AN_PLAN.test(String(r.title || ""))) plan.push({ r: r, i: i }); else if (p) parts.push({ r: r, p: p, i: i }); else rest.push({ r: r, i: i }); });
     function sn(x) { var n = +x.r.sort; return isFinite(n) ? n : 0; }
     parts.sort(function (a, b) { return ix[a.p.k] - ix[b.p.k] || sn(a) - sn(b) || a.i - b.i; });
     rest.sort(function (a, b) { return sn(a) - sn(b) || a.i - b.i; });
     plan.sort(function (a, b) { return sn(a) - sn(b) || a.i - b.i; });
     var ver = rest.length ? rest.pop() : null, p0 = parts.length ? Math.min.apply(null, parts.map(sn)) : Infinity;
-    function other(x) { return anCard(x.r, "ano", '<div class="tt"><h2>' + esc(String(x.r.title || "Виж")) + "</h2></div>", plainBody(x.r.body)); }   // друга карта извън пирамидата (досега няма такива)
-    var hsl = seenLine("analysis");   // Т147: при треньора — кога клиентът е отворил анализа (Т93б)
-    var html = '<div class="an"><div class="anh">' + (hsl ? '<span class="seenrow">' + hsl + "</span>" : "") + AN_HERO + "</div>"
+    function other(x) { return anCard(x.r, "ano", '<div class="tt"><h2>' + esc(String(x.r.title || "Виж")) + "</h2></div>", plainBody(x.r.body), ro); }   // друга карта извън пирамидата (досега няма такива)
+    var hsl = ro ? "" : seenLine("analysis" + AN_K);   // Т147: при треньора — кога клиентът е отворил анализа (Т93б); Т256 — този анализ (архивът — на реда си)
+    var hero = ro ? AN_HERO.replace(/an-(hT|brick)/g, function (m) { return m + "-" + ro.slice(4, -1); }) : AN_HERO;   // Т256: архивът — свои id в картината
+    var html = '<div class="an"><div class="anh">' + (hsl ? '<span class="seenrow">' + hsl + "</span>" : "") + hero + "</div>"
       + rest.filter(function (x) { return sn(x) < p0; }).map(other).join("")
-      + parts.map(function (x) { return anPartHtml(x.r, x.p); }).join("")
+      + parts.map(function (x) { return anPartHtml(x.r, x.p, ro); }).join("")
       + rest.filter(function (x) { return sn(x) >= p0; }).map(other).join("")
-      + (ver ? anVerdictHtml(ver.r) : "")
+      + (ver ? anVerdictHtml(ver.r, X.ogl, ro) : "")
       + plan.map(other).join("");   // DEC-0195: „Твоят план“ — последна, след огледа; видът — като другите карти извън къщата
-    return cleanAnalysis(html + "</div>");
+    html = cleanAnalysis(html + "</div>");
+    return ro ? html.replace(/<button type="button" class="anprint">[^<]*<\/button>/g, "") : html;   // Т256: архивът — без „Принтирай“ (печатът е на текущия)
   }
   // Т32: картите са писани за старата страница log-analysis (базата не се пипа). Тук, само при показване:
   //  · „Път 2“ — махат се бутонът/линкът към офертата: <a>/<button> с текст „Път 2…“ или <a> с href към офертата/формата/интейка
@@ -13896,7 +13927,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   }
   function seenOnOpen(n) {
     qaReadSoon();   // Т146: карта с въпросник отворена (и пътят до нея) → отговорите — видени при треньора
-    if (!seenOff() && n && n.getAttribute) { var k7 = n.getAttribute("data-key") || ""; if (n.classList.contains("panel")) markSeen("seen_p_" + k7); else if (/^arch_\d+$/.test(k7)) markSeen(k7); }   // Т147: клиентът — панел / архивна карта
+    if (!seenOff() && n && n.getAttribute) { var k7 = n.getAttribute("data-key") || ""; if (n.classList.contains("panel")) markSeen(spKey(k7)); else if (/^arch_\d+$/.test(k7)) markSeen(k7); }   // Т147: клиентът — панел / архивна карта
     shOpened(n);   // Т77/Т79/Т81: натиснато — бутонът спира; видяното (и при клиента) се записва при напускане на раздела
     if (n && n.getAttribute && n.getAttribute("data-key") === "kd_reg") setTimeout(function () { var v = n.querySelector(":scope > .body > .vreg"); if (v) markOpenSeen(v); }, 60);   // Т223: „Режим“ отворен — режимът е видян (както в страницата „Режимът“)
     svNote(svKey(n));   // Т186: натиснато (отворено) — видяно в това посещение
@@ -14233,8 +14264,9 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       var s = r && r.data && r.data.session;
       if (!s) { coachGate("Тази страница е за треньора. Влез с акаунта си."); return; }
       return Promise.all([safe(sb.rpc("coach_get_client", { p_client_id: COACH_CID })),
-        safe(sb.rpc("coach_get_cmp_fields", { p_client_id: COACH_CID }))]).then(function (rr) {   // Т159: изборът на човека — само за четене
-        var res = rr[0]; cmpLoad(rr[1]);
+        safe(sb.rpc("coach_get_cmp_fields", { p_client_id: COACH_CID })),   // Т159: изборът на човека — само за четене
+        safe(sb.rpc("coach_journal", { p_client: COACH_CID, p_days: 365 }))]).then(function (rr) {   // Т256 (1): записите в лога от нас — не са „писа“
+        var res = rr[0]; cmpLoad(rr[1]); aiwRead(rr[2]);
         if (res.error || !res.data) { coachGate(res.error ? "Няма достъп или няма връзка. Влез отново." : "Няма такъв клиент."); return; }
         var b = res.data, cl = b.client || {};
         COACH_OWN = cl.coach_self === true;   // Т123
