@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.114.1">
+<meta name="version" content="v1.114.2">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -8050,7 +8050,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var kc = Number(x.kc) || 0, pe = kc ? 4 * (Number(x.p) || 0) / kc : 0, ce = kc ? 4 * (Number(x.c) || 0) / kc : 0;
     var it = Array.isArray(x.it) ? x.it : [], an = it.some(function (i) { var g = KIT.byId[i[0]]; return !!g && g.o === "animal"; });
     var f = { id: x.id, n: x.n, t: "dish", k: x.k || "", g: "", sg: "", grp: "", r: pe >= 0.25 ? "protein" : ce >= 0.45 ? "carb_anchor" : "mixed",
-      o: an ? "animal" : "plant", bs: "", sa: "", kc: x.kc, p: x.p, c: x.c, f: x.f, fi: x.fi, w: x.w, rw: x.rw, dpo: x.po, dpc: x.pc, dpz: x.rz, it: it, nt: String(x.nt || ""), stp: String(x.stp || ""), ro: false };   // Т234 (Chris 28.11 07:43–08:41) (т. 1 — мястото): „Приготвяне“ (get_foodbase → sd[].stp; базата — CDB-GYM)   // Т233 (Chris 27.11 22:3x): + бележката (фирата — в балона)   // Т158: + суровото, резенът
+      o: an ? "animal" : "plant", bs: "", sa: "", kc: x.kc, p: x.p, c: x.c, f: x.f, fi: x.fi, w: x.w, rw: x.rw, dpo: x.po, dpc: x.pc, dpz: x.rz, it: it, nt: String(x.nt || ""), stp: String(x.stp || ""), mt: String(x.mt || ""), ro: false };   // Т234 (Chris 28.11 07:43–08:41) (т. 1 — мястото): „Приготвяне“ (get_foodbase → sd[].stp; базата — CDB-GYM)   // Т233 (Chris 27.11 22:3x): + бележката (фирата — в балона)   // Т158: + суровото, резенът
     f._n = kitNorm(f.n);
     f._w = (f._n + " " + String(x.al || "").split(";").map(kitNorm).join(" ")).split(" ").filter(Boolean)
       .filter(function (w, i, a) { return a.indexOf(w) === i; });   // името и синонимите
@@ -9903,7 +9903,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var m = { p: Number(x.m.p) || 0, c: Number(x.m.c) || 0, f: Number(x.m.f) || 0, kc: Number(x.m.kc) || 0 }, pn = Number(x.pn) >= 1 ? Math.round(Number(x.pn)) : 1, w = Number(x.w) > 0 ? Number(x.w) : 0;
     var items = (Array.isArray(x.items) ? x.items : []).filter(function (it) { return it && it.id != null && Number(it.g) > 0; });
     var r = { id: String(x.id), n: String(x.n), k: fitKi(x.k) < 9 ? x.k : "", t: Number(x.t) || 0, items: items, m: m, w: w, wd: x.wd === true, wn: String(x.wn || "").trim(), pn: pn,
-      un: String(x.un == null ? "" : x.un).trim(), st: String(x.st || ""), note: String(x.note || "").trim() };
+      un: String(x.un == null ? "" : x.un).trim(), st: String(x.st || ""), note: String(x.note || "").trim(), mt: String(x.mt || "").trim() };
     r.p = m.p / pn; r.c = m.c / pn; r.f = m.f / pn; r.kc = m.kc / pn; r.g1 = w ? Math.round(w / pn) : 0;   // на порция; X г = готовото ÷ порциите
     var raw = 0, fi = 0, by = {}, wd = [];
     items.forEach(function (it) {
@@ -10543,6 +10543,10 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   var RCL_MET = [["fried", "Пържено"], ["baked", "Печено"], ["boiled", "Варено"], ["grill", "На скара"], ["stewed", "Задушено"], ["raw", "Сурово"]];
   var RCL_ST = { "пържено": "fried", "бъркано/омлет": "fried", "печено": "baked", "препечено": "baked", "варено": "boiled", "сварено": "boiled", "поширано": "boiled", "на скара": "grill", "задушено": "stewed" };   // състоянието (fb_state) → начинът
   var RCL_MW = { fried: "пържено пържени пържена пържен", baked: "печено печени печена печен", boiled: "варено варени варена варен", grill: "на скара", stewed: "задушено задушени задушена задушен", raw: "сурово сурови сурова суров" };
+  // Т254++ (Chris 07.12.2026 02:15 „а“ — попълваме в данните): начинът — ИЗРИЧНО от данните (fb_dish.method → sd[].mt · fit_recipe.method → recipes[].mt;
+  //   „печено; задушено“ — един или няколко) печели; няма го — както горе, от състоянията. Думите на начина — пак в търсените думи (от полето).
+  var RCL_MX = { "пържено": "fried", "печено": "baked", "варено": "boiled", "на скара": "grill", "задушено": "stewed", "сурово": "raw" };
+  function rclMt(s) { var m = []; String(s || "").split(";").forEach(function (w) { var k = RCL_MX[w.trim().toLowerCase()]; if (k && m.indexOf(k) < 0) m.push(k); }); return m; }
   function rclSrch(x, src, r) {   // начинът и думите на реда: _hn — името, синонимите, начинът (подниз и корен); _hp — имената на продуктите (само подниз)
     var its = src === "bg" ? ((r.x && r.x.it) || []).map(function (i) { return { id: i[0], st: typeof i[1] === "string" ? i[1] : "" }; })
       : (r.items || []).map(function (i) { return { id: i.id, st: i.st || "" }; });
@@ -10551,6 +10555,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       var k = RCL_ST[String(i.st || "").trim().toLowerCase()]; if (k && met.indexOf(k) < 0) met.push(k);
       var f = KIT.byId[i.id]; if (f && f.t !== "dish" && f._n) pw.push(f._n);
     });
+    var mx = rclMt(src === "bg" ? r.x && r.x.mt : r.mt); if (mx.length) met = mx;   // Т254++: изричното поле печели
     x.met = met.length ? RCL_MET.map(function (z) { return z[0]; }).filter(function (z) { return met.indexOf(z) > -1; }) : ["raw"];
     x._hn = (src === "bg" && r.x && r.x._w ? r.x._w.join(" ") : (r._n || kitNorm(r.n))) + " " + x.met.map(function (z) { return RCL_MW[z]; }).join(" ");
     x._hp = pw.join(" ");
