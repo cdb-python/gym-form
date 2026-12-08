@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.117.1">
+<meta name="version" content="v1.118.0">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -2837,8 +2837,41 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   /* Т257ф+ (Chris 08.12 07:51): редовете с данни — на един ред (mnFit смалява шрифта до 11 px); не се ли побира — пренася се (.mz-wrap) */
   :where(html.t257k) .card.ldday.mz .mz-one { white-space: nowrap !important; flex-wrap: nowrap !important; overflow-wrap: normal !important; text-wrap: nowrap !important; }
   :where(html.t257k) .card.ldday.mz .mz-wrap { white-space: normal !important; flex-wrap: wrap !important; }
-  :where(html.t257k) .mz-lg { column-gap: 5px; } :where(html.t257k) .mz-lg > i, :where(html.t257k) .mz-lg > u { width: 14px; }   /* Т257ф+: по-малко място без текст — редът да се побере */
+  :where(html.t257k) .mz-lg { column-gap: 3px; } :where(html.t257k) .mz-lg > i, :where(html.t257k) .mz-lg > u { width: 9px; }   /* Т257ф+: по-малко място без текст — редът да се побере */
   :where(html.t257k) .mz-b > .ln-blk.mz-blk, :where(html.t257k) .mz-b > .ln-blk.ln-coach { padding-left: 6px; padding-right: 6px; }
+  /* ════════ Т257в (DEC-0275, DEC-0276; пробата v25): лицето „Норма“, кутията с обяснението и точките, „Пътят“, чипчето с точките, обръщането А (0,55 с) ════════ */
+  :where(html.t257k) .card.panel.ldday.mz > .ch.mz-nh { align-items: center; }
+  :where(html.t257k) .card.panel.ldday.mz > .ch.mz-nh > .ttl { display: grid; flex: 1 1 auto; min-width: 0; line-height: 1.15; }
+  :where(html.t257k) .mz-nh .mz-tt { font-size: var(--vu-f17, 18px); font-weight: 800; }
+  :where(html.t257k) .card.panel.ldday.mz > .ch.mz-nh > .ttl > .sub { display: block; color: var(--muted); font-size: var(--vu-f125, 12.5px); font-weight: 600; white-space: nowrap; }
+  :where(html.t257k) .card.panel.ldday.mz > .ch.mz-nh > .mz-nv { flex: none; margin-left: auto; color: var(--ink); font-size: 19px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  :where(html.t257k) .card.panel.ldday.mz > .ch.mz-nh > .mz-nv small { color: var(--muted); font-size: var(--vu-f125, 12px); font-weight: 700; }
+  :where(html.t257k) .card.panel.ldday.mz > .ch.mz-nh > .flipb { margin-left: 2px; }
+  :where(html.t257k) .mz-per { color: var(--muted); font-size: var(--vu-f11, 11.5px); font-weight: 600; }
+  :where(html.t257k) .mz-msg { padding-bottom: 16px; }   /* точките — в отстъпа, не добавят височина */
+  :where(html.t257k) .mz-msg.mz-why { justify-items: center; background: var(--card); border: 1px solid var(--border); }   /* гърбът — неутрален, без цвета на статуса (Chris 10:39 „а + б“) */
+  :where(html.t257k) .mz-whyt { font-size: var(--vu-f14, 13.5px); line-height: 1.45; text-align: center; }
+  :where(html.t257k) .mz-dots { position: absolute; left: 50%; bottom: 5px; display: flex; gap: 5px; transform: translateX(-50%); pointer-events: none; }
+  :where(html.t257k) .mz-dots > i { width: 6px; height: 6px; border-radius: 50%; background: var(--border); }
+  :where(html.t257k) .mz-dots > i.mz-on { background: var(--ink); }
+  :where(html.t257k) .mz-nchip { position: relative; margin-bottom: 4px; }
+  :where(html.t257k) .mz-ndots { position: absolute; left: 50%; bottom: -7px; display: flex; gap: 3px; transform: translateX(-50%); pointer-events: none; }
+  :where(html.t257k) .mz-ndots > i { width: 4px; height: 4px; border-radius: 50%; background: var(--border); }
+  :where(html.t257k) .mz-ndots > i.mz-on { background: var(--ink); }
+  :where(html.t257k) .mzp-svg { display: block; width: 100%; height: auto; margin-top: 6px; overflow: visible; }
+  :where(html.t257k) .mzp-svg text { fill: var(--muted); font-family: inherit; font-size: 10px; font-weight: 600; }
+  :where(html.t257k) .mzp-svg text.mzp-k { fill: var(--ink); font-weight: 800; }
+  :where(html.t257k) .mzp-svg text.mzp-lb, :where(html.t257k) .mzp-svg text.mzp-in { fill: var(--ink); font-weight: 700; }
+  :where(html.t257k) .mzp-svg .mzp-vl { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 3; }
+  :where(html.t257k) .mzp-svg .mzp-now { stroke: var(--ink); stroke-width: 1.4; }
+  :where(html.t257k) .mzp-svg .mzp-rlog { fill: var(--mzg); stroke: var(--lnp); }
+  :where(html.t257k) .mzp-svg .mzp-rold { fill: var(--card); stroke: var(--mzhb); }
+  :where(html.t257k) .mzp-svg .mzp-rnow { fill: var(--lndefs); stroke: var(--lndef); }
+  :where(html.t257k) .mzp-svg .mzp-rw { fill: var(--mzg); stroke: var(--mzgb); }
+  :where(html.t257k) .mzp-svg .mzp-ah { stroke: var(--lnp); stroke-width: 1.4; stroke-dasharray: 3 3; }
+  :where(html.t257k) .mzp-svg .mzp-ev { fill: var(--card); stroke: var(--lnp); stroke-width: 2; }
+  :where(html.t257k) .mzp-svg .mzp-ev2 { fill: var(--lnp); stroke: var(--lnp); stroke-width: 2; }
+  :where(html.t257k.mzfl) body { overflow-x: clip; }   /* докато картата се върти — страницата не се разширява встрани */
   /* Т257 т. 7 (DEC-0273): „Пауза“ — до „Цикъл“ (цикъл · пауза · тренировка — вдясно, 12 px едно от друго); без право на запис — бледо, но се отваря (за четене) */
   :where(html.t257k) .lmrow #pzBox { flex: none; display: flex; align-items: center; }
   :where(html.t257k) .lmrow #pzBox:not(:empty) { margin-left: auto; }
@@ -7866,6 +7899,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     }
     if (key === "push") pushBody(pop);   // Т85: бутонът / редовете „само при нужда“
     if (key === "ld_nday" || key === "mz_day") ldnHistInto(pop);   // Т257: и под ключа (mz_day)   // Т236: „Целите“ — таблицата под текста
+    if (key === "mz_day") Array.prototype.forEach.call(pop.querySelectorAll(".ipbody h3.ipq"), function (h) { if (h.textContent === "Целите") h.textContent = "Нормите"; });   // Т257в: „норма“ (DEC-0275)
     if (Object.prototype.hasOwnProperty.call(KAKR_INFO, key)) pop.querySelector(".ipbody").insertAdjacentHTML("beforeend", '<p class="kakr-il"><a data-go="kak:' + kakrCh(key, btn) + '">Как се работи ›</a></p>');   // Т251: отделен ред най-долу — одобреният текст на ⓘ не се пипа
     if (btn.closest && btn.closest(".vpage")) {   // Т144б: от страница — балонът над нея; бутонът — в горната третина (място отдолу)
       pop.classList.add("invp");
@@ -11766,23 +11800,23 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   var MN_INFO = {   // Т257 (т. 5): ⓘ — черновите от пробата v19.4 (#infoA / #infoB), без треньора; одобрението — от Chris при прегледа
     pz_info: { t: "Пауза", b: [   // Т257 т. 7 (DEC-0273): чернова — одобрява Chris при прегледа
       "Пауза — дни, в които си болен, пиеш лекарства, нямаш апетит или имаш травма. Отбележи началото, а когато свърши — и края.",
-      "Тези дни не влизат в сметката и целта не се проверява, докато трае паузата. Отметките „без апетит“ и „на лекарства“ показват колко е сериозно.",
+      "Тези дни не влизат в сметката и нормата не се проверява, докато трае паузата. Отметките „без апетит“ и „на лекарства“ показват колко е сериозно.",
       "Смяната в тренировките не е пауза — тя се вижда от „Тренировки“."] },
-    mz_day: { t: "Защо тези числа", b: [
-      "Целта е колко да ядеш на ден. Тя тръгва от изяденото средно в първите 21 дни и не се мени от ден на ден — проверява се веднъж седмично, в понеделник.",
+    mz_day: { t: "Защо тези числа", b: [   // Т257в: пробата v25 (INFO.day) — „норма“ (DEC-0275)
+      "Нормата е колко да ядеш на ден. Тя тръгва от изяденото средно в първите 21 дни и не се мени от ден на ден — проверява се веднъж седмично, в понеделник.",
       "Второто число е колко ядеш средно в последните 21 дни и какво прави теглото ти при това. То се смята всеки ден, затова леко мърда.",
       "Лентата показва какво прави теглото ти: в средата стои, вляво слиза, вдясно се качва. Колкото по-бързо се мени, толкова по-навън е точката. Под нея е колко килограма на седмица. Когато тегленията са малко, лентата я няма — още не личи накъде върви.",
       "Белтъкът е по желаното ти тегло, мазнините са в здравословната си граница, а въглехидратите са останалото. Цветната лента показва какъв дял от калориите идва от всяко.",
       "Най-долу е какво показват данните сега и едно нещо, върху което да се съсредоточиш."] },
-    mz_num: { t: "Числата", b: [
+    mz_num: { t: "Числата", b: [   // Т257в: пробата v25 (INFO.full)
       "Тук са последните ти 21 дни: изяденото, средно колко, и какво прави теглото при това.",
-      "Стълбовете са калориите по дни, с числото вътре — за последните 7, 14 или 21 дни (кръгчето с числото в заглавието ги сменя); пунктирът е целта, плътната черта — средното. Натисни стълб — излизат денят и белтъкът.",
-      "„От новата цел“ показва само дните, откакто целта е сменена: храната личи след 7 дни, теглото — предварително след 14 и напълно след 21.",
-      "Цветните ленти сравняват целта с последния пълен ден (вчера) и със средното за избраните дни (7, 14 или 21). Днешният ден е в лога — тук влиза, когато свърши. Промяна в храната личи тук още на следващия ден, а в седмицата — за 7 дни.",
+      "Стълбовете са калориите по дни, с числото вътре — за последните 7, 14 или 21 дни (кръгчето с числото в заглавието ги сменя); пунктирът е нормата, плътната черта — средното. Натисни стълб — излизат денят и белтъкът.",
+      "„Пътят“ най-горе показва времето: откога пишеш, кога е сменяна нормата и на колко, кои дни гледа теглото сега и кога идват оценките — първата 14 дни след смяна на нормата, пълната — след 21.",
+      "Цветните ленти сравняват нормата с последния пълен ден (вчера) и със средното за избраните дни (7, 14 или 21). Днешният ден е в лога — тук влиза, когато свърши. Промяна в храната личи тук още на следващия ден, а в седмицата — за 7 дни.",
       "Теглото е линия през всички тегления за 21 дни, а не кантарът от една сутрин: водата го мести от ден на ден с половин до един килограм, а истинската промяна е малка. Числото е къде е линията днес. Затова промяна в храната личи в теглото след около 2 седмици — а в храната (горе) още на следващия ден.",
-      "Пътят показва колко е изминато до желаното тегло и колко остава. Мерките показват първото и последното мерене.",
+      "„До желаното“ показва колко остава до желаното тегло; при задържане (рекомпозиция) го няма. Мерките показват първото и последното мерене.",
       "„Записани“ — колко от 21-те дни са пълни и колко тегления има. Ден с много малко записано (под половината от обичайното) не влиза в средното — вероятно не всичко е записано.",
-      "Когато теглото две поредни седмици не върви към желаното, целта се проверява и при нужда се сменя."] }
+      "Когато теглото две поредни седмици не върви към желаното, нормата се проверява и при нужда се сменя."] }
   };
   function mnKey() { var on = !MN.off && (COACH_SELF || COACH_OWN); MN.on = on; document.documentElement.classList.toggle("t257k", on); if (on && !MN.fr && document.fonts && document.fonts.ready) { MN.fr = 1; document.fonts.ready.then(function () { setTimeout(function () { if (MN.on && typeof mnSync === "function") mnSync(); }, 0); }); } return on; }   // Т257: само своят акаунт на Chris (COACH_SELF — в аппа; COACH_OWN — ?c= на своя)
   function mnInfo() { if (!MN.on) return; INFO.pz_info = MN_INFO.pz_info; INFO.mz_day = MN_INFO.mz_day; var b = MN_INFO.mz_num.b.slice(); if (mcReg(MC)) b[1] += " Буквите под датата са типът на деня."; INFO.mz_num = { t: MN_INFO.mz_num.t, b: b }; }
@@ -11843,27 +11877,27 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var lvl = W.lv, st;
     function S(id, n, k, ex, data) { return { id: id, n: n, k: k, ex: ex, data: !!data }; }
     var up = dir === "качване", dn = dir === "слизане", sp0 = MN_R.speed[dir] || MN_R.speed["рекомпозиция"];
-    var food = Math.abs(dif) <= band ? "Ядеш по целта" : dif < 0 ? "Средно ядеш под целта" : "Средно ядеш над целта";
+    var food = Math.abs(dif) <= band ? "Ядеш по нормата" : dif < 0 ? "Средно ядеш под нормата" : "Средно ядеш над нормата";
     if (mnMarked(PZ.days)) { lvl = "hold"; st = S("pause", "Пауза", "hold", "Засега без оценка — има отбелязана пауза (болест, лекарства).", 1); }
     else if (mnMarked(CY.days)) { lvl = "hold"; st = S("cycle", "Цикъл", "hold", "Засега без оценка — в тези дни тялото задържа вода и теглото не говори за храната.", 1); }
     else if (W.lv === "none") st = S("few", "Малко данни", "hold", W.n < MN_R.wNone ? "За 21 дни има " + W.n + (W.n === 1 ? " теглене" : " тегления") + " — още не личи накъде върви теглото." : "Тегленията за 21 дни не са във всяка седмица — още не личи накъде върви теглото.", 1);
     else if (des == null) st = S("nodes", "Без желано тегло", "hold", "Без желано тегло посоката не се оценява — то се попълва в „Данни“.", 1);
-    else if (!startM && since < MN_R.bodyPre) st = S("early", "Още рано", "hold", since + (since === 1 ? " ден" : " дни") + " на новата цел: " + (fd >= MN_R.foodDays ? "храната вече личи, за теглото е рано." : "за храната и за теглото е рано."));
-    else if ((dn || up) && mcN(tr.kg) && Math.abs(Number(tr.kg) - des) <= des * MN_R.reach) st = S("reached", "Стигна желаното", "good", "Теглото е при желаното. Следват 2–3 седмици задържане — после целта се нагласява за него.");
+    else if (!startM && since < MN_R.bodyPre) st = S("early", "Още рано · ден " + since + " от 14", "hold", since + (since === 1 ? " ден" : " дни") + " на новата норма: " + (fd >= MN_R.foodDays ? "храната вече личи, за теглото е рано." : "за храната и за теглото е рано."));
+    else if ((dn || up) && mcN(tr.kg) && Math.abs(Number(tr.kg) - des) <= des * MN_R.reach) st = S("reached", "Стигна желаното", "good", "Теглото е при желаното. Следват 2–3 седмици задържане — после нормата се нагласява за него.");
     else {
       if (!startM && since < MN_R.bodyFull && lvl === "ok") lvl = "pre";   // тялото — предварително от 14, пълно от 21 (само след истинска смяна)
       var goes = dn ? pct <= -MN_R.stand : up ? pct >= MN_R.stand : Math.abs(pct) <= MN_R.stand;
       var stands = Math.abs(pct) < MN_R.stand;
-      if (dif > band && dn && goes) st = S("over", "Слиза, но над целта", "att", "Теглото слиза, макар че средно ядеш над целта. Целта не се мени — първо записът.");
-      else if (dif > band) st = S("first", "Първо храната", "att", "Средно ядеш с около " + fmtInt(R(dif / 50) * 50) + " ккал над целта, а теглото не върви натам, накъдето трябва.");
-      else if (dif < -band && stands) st = S("under", "Провери записа", "att", "Средно ядеш под целта, а теглото стои — вероятно нещо не е записано.");
+      if (dif > band && dn && goes) st = S("over", "Слиза, но над нормата", "att", "Теглото слиза, макар че средно ядеш над нормата. Нормата не се мени — първо записът.");
+      else if (dif > band) st = S("first", "Първо храната", "att", "Средно ядеш с около " + fmtInt(R(dif / 50) * 50) + " ккал над нормата, а теглото не върви натам, накъдето трябва.");
+      else if (dif < -band && stands) st = S("under", "Провери записа", "att", "Средно ядеш под нормата, а теглото стои — вероятно нещо не е записано.");
       else {
         var v = up ? "се качва" : dn ? "слиза" : "стои", vv = up ? "слиза, вместо да се качва" : dn ? "се качва, вместо да слиза" : pct > 0 ? "се качва, вместо да стои" : "слиза, вместо да стои";
-        if (!dn && !up) st = Math.abs(pct) <= MN_R.stand ? S("plan", "Планът работи", "good", food + " и теглото стои — както трябва.") : S("back", "Обратно на плана", "att", food + ", а теглото " + vv + ". Целта се проверява в понеделник.");
-        else if (pct >= sp0[0] && pct <= sp0[1]) st = S("plan", "Планът работи", "good", (food === "Ядеш по целта" ? "Ядеш близо до целта" : food) + " и теглото " + v + " в целевото темпо.");
-        else if (dn ? pct < sp0[0] : pct > sp0[1]) st = S("fast", "По-бързо от плана", "att", food + ", а теглото " + v + " по-бързо от целевото. Целта се проверява в понеделник" + (dn ? " — може да се вдигне." : "."));
-        else if (dn ? pct >= MN_R.stand : pct <= -MN_R.stand) st = S("back", "Обратно на плана", "att", food + ", а теглото " + vv + ". Целта се проверява в понеделник.");
-        else st = S("slow", "По-бавно от плана", "mid", food + ", а теглото " + (stands ? "стои" : v + " по-бавно от целевото") + ". Целта се проверява в понеделник.");
+        if (!dn && !up) st = Math.abs(pct) <= MN_R.stand ? S("plan", "Планът работи", "good", food + " и теглото стои — както трябва.") : S("back", "Обратно на плана", "att", food + ", а теглото " + vv + ". Нормата се проверява в понеделник.");
+        else if (pct >= sp0[0] && pct <= sp0[1]) st = S("plan", "Планът работи", "good", (food === "Ядеш по нормата" ? "Ядеш близо до нормата" : food) + " и теглото " + v + " в целевото темпо.");
+        else if (dn ? pct < sp0[0] : pct > sp0[1]) st = S("fast", "По-бързо от плана", "att", food + ", а теглото " + v + " по-бързо от целевото. Нормата се проверява в понеделник" + (dn ? " — може да се вдигне." : "."));
+        else if (dn ? pct >= MN_R.stand : pct <= -MN_R.stand) st = S("back", "Обратно на плана", "att", food + ", а теглото " + vv + ". Нормата се проверява в понеделник.");
+        else st = S("slow", "По-бавно от плана", "mid", food + ", а теглото " + (stands ? "стои" : v + " по-бавно от целевото") + ". Нормата се проверява в понеделник.");
       }
     }
     // фокусът — държи се поне MN_R.hold дни: денят по денят в последните 7 (един и същ отговор при клиента и при треньора, без запис)
@@ -11872,41 +11906,55 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (st.data) cur = "data";
     var W7 = mnAvg(L.slice(-7), mnFullOf(L.slice(-7))), fc;
     if (cur === "data") fc = ["Данните", st.id === "pause" ? "записвай както досега — тези дни не влизат в сметката." : st.id === "cycle" ? "тегли се както досега." : st.id === "nodes" ? "желаното тегло се попълва в „Данни“." : "тегли се всяка сутрин."];
-    else if (cur === "p") fc = ["Белтъкът", "средно " + (W7.p != null ? W7.p : "—") + " г при цел " + R(t.p) + " г."];
-    else if (cur === "k") { var dk = (W7.kc != null ? W7.kc : sk) - t.kc; fc = ["Калориите", "целта за деня — средно с около " + fmtInt(R(Math.abs(dk) / 50) * 50) + " ккал " + (dk > 0 ? "над" : "под") + " нея."]; }
+    else if (cur === "p") fc = ["Белтъкът", "средно " + (W7.p != null ? W7.p : "—") + " г при норма " + R(t.p) + " г."];
+    else if (cur === "k") { var dk = (W7.kc != null ? W7.kc : sk) - t.kc; fc = ["Калориите", "нормата за деня — средно с около " + fmtInt(R(Math.abs(dk) / 50) * 50) + " ккал " + (dk > 0 ? "над" : "под") + " нея."]; }
     else fc = ["Продължавай", "така."];
     return { t: t, tr: tr, L: L, isF: isF, A21: A21, W: W, lvl: lvl, st: st, fc: fc, fcK: cur, dir: dir, des: des, startM: startM, since: since, fd: fd, sk: sk, sp: sp, dif: dif, band: band, pct: pct, d1: d1, stale: stale };
   }
   var MN_KK = { good: "mz-good", mid: "mz-mid", att: "mz-att", hold: "mz-hold" };
-  function mnMsg(X, side, st, fc) {   // посланието: статус · обяснение · фокус (в рамка с блед фон по значението); side mac — макросите на целта (същата кутия)
-    if (side === "mac") return '<div class="mz-msg mz-mac" role="group" aria-label="Макросите на целта">' + mnMac(X) + mnMflip(true) + "</div>";
+  var MN_WHY = {   // Т257в (Chris 09:54, 10:07; DEC-0276 т. 3): гърбът на кутията — обяснението защо (пробата v25, ST[].why — дословно; без заглавие)
+    early: "След смяна на нормата теглото има нужда от 14 дни, за да покаже посока: водата го мести с 0,5–1 кг на ден, а истинската промяна е 0,1–0,2 кг на седмица. Храната личи по-рано — от 7-ия ден.",
+    few: "Посоката на теглото личи от поне 8 тегления за 21 дни, по 2 всяка седмица. С по-малко едно тежко утро може да мине за промяна.",
+    pause: "В дните на пауза (болест, лекарства, без апетит) храната и тялото не са обичайните — затова не влизат в сметката. Броенето почва отначало, когато паузата свърши.",
+    cycle: "В тези дни тялото задържа вода и теглото скача без връзка с храната. Оценката се отлага със седмица; записите остават в сметката.",
+    nodes: "Посоката — слизане, задържане или качване — се мери спрямо желаното тегло. Без него числата се смятат, но не се казва дали вървиш натам.",
+    pre21: "Първите 21 дни показват как ядеш сега и какво прави теглото при това. От тях се смята нормата — по твоите числа, не по формула.",
+    plan: "Средното ти е в рамките на нормата (±7 %), а теглото се мени със скоростта, която води към желаното. Нищо не се мести.",
+    slow: "Ядеш по нормата, но теглото се мени по-бавно от целевото темпо. Ако и следващият понеделник е така, нормата се мести с една малка стъпка (5 %).",
+    fast: "Теглото слиза по-бързо от целевото темпо — рискът е да губиш и мускул. Ако се повтори и следващия понеделник, нормата се вдига с една стъпка.",
+    back: "При храна по нормата теглото върви обратно на посоката. Първо се гледа записът — олио, сосове, напитки. Ако се повтори, нормата се мести с една стъпка.",
+    over: "Средно ядеш над нормата, а теглото пак слиза. Нормата не се вдига — най-често записът е по-голям от изяденото или денят е непълен.",
+    first: "Средното е над нормата с повече от 7 %, а теглото не върви накъдето трябва. Първо храната да е по нормата — после се вижда дали нормата е вярна.",
+    under: "Средно ядеш под нормата, а теглото стои. Най-честата причина — незаписано: олио, сосове, напитки, хапки между храненията. Нормата не се мени.",
+    reached: "Теглото е при желаното. Следващите 2–3 седмици показват при колко храна се задържа — от тях се смята нормата за поддръжка.",
+    stab: "Задържането показва при колко храна теглото стои. След него нормата се нагласява за поддръжка."
+  };
+  function mnMsg(X, side, st, fc) {   // Т257в: лицето — статус · изречение · фокус (в цвета на статуса); гърбът (why) — обяснението, неутрално; точките ● ○ / ○ ● — коя страна
     st = st || X.st; fc = fc || X.fc;
-    return '<div class="mz-msg ' + MN_KK[st.k] + '" role="group" aria-label="Посланието"><span class="mz-stc">' + esc(st.n) + '</span><span class="mz-ex">' + esc(st.ex) + "</span>"
+    if (side === "why") return '<div class="mz-msg mz-why" role="group" aria-label="Обяснението · 2 от 2"><span class="mz-ex mz-whyt">' + esc(MN_WHY[st.id] || "") + "</span>" + mnMflip(true) + mnDots(2) + "</div>";
+    return '<div class="mz-msg ' + MN_KK[st.k] + '" role="group" aria-label="Посланието · 1 от 2"><span class="mz-stc">' + esc(st.n) + '</span><span class="mz-ex">' + esc(st.ex) + "</span>"
       + '<span class="mz-fc">Фокусът: <b>' + esc(fc[0]) + "</b> — " + esc(fc[1]) + "</span>"
-      + (X.stale ? '<span class="mz-staleln">Сметката е от ' + esc(mnDm(X.d1)) + " — новите записи още не са влезли.</span>" : "") + mnMflip(false) + "</div>";
+      + (X.stale ? '<span class="mz-staleln">Сметката е от ' + esc(mnDm(X.d1)) + " — новите записи още не са влезли.</span>" : "") + mnMflip(false) + mnDots(1) + "</div>";
   }
-  function mnMflip(back) { return '<button type="button" class="mz-mflip" data-mzturn="1" aria-label="' + (back ? "Обърни към посланието" : "Обърни към макросите") + '">' + ic("flip") + "</button>"; }
-  function mnMac(X) {   // гърбът на кутията — макросите на целта: За деня · На хранене · На кг (желаното)
-    var t = X.t, R = Math.round, des = X.des;
-    return '<div class="mz-mlg">' + LDN_LGD + "</div>" + ldnBar(t) + '<table class="ln-tb" data-al="1">' + LDN_TH + "<tbody>"
-      + ldnTr("За деня", "", fmtInt(t.kc), R(t.p), R(t.c), R(t.f)) + mcMealRow(MC, t)
-      + (des ? ldnTr("На кг", "· желано " + ldnF1(des).replace(",0", "") + " кг", ldnF1(t.kc / des), ldnF1(t.p / des), ldnF1(t.c / des), ldnF1(t.f / des)) : '<tr class="mz-tbd"><th>На кг <span class="ln-sub">· няма желано</span></th><td>—</td><td>—</td><td>—</td><td class="ln-k">—</td></tr>')
-      + "</tbody></table>";
-  }
+  function mnDots(n) { return '<span class="mz-dots" aria-hidden="true"><i' + (n === 1 ? ' class="mz-on"' : "") + "></i><i" + (n === 2 ? ' class="mz-on"' : "") + "></i></span>"; }
+  function mnMflip(back) { return '<button type="button" class="mz-mflip" data-mzturn="1" aria-label="' + (back ? "Обърни към посланието" : "Обърни към обяснението") + '">' + ic("flip") + "</button>"; }
+  function mnMac() { return ""; }   // Т257в: макросите на нормата — вън от кутията (на гърба на голямата карта, „Нормата и изяденото“)
   function mnOffBar(X) {   // сивата лента — същото място, без точката; хапчето казва защо
     return '<div class="ln-scw mz-off"><div class="ln-sce"><span>дефицит</span><span class="ln-scm">стои</span><span>излишък</span></div><div class="ln-sc mz-off" role="img" aria-label="без посока"><i class="ln-mt"></i></div></div>'
       + '<div class="ln-vd ln-mid"><span class="ln-chip">' + (X.lvl === "none" ? "малко данни" : "без оценка") + "</span><span>" + (X.lvl === "none" ? X.W.n + " тегления от 21" : esc(X.st.n.toLowerCase())) + "</span></div>";
   }
-  function mnBar(X) { var s = mcSpeed(X.tr); return X.lvl === "pre" ? s.replace(/(<span class="ln-chip[^"]*">[^<]*)<\/span>/, "$1 · предварително</span>") : s; }
-  function mnFaceTop(X) {   // двете числа и лентата (по степента)
-    var t = X.t, live = MC.live || {}, see = (X.lvl === "ok" || X.lvl === "pre") && mcN(X.tr.pct) && mcN(X.tr.wk);
-    return '<div class="ln-blk">' + ldnHr("Целта ти", fmtInt(t.kc), "ккал")
-      + (mcN(live.kc) ? ldnHr(see ? "Теглото ти " + mcVerb(X.tr) : "Средно ядеш", "≈ " + fmtInt(mcR50(live.kc)), "ккал", "ln-live") : "")
+  function mnBar(X) { var s = mcSpeed(X.tr); if (X.lvl === "pre") s = s.replace(/(<span class="ln-chip[^"]*">[^<]*)<\/span>/, "$1 · предварително</span>"); return s.replace("</b> на седмица</span>", '</b> на седмица <small class="mz-per">· за 21 дни</small></span>'); }
+  function mnFaceTop(X) {   // Т257в: живото и лентата (числото на нормата — в заглавката)
+    var live = MC.live || {}, see = (X.lvl === "ok" || X.lvl === "pre") && mcN(X.tr.pct) && mcN(X.tr.wk);
+    return '<div class="ln-blk">' + (mcN(live.kc) ? ldnHr(see ? "Теглото ти " + mcVerb(X.tr) : "Средно ядеш", "≈ " + fmtInt(mcR50(live.kc)), "ккал", "ln-live") : "")
       + '<div class="mz-rib">' + (see ? mnBar(X) : mnOffBar(X)) + "</div></div>";
   }
   function mnHead(X, back) {
-    var t = X.t, sub = X.stale ? "сметнато до " + mnDm(X.d1) : back ? (X.L.length ? mnDm(X.L[0].d) + " – " + mnDm(X.L[X.L.length - 1].d) : "") : COACH ? "като клиента" : t.from ? "от " + fmtDate(t.from) : "";
-    return '<div class="ch' + (back ? " ldb" : "") + '"><span class="ttl">' + (back ? "Числата" : "Денят") + '</span><span class="sub' + (X.stale ? " mz-stale" : "") + '">' + esc(sub) + "</span>" + ldFlipBtn() + infoBtn(back ? "mz_num" : "mz_day") + "</div>";
+    var t = X.t;
+    if (back) { var sb = X.stale ? "сметнато до " + mnDm(X.d1) : X.L.length ? mnDm(X.L[0].d) + " – " + mnDm(X.L[X.L.length - 1].d) : "";
+      return '<div class="ch ldb"><span class="ttl">Числата</span><span class="sub' + (X.stale ? " mz-stale" : "") + '">' + esc(sb) + "</span>" + ldFlipBtn() + infoBtn("mz_num") + "</div>"; }
+    var sub = X.stale ? "сметнато до " + mnDm(X.d1) : COACH ? "като клиента" : t.from ? "от " + mnDm(t.from) + (X.since ? " · ден " + X.since : "") : "";   // Т257в (Chris 08:51, 08:55): „Норма“ · числото срещу нея · „от ДД.ММ · ден N“
+    return '<div class="ch mz-nh"><span class="ttl"><span class="mz-tt">Норма</span><span class="sub' + (X.stale ? " mz-stale" : "") + '">' + esc(sub) + '</span></span><span class="mz-nv">' + fmtInt(t.kc) + " <small>ккал</small></span>" + ldFlipBtn() + infoBtn("mz_day") + "</div>";
   }
   function mnCardHtml(M) {   // Т257: лицето или гърбът (LD.bk)
     var X = mnData(M); MN.x = X;
@@ -11916,22 +11964,22 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (bk) return '<div class="' + cls + '" data-key="ld_day">' + mnHead(X, true) + '<div class="ldsum ldb ln-b mz-b">' + mnBack(M, X) + "</div></div>";
     return '<div class="' + cls + '" data-key="ld_day"' + eq + ">" + mnHead(X, false) + '<div class="ldsum ln-b mz-f">' + mnFaceTop(X) + mnMsg(X, MN.mside) + "</div></div>";
   }
-  function mnAll(X) {   // 15-те статуса с днешните числа — за размера на кутията (eq: най-високият за ширината, без подскачане)
+  function mnAll(X) {   // 15-те статуса с днешните числа — за размера на кутията (eq: най-дългото от двете страни — лицето и обяснението — за ширината, без подскачане)
     var b = X.band, d = fmtInt(Math.round(Math.max(b, Math.abs(X.dif)) / 50) * 50), up = X.dir === "качване";
-    var v = up ? "се качва" : "слиза", vv = up ? "слиза, вместо да се качва" : "се качва, вместо да слиза", f = "Ядеш по целта";
-    return [["Малко данни", "hold", "За 21 дни има 5 тегления — още не личи накъде върви теглото."], ["Още рано", "hold", "13 дни на новата цел: храната вече личи, за теглото е рано."],
-      ["Пауза", "hold", "Засега без оценка — има отбелязана пауза (болест, лекарства)."], ["Цикъл", "hold", "Засега без оценка — в тези дни тялото задържа вода и теглото не говори за храната."],
-      ["Без желано тегло", "hold", "Без желано тегло посоката не се оценява — то се попълва в „Данни“."], ["Преди анализа", "hold", "Сега се мери колко храна ти трябва. Целта идва с анализа след 21-те дни."],
-      ["Планът работи", "good", "Ядеш близо до целта и теглото " + v + " в целевото темпо."], ["По-бавно от плана", "mid", f + ", а теглото " + v + " по-бавно от целевото. Целта се проверява в понеделник."],
-      ["По-бързо от плана", "att", f + ", а теглото " + v + " по-бързо от целевото. Целта се проверява в понеделник — може да се вдигне."], ["Обратно на плана", "att", "Средно ядеш под целта, а теглото " + vv + ". Целта се проверява в понеделник."],
-      ["Слиза, но над целта", "att", "Теглото слиза, макар че средно ядеш над целта. Целта не се мени — първо записът."], ["Първо храната", "att", "Средно ядеш с около " + d + " ккал над целта, а теглото не върви натам, накъдето трябва."],
-      ["Провери записа", "att", "Средно ядеш под целта, а теглото стои — вероятно нещо не е записано."], ["Стигна желаното", "good", "Теглото е при желаното. Следват 2–3 седмици задържане — после целта се нагласява за него."],
-      ["Стабилизиране", "good", "Задържаш желаното тегло. След стабилизирането целта се нагласява за задържане."]].map(function (a) { return { n: a[0], k: a[1], ex: a[2] }; });
+    var v = up ? "се качва" : "слиза", vv = up ? "слиза, вместо да се качва" : "се качва, вместо да слиза", f = "Ядеш по нормата";
+    return [["few", "Малко данни", "hold", "За 21 дни има 5 тегления — още не личи накъде върви теглото."], ["early", "Още рано · ден 13 от 14", "hold", "13 дни на новата норма: храната вече личи, за теглото е рано."],
+      ["pause", "Пауза", "hold", "Засега без оценка — има отбелязана пауза (болест, лекарства)."], ["cycle", "Цикъл", "hold", "Засега без оценка — в тези дни тялото задържа вода и теглото не говори за храната."],
+      ["nodes", "Без желано тегло", "hold", "Без желано тегло посоката не се оценява — то се попълва в „Данни“."], ["pre21", "Преди анализа", "hold", "Сега се мери колко храна ти трябва. Нормата идва с анализа след 21-те дни."],
+      ["plan", "Планът работи", "good", "Ядеш близо до нормата и теглото " + v + " в целевото темпо."], ["slow", "По-бавно от плана", "mid", f + ", а теглото " + v + " по-бавно от целевото. Нормата се проверява в понеделник."],
+      ["fast", "По-бързо от плана", "att", f + ", а теглото " + v + " по-бързо от целевото. Нормата се проверява в понеделник — може да се вдигне."], ["back", "Обратно на плана", "att", "Средно ядеш под нормата, а теглото " + vv + ". Нормата се проверява в понеделник."],
+      ["over", "Слиза, но над нормата", "att", "Теглото слиза, макар че средно ядеш над нормата. Нормата не се мени — първо записът."], ["first", "Първо храната", "att", "Средно ядеш с около " + d + " ккал над нормата, а теглото не върви натам, накъдето трябва."],
+      ["under", "Провери записа", "att", "Средно ядеш под нормата, а теглото стои — вероятно нещо не е записано."], ["reached", "Стигна желаното", "good", "Теглото е при желаното. Следват 2–3 седмици задържане — после нормата се нагласява за него."],
+      ["stab", "Стабилизиране", "good", "Задържаш желаното тегло. След стабилизирането нормата се нагласява за задържане."]].map(function (a) { return { id: a[0], n: a[1], k: a[2], ex: a[3] }; });
   }
   function mnEq(card) {   // размерът на лентата и кутията — от най-високия статус за тази ширина (и макросите отзад се побират в него)
     if (!MN.on || !card || !MN.x || card.classList.contains("ldbk")) return;
     var w = card.getBoundingClientRect().width; if (!(w > 0)) return;
-    var X = MN.x, bc = document.body.classList, key = w.toFixed(1) + "|" + X.stale + "|" + bc.contains("dark") + bc.contains("skin2") + bc.contains("coach-on") + "|" + document.documentElement.className;   // не по „kbox“ / „dim“ (клавиатурата) — само ширината, темата и шрифтът
+    var X = MN.x, bc = document.body.classList, key = w.toFixed(1) + "|" + X.stale + "|" + bc.contains("dark") + bc.contains("skin2") + bc.contains("coach-on") + "|" + document.documentElement.className.replace(/\s*\bmzfl\b/g, "");   // не по „kbox“ / „dim“ (клавиатурата) — само ширината, темата и шрифтът
     if (!MN.eq || MN.eq.key !== key) {
       var pr = card.cloneNode(false); pr.removeAttribute("data-key"); pr.style.cssText = "position:absolute;visibility:hidden;left:-9999px;top:0;box-sizing:border-box;width:" + w + "px;--mz-rib:0px;--mz-msg:0px";
       card.parentNode.appendChild(pr);
@@ -11940,8 +11988,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       try {
         ["ok", "pre", "none", "hold"].forEach(function (lv) { X.lvl = lv; one(mnFaceTop(X)); });
         X.lvl = LV;
-        mnAll(X).forEach(function (s) { one(mnMsg(X, "msg", s, ["Белтъкът", "средно 100 г при цел 120 г."])); one(mnMsg(X, "msg", s, ["Калориите", "целта за деня — средно с около 200 ккал над нея."])); one(mnMsg(X, "msg", s, ["Данните", "записвай както досега — тези дни не влизат в сметката."])); });
-        one(mnMsg(X, "mac")); one(mnMsg(X, "msg"));
+        mnAll(X).forEach(function (s) { one(mnMsg(X, "msg", s, ["Белтъкът", "средно 100 г при норма 120 г."])); one(mnMsg(X, "msg", s, ["Калориите", "нормата за деня — средно с около 200 ккал над нея."])); one(mnMsg(X, "msg", s, ["Данните", "записвай както досега — тези дни не влизат в сметката."])); one(mnMsg(X, "why", s)); });
+        one(mnMsg(X, "msg")); one(mnMsg(X, "why"));
       } finally { X.lvl = LV; if (pr.parentNode) pr.parentNode.removeChild(pr); }
       MN.eq = { key: key, rib: rib, msg: msg };
     }
@@ -11988,18 +12036,53 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (!MN_RO) MN_RO = new ResizeObserver(function (en) { en.forEach(function (x) { var w = Math.round(x.contentRect.width), c = x.target; if (c.__mzw === w) return; c.__mzw = w; setTimeout(function () { if (c.isConnected) { mnEq(c); mnFit(c); } }, 0); }); });
     MN_RO.disconnect(); if (card) { card.__mzw = Math.round(card.getBoundingClientRect().width); MN_RO.observe(card); }
   }
-  function mnTurn() {   // кутията се обръща на място: посланието ↔ макросите (без прерисуване на картата)
-    var c = P.hrana && P.hrana.querySelector(":scope > .card.ldday.mz:not(.ldbk)"), b = c && c.querySelector(".mz-msg"); if (!b || !MN.x) return;
-    MN.mside = MN.mside === "mac" ? "msg" : "mac";
-    var box = document.createElement("div"); box.innerHTML = mnMsg(MN.x, MN.mside); var nb = box.firstElementChild;
-    b.parentNode.replaceChild(nb, b);
-    mnFit(c);   // Т257ф+: и редовете в кутията (легендата на макросите)
-    c.__h = mnCardHtml(MC);   // картата — същата като рисуваната (lgDaySync не я рисува наново)
-    if (!document.documentElement.classList.contains("rm")) { nb.classList.add("mz-turn"); nb.addEventListener("animationend", function () { nb.classList.remove("mz-turn"); }, { once: true }); }
-    var fb = nb.querySelector("[data-mzturn]"); if (fb && document.activeElement && document.activeElement.closest && document.activeElement.closest(".mz-msg")) { try { fb.focus({ preventScroll: true }); } catch (x) {} }
+  function mnTurn() {   // Т257в (DEC-0276 т. 5): кутията — в две половини около вертикалната ос (220 + 330 ms), без смяна на височината; „намалено движение“ — наведнъж
+    var c = P.hrana && P.hrana.querySelector(":scope > .card.ldday.mz:not(.ldbk)"), b = c && c.querySelector(".mz-msg"); if (!b || !MN.x || c.__mzt) return;
+    var foc = !!(document.activeElement && document.activeElement.closest && document.activeElement.closest(".mz-msg"));
+    function swap() {
+      MN.mside = MN.mside === "why" ? "msg" : "why";
+      var box = document.createElement("div"); box.innerHTML = mnMsg(MN.x, MN.mside); var nb = box.firstElementChild, cur = c.querySelector(".mz-msg");
+      cur.parentNode.replaceChild(nb, cur);
+      c.__h = mnCardHtml(MC);   // картата — същата като рисуваната (lgDaySync не я рисува наново)
+      var fb = nb.querySelector("[data-mzturn]"); if (fb && foc) { try { fb.focus({ preventScroll: true }); } catch (x) {} }
+      return nb;
+    }
+    if (REDUCE || document.documentElement.classList.contains("rm")) { swap(); return; }
+    var P0 = "perspective(1200px) "; c.__mzt = 1;
+    b.style.willChange = "transform"; b.style.backfaceVisibility = "hidden"; b.style.transition = "transform " + MN_FL.a + "ms cubic-bezier(0.4, 0, 1, 1)"; b.style.transform = P0 + "rotateY(90deg)";
+    setTimeout(function () {
+      var nb = c.isConnected ? swap() : null; if (!nb) { c.__mzt = 0; return; }
+      nb.style.willChange = "transform"; nb.style.backfaceVisibility = "hidden"; nb.style.transition = "none"; nb.style.transform = P0 + "rotateY(-90deg)";
+      void nb.offsetWidth;
+      nb.style.transition = "transform " + MN_FL.b + "ms cubic-bezier(0, 0, 0.2, 1)"; nb.style.transform = P0 + "rotateY(0deg)";
+      setTimeout(function () { nb.style.transition = ""; nb.style.transform = ""; nb.style.willChange = ""; nb.style.backfaceVisibility = ""; c.__mzt = 0; }, MN_FL.b + 20);
+    }, MN_FL.a + 5);
+  }
+  var MN_FL = { a: 220, b: 330 };   // Т257в (Chris 08:04, DEC-0276 т. 5): 0,55 с — до ръба 220 ms (ease-in), обратно 330 ms (ease-out); еднакво за голямата карта и кутията
+  function mnFlip() {   // голямата карта: две половини около вертикалната ос; височината се плъзга през втората; заглавието — на същото място; едно обръщане наведнъж
+    var c0 = P.hrana && P.hrana.querySelector(":scope > .card.ldday.mz"); if (!c0) return;
+    if (REDUCE || document.documentElement.classList.contains("rm")) { LD.bk = !LD.bk; LD.err = false; lgDaySync(); return; }
+    if (MN.fl) return; MN.fl = 1;
+    var P0 = "perspective(2200px) ", h0 = c0.offsetHeight, top0 = c0.getBoundingClientRect().top, org = "50% " + Math.round(Math.min(h0 / 2, 260)) + "px", H = document.documentElement;
+    H.classList.add("mzfl");   // страницата не се разширява встрани (overflow-x: clip — само докато се върти)
+    function layer(el) { el.style.transformOrigin = org; el.style.willChange = "transform"; el.style.backfaceVisibility = "hidden"; }
+    function done(el) { if (el) { el.style.transition = ""; el.style.transform = ""; el.style.height = ""; el.style.overflow = ""; el.style.transformOrigin = ""; el.style.willChange = ""; el.style.backfaceVisibility = ""; } MN.fl = 0; H.classList.remove("mzfl"); }
+    layer(c0); c0.style.transition = "transform " + MN_FL.a + "ms cubic-bezier(0.4, 0, 1, 1)"; c0.style.transform = P0 + "rotateY(90deg)";
+    setTimeout(function () {
+      LD.bk = !LD.bk; LD.err = false; lgDaySync();
+      var c = P.hrana && P.hrana.querySelector(":scope > .card.ldday.mz"); if (!c) { done(null); return; }
+      c.style.transition = "none"; var h1 = c.offsetHeight;
+      layer(c); c.style.overflow = "hidden"; c.style.height = h0 + "px"; c.style.transform = P0 + "rotateY(-90deg)";
+      var dy = c.getBoundingClientRect().top - top0; if (Math.abs(dy) >= 0.5) window.scrollBy(0, dy);
+      void c.offsetWidth;
+      c.style.transition = "transform " + MN_FL.b + "ms cubic-bezier(0, 0, 0.2, 1), height " + MN_FL.b + "ms cubic-bezier(0.2, 0, 0, 1)";
+      c.style.transform = P0 + "rotateY(0deg)"; c.style.height = h1 + "px";
+      setTimeout(function () { done(c); }, MN_FL.b + 20);
+    }, MN_FL.a + 5);
   }
   function mnClick(e, c) {   // натискане по новата карта: кутията — обръщане на място; чипчето 7 · 14 · 21; стълбът — денят и белтъкът; иначе — нищо (само знакът горе обръща)
     if (!c.classList.contains("ldbk") && e.target.closest(".mz-msg")) { mnTurn(); return; }
+    if (MN.fl) return;   // Т257в: докато се върти — нищо
     if (e.target.closest("[data-mzn]")) { MN.n = MN.n === 7 ? 14 : MN.n === 14 ? 21 : 7; MN.sel = null; c.__h = null; lgDaySync(); return; }
     var sb = e.target.closest("[data-mzsel]"); if (sb) { var k = +sb.getAttribute("data-mzsel"); MN.sel = MN.sel === k ? null : k; c.__h = null; lgDaySync(); }
   }
@@ -12019,22 +12102,48 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var sd = MN.sel != null ? L[MN.sel] : null;
     return h + "</div>" + '<div class="mz-selln">' + (sd ? WD_SHORT[new Date(sd.d + "T12:00:00Z").getUTCDay()] + " " + mnDm(sd.d) + " · <b>" + (sd.k != null ? fmtInt(sd.k) : "—") + "</b> ккал" + (sd.p != null ? " · белтък " + R(sd.p) + " г" : "") : "натисни стълба — денят и белтъкът") + "</div>";
   }
-  function mnSince(X) {   // „От новата цел“ — двата часовника: храната от 7 пълни дни; тялото — от 14 предварително, от 21 пълно (старт = средното — по 21-те дни)
-    var t = X.t, d = X.since, fd = X.fd, ok = Math.abs(X.dif) <= X.band, R = Math.round;
-    var food = fd < MN_R.foodDays ? "още рано · " + fd + " от 7 дни" + (X.sk != null ? " · ≈ " + fmtInt(X.sk) : "") : (ok ? "по целта" : X.dif > 0 ? "над целта" : "под целта") + " · средно " + fmtInt(X.sk) + " ккал";
-    var hold = X.lvl === "hold", none = X.lvl === "none", pc2 = mcN(X.tr.pct) ? mcSg2(Number(X.tr.pct)) + " % на седмица" : "—";
-    var body = hold ? "без оценка в тези дни" : none ? "посоката още не личи" : X.startM ? "по 21-те дни: " + pc2 : d < MN_R.bodyPre ? "още рано (" + d + " от 14 дни)" : (d < MN_R.bodyFull ? "предварително · " : "") + pc2;
-    var pc = Math.min(100, d / 21 * 100), left = 21 - d;
-    return '<div class="ln-blk mz-blk"><div class="ln-bt">От новата цел <small>от ' + esc(mnDm(t.from)) + " · ден " + d + "</small></div>"
-      + '<div class="mz-clk" role="img" aria-label="ден ' + Math.min(d, 21) + ' от 21 на новата цел"><i style="width:' + pc.toFixed(1) + '%"></i>'
-      + '<em class="' + (pc > 85 ? "mz-r" : pc < 15 ? "mz-l" : "") + '" style="left:' + pc.toFixed(1) + '%">днес · ден ' + d + "</em>"
-      + '<u style="left:33.3%"></u><b style="left:33.3%">7 · храната</b>'
-      + (X.startM ? '<u style="left:100%"></u><b class="mz-end" style="left:100%">21</b></div>'
-        : '<u style="left:66.7%"></u><b style="left:66.7%">14 · тялото</b><u style="left:100%"></u><b class="mz-end" style="left:100%">21 · пълно</b></div>'
-          + '<div class="mz-clkn">' + (left > 0 ? "Пълната оценка на теглото — на ден 21, след " + left + (left === 1 ? " ден" : " дни") + "." : "21 дни минаха — оценката на теглото е пълна.") + "</div>")
-      + (X.startM ? '<div class="mz-clkn">Целта е средното от 21-те дни, затова тялото се гледа по тях — те вече са „по плана“.</div>' : "")
-      + '<div class="mz-cl2"><span>Храната</span><span>' + food + "</span><span>Белтъкът</span><span>средно " + (X.sp != null ? R(X.sp) : "—") + " г · цел " + R(t.p) + " г</span><span>Тялото</span><span>" + body + "</span></div></div>";
+  function mnNorms(X) {   // нормите по периоди: одобрените от FT.hist (ккал — котвата), до днес; няма ли — сегашната
+    var h = ftHist(), td = todayStr(), L = [];
+    var cur = X.t.from && X.t.from <= td ? X.t.from : "";
+    if (h) h.filter(ftApproved).forEach(function (r) { var f = String(r.from).slice(0, 10); if (/^\d{4}-\d{2}-\d{2}$/.test(f) && f <= td && (!cur || f < cur)) L.push([f, ftKc(r)]); });
+    L.sort(function (a, b) { return a[0].localeCompare(b[0]); });
+    if (cur) L.push([cur, X.t.kc]);   // сегашната — от модела (същото „от“ и число като в заглавката)
+    return L;
   }
+  function mnPath(X) {   // Т257в: „Пътят“ — линия на времето (пробата v25, timeBlk)
+    var td = todayStr(), G = logGroups(), lf = typeof lfOn === "function" && lfOn() && F.from ? String(F.from).slice(0, 10) : "";
+    var log0 = lf || (G.length ? G[G.length - 1].day : X.L.length ? X.L[0].d : td), norms = mnNorms(X), w0 = X.L.length ? X.L[0].d : td, w1 = X.L.length ? X.L[X.L.length - 1].d : td;
+    if (w0 < log0) log0 = w0;
+    var nF = norms.length ? norms[norms.length - 1][0] : X.t.from, day = X.since, early = X.st.id === "early" && !!nF;
+    var e1 = early ? dayPlus(nF, 13) : "", e2 = early ? dayPlus(nF, 20) : "", wd = new Date(td + "T12:00:00Z").getUTCDay(), nm = dayPlus(td, ((8 - wd) % 7) || 7);
+    var end = early ? (e2 > td ? e2 : dayPlus(td, 1)) : nm, span = Math.max(1, dayDiff(log0, end)), W = 320, L0 = 6, R0 = 314, logDays = Math.max(1, dayDiff(log0, w1) + 1);
+    function Xd(d) { return L0 + Math.max(0, Math.min(span, dayDiff(log0, d))) / span * (R0 - L0); }
+    var xt = Xd(td), top = [[L0, mnDm(log0), "start"], [R0, mnDm(end), "end"], [xt, "днес", "middle", "k"]];
+    function free(x) { return top.every(function (q) { return Math.abs(q[0] - x) > 26; }); }
+    var g = '<svg class="mzp-svg" viewBox="0 0 ' + W + ' 112" role="img" aria-label="' + esc("Пътят: лог от " + mnDm(log0) + ", " + logDays + " дни; нормата " + norms.map(function (n) { return fmtInt(n[1]) + " от " + mnDm(n[0]); }).join(", ") + "; теглото — последните 21 дни" + (early ? "; първа оценка " + mnDm(e1) + ", пълна " + mnDm(e2) : "; следваща проверка — понеделник " + mnDm(nm))) + '">';
+    norms.forEach(function (n) { var x = Xd(n[0]); g += '<line class="mzp-vl" x1="' + x.toFixed(1) + '" y1="14" x2="' + x.toFixed(1) + '" y2="92"></line>'; if (free(x)) { top.push([x, mnDm(n[0]), "middle"]); } });
+    g += '<line class="mzp-now" x1="' + xt.toFixed(1) + '" y1="14" x2="' + xt.toFixed(1) + '" y2="92"></line>';
+    top.forEach(function (q) { g += '<text' + (q[3] ? ' class="mzp-k"' : "") + ' x="' + q[0].toFixed(1) + '" y="10" text-anchor="' + q[2] + '">' + esc(q[1]) + "</text>"; });
+    g += '<rect x="' + L0 + '" y="18" width="' + Math.max(2, Xd(w1) - L0).toFixed(1) + '" height="13" rx="6.5" class="mzp-rlog"></rect><text class="mzp-in" x="' + (L0 + 7) + '" y="28">Логът · ' + logDays + " дни</text>";
+    g += '<text class="mzp-lb" x="' + L0 + '" y="51">Нормата</text>';
+    norms.forEach(function (n, i) {
+      var x0 = Math.max(Xd(n[0]), L0 + 44), x1 = i < norms.length - 1 ? Xd(norms[i + 1][0]) : xt, last = i === norms.length - 1; if (x1 - x0 < 2) return;
+      var lab = fmtInt(n[1]) + (last ? " · ден " + day : ""), lw = lab.length * 5.6 + 6;
+      g += '<rect x="' + x0.toFixed(1) + '" y="41" width="' + (x1 - x0).toFixed(1) + '" height="13" rx="3" class="' + (last ? "mzp-rnow" : "mzp-rold") + '"></rect>'
+        + (x1 - x0 >= lw ? '<text class="mzp-in" x="' + ((x0 + x1) / 2).toFixed(1) + '" y="51" text-anchor="middle">' + lab + "</text>"
+          : last && x1 + 4 + lw <= R0 ? '<text class="mzp-in" x="' + (x1 + 4).toFixed(1) + '" y="51">' + lab + "</text>"   // тесен — вдясно от „днес“
+          : last && x0 - 4 - lw >= L0 + 44 ? '<text class="mzp-in" x="' + (x0 - 4).toFixed(1) + '" y="51" text-anchor="end">' + lab + "</text>" : "");
+    });
+    var xw0 = Math.max(Xd(w0), L0 + 44), xw1 = Xd(w1);
+    g += '<text class="mzp-lb" x="' + L0 + '" y="74">Теглото</text>'
+      + '<rect x="' + xw0.toFixed(1) + '" y="64" width="' + Math.max(2, xw1 - xw0).toFixed(1) + '" height="13" rx="3" class="mzp-rw"></rect>'
+      + (xw1 - xw0 > 92 ? '<text class="mzp-in" x="' + ((xw0 + xw1) / 2).toFixed(1) + '" y="74" text-anchor="middle">последните 21 дни</text>' : "");
+    if (early) g += '<line class="mzp-ah" x1="' + xt.toFixed(1) + '" y1="70.5" x2="' + Xd(e2).toFixed(1) + '" y2="70.5"></line><circle class="mzp-ev" cx="' + Xd(e1).toFixed(1) + '" cy="70.5" r="3.5"></circle><circle class="mzp-ev2" cx="' + Xd(e2).toFixed(1) + '" cy="70.5" r="4"></circle>';
+    else g += '<line class="mzp-ah" x1="' + xt.toFixed(1) + '" y1="70.5" x2="' + Xd(nm).toFixed(1) + '" y2="70.5"></line><circle class="mzp-ev" cx="' + Xd(nm).toFixed(1) + '" cy="70.5" r="3.5"></circle>';
+    g += '<text x="' + L0 + '" y="106">' + esc(early ? mnDm(e1) + " — първа оценка на теглото · " + mnDm(e2) + " — пълна" : "следваща проверка — понеделник " + mnDm(nm)) + "</text></svg>";
+    return '<div class="ln-blk mz-blk mz-path"><div class="ln-bt">Пътят <small>от ' + esc(mnDm(log0)) + " · днес " + esc(mnDm(td)) + "</small></div>" + g + "</div>";
+  }
+  function mnSince() { return ""; }   // Т257в: часовникът „От новата норма“ — заменен от „Пътят“ (mnPath)
   function mnEat(X, L) {   // „Как ядеш · N дни“ — от записите в лога (храненията — по часа на записа), тренировките (TRD), 21-те дни на модела
     var n = L.length, wd = [], we = [], meals = 0, late = 0, p25 = 0, p10 = 0, mt = 0, tr = 0, R = Math.round;
     L.forEach(function (o) {
@@ -12052,7 +12161,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       + "<span>Хранения на ден</span><span>≈ " + String(R(meals / Math.max(n, 1) * 10) / 10).replace(".", ",") + " · по записите</span>"
       + "<span>След 22:00</span><span>" + late + " от " + n + " дни</span>"
       + "<span>Белтък по хранения</span><span>≥25 г: " + p25 + "/" + mt + " · &lt;10 г: " + p10 + "</span>"
-      + "<span>Фибри</span><span>" + (FB != null ? "средно " + FB + " г" : "—") + " · цел " + R(X.t.kc / 1000 * MN_R.fib) + " г</span>"
+      + "<span>Фибри</span><span>" + (FB != null ? "средно " + FB + " г" : "—") + " · норма " + R(X.t.kc / 1000 * MN_R.fib) + " г</span>"
       + "<span>Тренировки</span><span>" + tr + " за " + n + " дни · отбелязани</span>"
       + "<span>Поредни дни</span><span>запис и тегло — " + st + (st >= A.length && A.length ? " и повече" : "") + "</span>"
       + "</div></div>";
@@ -12060,18 +12169,18 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function mnBack(M, X) {   // гърбът „Числата“ — секциите в рамки (DEC-0274 т. 8)
     var t = X.t, R = Math.round, L = X.L.slice(-MN.n), isN = mnFullOf(L), A = mnAvg(L, isN), h = "", tr = X.tr;
     var dA = A.kc != null ? A.kc - t.kc : null;
-    h += '<div class="ln-blk mz-blk"><div class="ln-bt"><span>Последните <button type="button" class="mz-nchip" data-mzn="1" aria-label="Дни: ' + MN.n + ' — натисни за 7, 14 или 21">' + MN.n + "</button> дни</span><small>"
+    h += mnPath(X);   // Т257в (Chris 09:00–09:01; DEC-0276 т. 4): „Пътят“ — най-горе, вместо часовника „От новата норма“
+    h += '<div class="ln-blk mz-blk"><div class="ln-bt"><span>Последните <button type="button" class="mz-nchip" data-mzn="1" aria-label="Дни: ' + MN.n + ' — натисни за 7, 14 или 21">' + MN.n + '<span class="mz-ndots" aria-hidden="true">' + [7, 14, 21].map(function (k) { return "<i" + (k === MN.n ? ' class="mz-on"' : "") + "></i>"; }).join("") + "</span></button> дни</span><small>"
       + (L.length ? esc(mnDm(L[0].d) + " – " + mnDm(L[L.length - 1].d)) : "") + (A.kc != null ? '<span class="ln-wide"> · средно ' + fmtInt(A.kc) + "</span>" : "") + "</small></div>" + mnChart(X, L, A)
-      + '<div class="mz-lg"><i></i><span>целта ' + fmtInt(t.kc) + " ккал</span>" + (A.kc != null ? "<u></u><span>средно " + fmtInt(A.kc) + " · <b>" + (dA === 0 ? "по целта" : mnSg(dA) + (dA < 0 ? " под целта" : " над целта")) + "</b></span>" : "") + "</div></div>";
+      + '<div class="mz-lg"><i></i><span>норма ' + fmtInt(t.kc) + " ккал</span>" + (A.kc != null ? "<u></u><span>средно " + fmtInt(A.kc) + " · <b>" + (dA === 0 ? "по нормата" : mnSg(dA) + (dA < 0 ? " под нормата" : " над нормата")) + "</b></span>" : "") + "</div></div>";
     h += mcShifts(M).replace('<div class="ln-blk">', '<div class="ln-blk mz-blk">');
-    h += mnSince(X);
     var full = X.L.filter(X.isF), yd = full.length ? full[full.length - 1] : null;   // „Вчера“ — последният пълен ден (сметнат нощес)
     function has(o) { return o && o.p != null && o.c != null && o.f != null; }
     var yo = has(yd) ? { p: yd.p, c: yd.c, f: yd.f } : null, ao = A.p != null && A.c != null && A.f != null ? { p: A.p, c: A.c, f: A.f } : null;
     function g(v) { return v != null ? R(v) : "—"; }
-    h += '<div class="ln-blk mz-blk"><div class="ln-bt">Целта и изяденото <small>вчера · ' + MN.n + " дни</small></div>"
-      + '<div class="ln-mbr"><span></span>' + ldnLgdOver(t) + '<span class="ln-ml">Целта</span>' + ldnBar(t) + (yo ? '<span class="ln-ml">Вчера</span>' + ldnBar(yo) : "") + (ao ? '<span class="ln-ml">' + MN.n + " дни</span>" + ldnBar(ao) : "") + "</div>"
-      + '<table class="ln-tb" data-al="1">' + LDN_TH + "<tbody>" + ldnTr("Целта", "", fmtInt(t.kc), R(t.p), R(t.c), R(t.f))
+    h += '<div class="ln-blk mz-blk"><div class="ln-bt">Нормата и изяденото <small>вчера · ' + MN.n + " дни</small></div>"
+      + '<div class="ln-mbr"><span></span>' + ldnLgdOver(t) + '<span class="ln-ml">Норма</span>' + ldnBar(t) + (yo ? '<span class="ln-ml">Вчера</span>' + ldnBar(yo) : "") + (ao ? '<span class="ln-ml">' + MN.n + " дни</span>" + ldnBar(ao) : "") + "</div>"
+      + '<table class="ln-tb" data-al="1">' + LDN_TH + "<tbody>" + ldnTr("Норма", "", fmtInt(t.kc), R(t.p), R(t.c), R(t.f))
       + (yd ? ldnTr("Вчера", "· " + mnDm(yd.d), fmtInt(yd.k), g(yd.p), g(yd.c), g(yd.f)) : "")
       + (A.kc != null ? ldnTr(MN.n + " дни", "· средно", fmtInt(A.kc), g(A.p), g(A.c), g(A.f)) : "")
       + (A.kc != null ? ldnTr("Разлика", "· " + MN.n + " дни", mnSg(A.kc - t.kc), A.p != null ? mnSg(A.p - R(t.p)) : "—", A.c != null ? mnSg(A.c - R(t.c)) : "—", A.f != null ? mnSg(A.f - R(t.f)) : "—", "ln-dif") : "")
@@ -12086,9 +12195,9 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
         + (W.length ? ldnCap(W.length + (W.length === 1 ? " теглене" : " тегления") + " · от " + ldnF1(Math.min.apply(null, W)) + " до " + ldnF1(Math.max.apply(null, W)) + " кг") : "") + "</div>";
     }
     var des = X.des, st0 = mcN(M.start_kg) ? Number(M.start_kg) : null;
-    if (des != null && st0 != null && mcN(tr.kg) && Math.abs(st0 - des) >= 0.05) {
+    if (des != null && st0 != null && mcN(tr.kg) && Math.abs(st0 - des) >= 0.05 && X.dir !== "рекомпозиция") {   // Т257в (пробата v25): „До желаното“ — без него при рекомпозиция
       var kg = Number(tr.kg), all = Math.abs(st0 - des), done = des < st0 ? st0 - kg : kg - st0, pc = Math.max(2, Math.min(100, done / all * 100));
-      h += '<div class="ln-blk mz-blk">' + ldnHr("Пътят до " + ldnF1(des).replace(",0", "") + " кг", "остават ≈ " + ldnF1(Math.abs(kg - des)), "кг")
+      h += '<div class="ln-blk mz-blk">' + ldnHr("До желаното " + ldnF1(des).replace(",0", "") + " кг", "остават ≈ " + ldnF1(Math.abs(kg - des)), "кг")
         + '<div class="ln-path" role="img" aria-label="изминати ' + ldnF1(Math.max(0, done)) + " от " + ldnF1(all) + ' кг"><i style="width:' + pc.toFixed(1) + '%"></i></div>'
         + '<div class="ln-pl"><span>в началото ' + ldnF1(st0) + "</span><span><b>" + mcSg1(kg - st0) + " кг</b></span><span>желано " + ldnF1(des).replace(",0", "") + "</span></div></div>";
     }
@@ -12134,14 +12243,15 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function mnCoach(M, X) {   // „Вътрешната сметка“ — само треньорът (по coachBlock на пробата): + точността на записа, сигналите, трите дати, посланието
     var c = M.calc || {}, s = M.state || {}, t = X.t, L = M.live || {}, tr = X.tr, rec = M.rec || {}, rows = [], R = Math.round, dc = Array.isArray(M.decisions) ? M.decisions : [];
     function kv(k, v, cls) { rows.push("<dt>" + k + "</dt><dd" + (cls ? ' class="ln-' + cls + '"' : "") + ">" + v + "</dd>"); }
-    if (mcN(L.kc)) { kv("средно 21 дни", fmtInt(R(L.kc)) + " ккал"); kv("разлика до целта", mnSg(L.kc - t.kc) + " ккал · " + mcSg1((L.kc - t.kc) / t.kc * 100) + " %"); }
+    if (mcN(L.kc)) { kv("средно 21 дни", fmtInt(R(L.kc)) + " ккал"); kv("разлика до нормата", mnSg(L.kc - t.kc) + " ккал · " + mcSg1((L.kc - t.kc) / t.kc * 100) + " %"); }
     kv("прагът · Б", "±" + fmtInt(mcN(c.band) ? Number(c.band) : X.band) + " ккал (7 %) · понеделници " + (Number(s.cnt) || 0) + " / 2" + (s.cnt_key ? " (" + esc(s.cnt_key) + ")" : ""));
     kv("данните", (mcN(rec.days) ? rec.days : "—") + " / 21 дни · " + (mcN(rec.w) ? rec.w : "—") + " тегла" + (Array.isArray(c.weeks) ? " · " + c.weeks.join(" / ") : "") + " · дупки " + (Number(c.gap) || 0), c.okp ? "ok" : "warn");
     if (Array.isArray(c.why) && c.why.length) kv("чака данни", esc(c.why.join(" · ")), "warn");
     kv("показването", { ok: "оценка", pre: "предварително", none: "без посока", hold: "без оценка" }[X.lvl] + " · тегла " + X.W.n + " (" + X.W.wk.join(" / ") + ") · празнина " + X.W.gap);
     kv("посоката", X.dir ? esc(X.dir) + (X.des != null && mcN(tr.kg) ? " — желаното " + ldnF1(X.des) + " ↔ " + ldnF1(Number(tr.kg)) + " (" + mcSg1((X.des - Number(tr.kg)) / Number(tr.kg) * 100) + " %)" : "") : "няма" + (X.des == null ? " (без желано тегло)" : ""));
     if (mcN(tr.pct)) { var sp = MN_R.speed[X.dir]; kv("скоростта", mcSg2(Number(tr.pct)) + " % / седм." + (mcN(c.se) ? " ± " + mcF2(Number(c.se)) : "") + (sp ? " · целево " + mcSg2(sp[0]) + " … " + mcSg2(sp[1]) : ""), sp && (X.pct < sp[0] || X.pct > sp[1]) ? "warn" : ""); }
-    kv("стартът", (s.started_on ? "ден 21 — " + esc(mnDm(String(s.started_on).slice(0, 10))) : s.started ? "с целта отпреди модела" : "—") + " · " + (X.startM ? "целта = средното (не е смяна)" : "смяна") + (t.from ? " · от " + mnDm(t.from) : ""));
+    var NN = mnNorms(X); if (NN.length) kv("нормата", NN.map(function (n) { return fmtInt(n[1]) + " от " + mnDm(n[0]); }).join(" → ") + (NN.length > 1 ? (NN[NN.length - 1][1] > NN[NN.length - 2][1] ? " (вдигната)" : " (свалена)") : "") + (!X.startM && X.since < 21 ? " · нов период — ден " + X.since + " от 21" : ""));   // Т257в
+    kv("стартът", (s.started_on ? "ден 21 — " + esc(mnDm(String(s.started_on).slice(0, 10))) : s.started ? "с нормата отпреди модела" : "—") + " · " + (X.startM ? "нормата = средното (не е смяна)" : "смяна") + (t.from ? " · от " + mnDm(t.from) : ""));
     if (dc[0]) kv("понеделник " + esc(mnDm(String(dc[0].day || "").slice(0, 10))), esc((dc[0].code || "") + (dc[0].why ? " — " + dc[0].why : "")));
     var g = M.guard || {}, gh = mcN(g.h) && Number(g.h) > 0 ? Number(g.h) / 100 : 0, gp = [];
     if (gh && mcN(tr.kg)) gp.push("ИТМ " + ldnF1(Number(tr.kg) / gh / gh)); if (gh && X.des != null) gp.push("при желаното " + ldnF1(X.des / gh / gh)); if (mcN(g.floor)) gp.push("над " + fmtInt(Number(g.floor)));
@@ -12151,6 +12261,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     kv("предложенията", pr.length ? pr.length + " · одобрени " + pr.filter(function (x) { return x.decision === "да"; }).length + " · отказани " + pr.filter(function (x) { return x.decision === "не"; }).length + " · чакат " + pr.filter(function (x) { return !x.decision; }).length : "още няма");
     var Ln = X.L.slice(-MN.n), ex = 0, all = 0, late = 0; Ln.forEach(function (o) { var lt = false; o.rows.forEach(function (v) { if (!v.text) return; all++; if (v.num && !v.approx) ex++; if (v.tm >= MN_R.late || (v.tm && v.tm < MN_R.early)) lt = true; }); if (lt) late++; });
     kv("точност на записа", all ? R(ex / all * 100) + " % точни (" + ex + " от " + all + " · " + MN.n + " дни)" : "няма записи (" + MN.n + " дни)", all && ex / all >= MN_R.recOk ? "ok" : "warn");
+    var fu = Ln.some(function (o) { return o.fu; }), fb = fu ? null : mnAvg(Ln, X.isF).fib;   // Т257в (пробата v25): фибрите
+    kv("фибрите", fu ? "неизвестни — записите от кухнята не носят фибри" : fb != null ? "средно " + fb + " г · норма " + R(t.kc / 1000 * MN_R.fib) + " г" : "няма данни", fu ? "warn" : "");
     kv("сигналите", late ? "храна след 22:00 в " + late + " от " + Ln.length + " дни" : "няма", late ? "warn" : "");
     var lastRec = ""; X.L.forEach(function (o) { if (o.rows.length || o.w != null) lastRec = o.d; }); logGroups().forEach(function (g2) { if (g2.day < todayStr() && g2.day > lastRec) lastRec = g2.day; });
     var cAt = /^(\d{4}-\d{2}-\d{2})/.exec(String(c.at || "")), okL = /^(\d{4}-\d{2}-\d{2})/.exec(String(c.ok_last || ""));
@@ -12279,6 +12391,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   }
   function ldFlip() {   // (1) лицето ↔ гърбът; кратко завъртане (CSS; „без анимации“ — без него)
     if (!logFull() || (logMeasure() && !ldNew())) return;   // само при цел (ftOn — пълният лог); Т232 (Chris 27.11 21:43): „знаещи“ — без обръщане; Т236б (6): новата карта — и при тях
+    if (MN.on && P.hrana && P.hrana.querySelector(":scope > .card.ldday.mz")) return mnFlip();   // Т257в: новите карти — А, 0,55 с
     var c0 = P.hrana && P.hrana.querySelector(":scope > .card.ldday");
     if (c0 && ACC_RUN && ACC_RUN.items.some(function (it) { return c0.contains(it.n); })) accStop();   // Т236б, решение А: лицето още се отваря / затваря — краят веднага
     if (c0) c0.classList.remove("ldanim");
