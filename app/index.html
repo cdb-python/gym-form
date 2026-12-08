@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.117.0">
+<meta name="version" content="v1.117.1">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -2834,6 +2834,11 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   :where(html.t257k) .mz-life > span.mz-on { background: var(--mzg); color: var(--ink); font-weight: 700; box-shadow: inset 0 0 0 1px var(--mzgb); }
   :where(html.t257k) .mz-life > span.mz-na { border: 1px dashed var(--border); background: none; }
   :where(html.t257k) .mz-prop .ln-dec { margin-top: 8px; }
+  /* Т257ф+ (Chris 08.12 07:51): редовете с данни — на един ред (mnFit смалява шрифта до 11 px); не се ли побира — пренася се (.mz-wrap) */
+  :where(html.t257k) .card.ldday.mz .mz-one { white-space: nowrap !important; flex-wrap: nowrap !important; overflow-wrap: normal !important; text-wrap: nowrap !important; }
+  :where(html.t257k) .card.ldday.mz .mz-wrap { white-space: normal !important; flex-wrap: wrap !important; }
+  :where(html.t257k) .mz-lg { column-gap: 5px; } :where(html.t257k) .mz-lg > i, :where(html.t257k) .mz-lg > u { width: 14px; }   /* Т257ф+: по-малко място без текст — редът да се побере */
+  :where(html.t257k) .mz-b > .ln-blk.mz-blk, :where(html.t257k) .mz-b > .ln-blk.ln-coach { padding-left: 6px; padding-right: 6px; }
   /* Т257 т. 7 (DEC-0273): „Пауза“ — до „Цикъл“ (цикъл · пауза · тренировка — вдясно, 12 px едно от друго); без право на запис — бледо, но се отваря (за четене) */
   :where(html.t257k) .lmrow #pzBox { flex: none; display: flex; align-items: center; }
   :where(html.t257k) .lmrow #pzBox:not(:empty) { margin-left: auto; }
@@ -11779,7 +11784,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       "„Записани“ — колко от 21-те дни са пълни и колко тегления има. Ден с много малко записано (под половината от обичайното) не влиза в средното — вероятно не всичко е записано.",
       "Когато теглото две поредни седмици не върви към желаното, целта се проверява и при нужда се сменя."] }
   };
-  function mnKey() { var on = !MN.off && (COACH_SELF || COACH_OWN); MN.on = on; document.documentElement.classList.toggle("t257k", on); return on; }   // Т257: само своят акаунт на Chris (COACH_SELF — в аппа; COACH_OWN — ?c= на своя)
+  function mnKey() { var on = !MN.off && (COACH_SELF || COACH_OWN); MN.on = on; document.documentElement.classList.toggle("t257k", on); if (on && !MN.fr && document.fonts && document.fonts.ready) { MN.fr = 1; document.fonts.ready.then(function () { setTimeout(function () { if (MN.on && typeof mnSync === "function") mnSync(); }, 0); }); } return on; }   // Т257: само своят акаунт на Chris (COACH_SELF — в аппа; COACH_OWN — ?c= на своя)
   function mnInfo() { if (!MN.on) return; INFO.pz_info = MN_INFO.pz_info; INFO.mz_day = MN_INFO.mz_day; var b = MN_INFO.mz_num.b.slice(); if (mcReg(MC)) b[1] += " Буквите под датата са типът на деня."; INFO.mz_num = { t: MN_INFO.mz_num.t, b: b }; }
   function mnSg(n) { n = Math.round(n); return (n > 0 ? "+" : n < 0 ? "−" : "") + fmtInt(n); }   // ±1 234 (fmtInt е без знак)
   function mnDm(k) { return k ? fmtDate(k).slice(0, 5) : ""; }
@@ -11789,8 +11794,9 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     return D.map(function (o) {
       var d = String(o.d || "").slice(0, 10), rows = G[d] || [], s = daySum(rows), fb = 0, nf = 0;
       rows.forEach(function (v) { var x = CALC && v.e && v.e.id ? CALC[v.e.id] : null; if (x && mcN(x.fib)) { fb += Number(x.fib); nf++; } });
+      var fu = rows.some(function (v) { var x = v.ate && CALC && v.e && v.e.id ? CALC[v.e.id] : null; return v.ate && !(x && mcN(x.fib)); });   // Т257ф (Chris 08.12 07:45): ✅ запис без фибри → фибрите на деня — неизвестни (не 0)
       function pick(k) { return mcN(o[k]) ? Number(o[k]) : s.n ? s[k] : null; }
-      return { d: d, k: mcN(o.k) && Number(o.k) > 0 ? Number(o.k) : null, p: pick("p"), c: pick("c"), f: pick("f"), fib: mcN(o.fib) ? Number(o.fib) : nf ? fb : null,
+      return { d: d, k: mcN(o.k) && Number(o.k) > 0 ? Number(o.k) : null, p: pick("p"), c: pick("c"), f: pick("f"), fib: fu ? null : mcN(o.fib) ? Number(o.fib) : nf ? fb : null, fu: fu,
         w: mcN(o.w) ? Number(o.w) : null, type: o.type || null, rows: rows };
     });
   }
@@ -11941,7 +11947,34 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     }
     card.style.setProperty("--mz-rib", MN.eq.rib + "px"); card.style.setProperty("--mz-msg", MN.eq.msg + "px");
   }
-  function mnSync() { var c = MN.on && P.hrana ? P.hrana.querySelector(":scope > .card.ldday.mz") : null; mnObserve(c); if (c) mnEq(c); mnSeen(); }
+  // Т257ф+ (Chris 08.12 07:51, андроид: „редовете … се разпадат на втори ред … ако може да се пасне дори и с по-ситен шрифт“): всеки ред с данни в новите
+  //   карти стои на ЕДИН ред — текстът не се сменя; шрифтът на реда (и на всичко в него, в същата пропорция) се смалява до колкото трябва, долу — 11 px за реда
+  //   (частите му — не под 9,5); не стига ли и тогава — редът се пренася, както досега (.mz-wrap), и е в MN.fitBad (за доклада / теста). Смята се след всяко рисуване
+  //   и при смяна на ширината (и на шрифта — document.fonts). Въртенето на голямата карта — непипнато.
+  var MN_FIT = { min: 11, part: 9.5, sel: ".ln-hr, .ln-sce, .ln-vd, .ln-bt, .mz-lg, .mz-selln, .mz-clkn, .ln-cap, .ln-wlg, .ln-pl, .mz-cl2, .ln-kv > dt, .ln-kv > dd, .mz-sh, .mz-life, .ln-dr > .ln-dw, .mz-cap, .mz-rnote, .ln-mbr > .ln-lgd, .mz-mlg > .ln-lgd, .ln-ms > span" };
+  function mnFit(card) {
+    if (!MN.on || !card || !card.isConnected || !(card.getBoundingClientRect().width > 0)) return;
+    var bad = [];
+    Array.prototype.forEach.call(card.querySelectorAll(MN_FIT.sel), function (e) {
+      if (e.__mzfs) { e.__mzfs.forEach(function (x) { x[0].style.fontSize = x[1]; }); e.__mzfs = null; }
+      e.classList.remove("mz-wrap"); e.classList.add("mz-one");
+      var kids = e.classList.contains("mz-cl2") ? Array.prototype.slice.call(e.children) : [];   // блокът — всеки ред в него
+      kids.forEach(function (x) { x.classList.remove("mz-wrap"); });
+      function fits() { return e.scrollWidth <= e.clientWidth + 0.5 && kids.every(function (x) { return x.scrollWidth <= x.clientWidth + 0.5; }); }
+      if (!e.getClientRects().length || fits()) return;
+      var els = [e].concat(Array.prototype.slice.call(e.querySelectorAll("*")).filter(function (x) { return !(x instanceof SVGElement); }));
+      var base = els.map(function (x) { return parseFloat(getComputedStyle(x).fontSize) || 0; }), lo = Math.min(1, MN_FIT.min / (base[0] || MN_FIT.min)), hi = 1, i;
+      e.__mzfs = els.map(function (x) { return [x, x.style.fontSize]; });
+      function at(r) { els.forEach(function (x, j) { if (base[j]) x.style.fontSize = Math.max(Math.min(base[j], MN_FIT.part), base[j] * r).toFixed(2) + "px"; }); }
+      at(lo);
+      if (!fits() && kids.length) { kids.forEach(function (x) { if (x.scrollWidth > x.clientWidth + 0.5) { x.classList.add("mz-wrap"); bad.push(x); } }); return; }   // блокът — на най-малкия; пренася се само редът, който не стига
+      if (!fits()) { e.__mzfs.forEach(function (x) { x[0].style.fontSize = x[1]; }); e.__mzfs = null; e.classList.remove("mz-one"); e.classList.add("mz-wrap"); bad.push(e); return; }
+      for (i = 0; i < 6; i++) { var m = (lo + hi) / 2; at(m); if (fits()) lo = m; else hi = m; }
+      at(lo);
+    });
+    MN.fitBad = bad.map(function (e) { return { cls: String(e.className).replace(/\s*mz-wrap/, ""), tx: String(e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80) }; });
+  }
+  function mnSync() { var c = MN.on && P.hrana ? P.hrana.querySelector(":scope > .card.ldday.mz") : null; mnObserve(c); if (c) { mnEq(c); mnFit(c); } mnSeen(); }
   function mnSeen() {   // т. 8 б: предложението на модела е показано на треньора („Предложение“ в „Храна“) → coach_cycle_seen(id) веднъж; грешка / няма функцията — нищо
     var d = MN.on && COACH && current === "hrana" ? mpGet() : null; if (!d || d.seen || !d.id || !P.hrana || !P.hrana.querySelector(":scope > .card.ldmp")) return;
     MN.seenAsk = MN.seenAsk || {}; if (MN.seenAsk[d.id]) return; MN.seenAsk[d.id] = 1;
@@ -11952,7 +11985,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   window.addEventListener("resize", function () { if (MN.on) { clearTimeout(MN.rz); MN.rz = setTimeout(mnSync, 120); } });   // Т257: и при завъртане / смяна на ширината
   function mnObserve(card) {   // само ширината: смени ли се — размерът наново, след кадъра (не в самия отговор — иначе „ResizeObserver loop“)
     if (!window.ResizeObserver) return;
-    if (!MN_RO) MN_RO = new ResizeObserver(function (en) { en.forEach(function (x) { var w = Math.round(x.contentRect.width), c = x.target; if (c.__mzw === w) return; c.__mzw = w; setTimeout(function () { if (c.isConnected) mnEq(c); }, 0); }); });
+    if (!MN_RO) MN_RO = new ResizeObserver(function (en) { en.forEach(function (x) { var w = Math.round(x.contentRect.width), c = x.target; if (c.__mzw === w) return; c.__mzw = w; setTimeout(function () { if (c.isConnected) { mnEq(c); mnFit(c); } }, 0); }); });
     MN_RO.disconnect(); if (card) { card.__mzw = Math.round(card.getBoundingClientRect().width); MN_RO.observe(card); }
   }
   function mnTurn() {   // кутията се обръща на място: посланието ↔ макросите (без прерисуване на картата)
@@ -11960,6 +11993,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     MN.mside = MN.mside === "mac" ? "msg" : "mac";
     var box = document.createElement("div"); box.innerHTML = mnMsg(MN.x, MN.mside); var nb = box.firstElementChild;
     b.parentNode.replaceChild(nb, b);
+    mnFit(c);   // Т257ф+: и редовете в кутията (легендата на макросите)
     c.__h = mnCardHtml(MC);   // картата — същата като рисуваната (lgDaySync не я рисува наново)
     if (!document.documentElement.classList.contains("rm")) { nb.classList.add("mz-turn"); nb.addEventListener("animationend", function () { nb.classList.remove("mz-turn"); }, { once: true }); }
     var fb = nb.querySelector("[data-mzturn]"); if (fb && document.activeElement && document.activeElement.closest && document.activeElement.closest(".mz-msg")) { try { fb.focus({ preventScroll: true }); } catch (x) {} }
@@ -12012,7 +12046,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       if (TRD[o.d]) tr++;
     });
     function av(a) { return a.length ? fmtInt(R(a.reduce(function (z, v) { return z + v; }, 0) / a.length)) : "—"; }
-    var A = X.L, st = 0, i, FB = mnAvg(L, X.isF).fib; for (i = A.length - 1; i >= 0 && A[i].k != null && A[i].w != null; i--) st++;
+    var A = X.L, st = 0, i, FB = L.some(function (o) { return o.fu; }) ? null : mnAvg(L, X.isF).fib;   /* Т257ф: ден с ✅ без фибри в прозореца → тире */ for (i = A.length - 1; i >= 0 && A[i].k != null && A[i].w != null; i--) st++;
     return '<div class="ln-blk mz-blk"><div class="ln-bt">Как ядеш <small>последните ' + n + " дни</small></div><div class=\"mz-cl2\">"
       + "<span>Делник · уикенд</span><span>" + av(wd) + " · " + av(we) + " ккал</span>"
       + "<span>Хранения на ден</span><span>≈ " + String(R(meals / Math.max(n, 1) * 10) / 10).replace(".", ",") + " · по записите</span>"
@@ -12279,7 +12313,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (old) { if (h) old.outerHTML = h; else old.parentNode.removeChild(old); }
     else if (h) sec.insertAdjacentHTML("beforebegin", h);
     var nw = P.hrana.querySelector(":scope > .card.ldday"); if (nw) nw.__h = h;
-    if (nw && MN.on && nw.classList.contains("mz")) { mnObserve(nw); mnEq(nw); }   // Т257: размерът на кутията — без подскачане
+    if (nw && MN.on && nw.classList.contains("mz")) { mnObserve(nw); mnEq(nw); mnFit(nw); }   // Т257: размерът на кутията — без подскачане
   }
   function logSecHtml(open) {   // [„Денят“ — отделна карта, Т200] + „Лог“: „Днес“
     var full = logFull(); if (full) ftInfoSync();
@@ -14743,7 +14777,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   window.__app.t254 = function () { return { on: RCK.on, key: rcKey() }; };   // Т254: ключът — общият списък „Рецепти“ (само своят акаунт на Chris)
   window.__app.t254shr = function (a) { shrSet(a); };   // Т254: „От абонатите“ — само тестът (в базата функцията я няма)
   window.__app.t250 = function () { return { on: KU.on, key: kuKey() }; };   // Т250: ключът на кухнята и лога по черновата
-  window.__app.t257 = function () { var X = MN.x; return { on: MN.on, key: document.documentElement.classList.contains("t257k"), n: MN.n, sel: MN.sel, mside: MN.mside, eq: MN.eq, st: X ? X.st : null, fc: X ? X.fc : null, fcK: X ? X.fcK : null, lvl: X ? X.lvl : null, since: X ? X.since : null, startM: X ? X.startM : null, dir: X ? X.dir : null, stale: X ? X.stale : null, R: MN_R }; };   // Т257: ключът и посланието
+  window.__app.t257 = function () { var X = MN.x; return { on: MN.on, fitBad: MN.fitBad || null, fib: X ? X.L.map(function (o) { return [o.d, o.fib, !!o.fu]; }) : null, key: document.documentElement.classList.contains("t257k"), n: MN.n, sel: MN.sel, mside: MN.mside, eq: MN.eq, st: X ? X.st : null, fc: X ? X.fc : null, fcK: X ? X.fcK : null, lvl: X ? X.lvl : null, since: X ? X.since : null, startM: X ? X.startM : null, dir: X ? X.dir : null, stale: X ? X.stale : null, R: MN_R }; };   // Т257: ключът и посланието
   window.__app.t257pz = { st: function () { return { days: Object.keys(PZ.days).sort(), list: PZ.list.slice(), run: pzRun(), ui: Object.assign({}, PZ_UI) }; }, reload: function () { dtLoad(); } };   // Т257 т. 7: паузата
   window.__app.t257old = function () { MN.off = true; mnKey(); MN.x = null; delete INFO.mz_day; delete INFO.mz_num; delete INFO.pz_info; var c = P.hrana && P.hrana.querySelector(":scope > .card.ldday"); if (c) c.__h = null; if (P.hrana) lgDaySync(); };   // Т257: само старите тестове на своя акаунт — картата по модела отпреди (Т242)
   window.__app.t250plus = { st: function () { return { mk: Object.assign({}, FIT.mk || {}), fav: Object.keys(FIT.fav || {}), src: Object.assign({}, KIT.srcOf || {}) }; },   // Т250ж+: роботът — знаците и „откъде е“ в паметта
