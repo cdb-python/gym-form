@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.116.0">
+<meta name="version" content="v1.117.0">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -2834,6 +2834,18 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   :where(html.t257k) .mz-life > span.mz-on { background: var(--mzg); color: var(--ink); font-weight: 700; box-shadow: inset 0 0 0 1px var(--mzgb); }
   :where(html.t257k) .mz-life > span.mz-na { border: 1px dashed var(--border); background: none; }
   :where(html.t257k) .mz-prop .ln-dec { margin-top: 8px; }
+  /* Т257 т. 7 (DEC-0273): „Пауза“ — до „Цикъл“ (цикъл · пауза · тренировка — вдясно, 12 px едно от друго); без право на запис — бледо, но се отваря (за четене) */
+  :where(html.t257k) .lmrow #pzBox { flex: none; display: flex; align-items: center; }
+  :where(html.t257k) .lmrow #pzBox:not(:empty) { margin-left: auto; }
+  :where(html.t257k) .lmrow #cyBox:not(:empty) + #pzBox:not(:empty) { margin-left: 12px; }
+  :where(html.t257k) .lmrow #pzBox:not(:empty) + #trBox { margin-left: 12px; }
+  :where(html.t257k) .lmrow:has(#pzBox:not(:empty)) { display: flex !important; }
+  :where(html.t257k) .lmrow .lm.dtb.pzb.ro { cursor: pointer; }
+  :where(html.t257k) .pzpop .dtc.pzm { margin-top: 10px; }
+  :where(html.t257k) .pzpop .pzmk::before { content: ""; display: inline-block; width: 12px; height: 12px; margin: 0 6px 0 0; border: 1.5px solid currentColor; border-radius: 3px; vertical-align: -1px; box-sizing: border-box; }
+  :where(html.t257k) .pzpop .pzmk.on::before { content: "✓"; font-size: 10px; line-height: 9px; text-align: center; }
+  :where(html.t257k) .pzpop.pzro .pzc { opacity: 0.6; }
+  :where(html.t257k) .pzpop.pzro .dtchip:disabled { cursor: default; }
   /* ⓘ „Защо тези числа“ (ld_nday): „Целите“ — легендата + таблица От · До · ●г ×3 · ккал (Chris 12:3x — ккал последно, удебелено) (сегашната — удебелена; бъдещата — „(предстои)“; при треньора — „предложение“) */
   .ipop .ln-lgd { margin-top: 6px; color: var(--ink); }
   .ln-ht { width: 100%; margin-top: 6px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -5608,7 +5620,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var n = logDays(), ft = ftOn(), full = logFull();   // Т132: целта — вместо брояча; Т199 Е3: пълният лог — целта е в „Денят“, тук — ⓘ на табовете
     var cntH = logCntHtml(n);   // Т208 (Chris 24.11 11:46): при свободен лог „N / ∞“ стои в заглавието „Днес“ вдясно и при целта (пълният лог — целта е в „Денят“)
     var chip = full ? (logFree() || logMeasure() ? cntH : "") : ft ? ftHeadHtml() : cntH;   // Т232 (Chris 27.11 21:43): „знаещи“ — „N / 21“ (после „∞“) вдясно
-    var inner = '<div class="lmrow"><span id="dtBox">' + dtBtnHtml() + '</span><span id="cyBox">' + cyBtnHtml() + '</span><span id="trBox">' + trBtnHtml() + '</span></div>'   // Т242 етап 4: + „Цикъл“   // Т205: „Защо 21 дни?“ / „Какво следва?“ (#logMore) — в заглавието „Лог“ (logSecHtml); Т109: „График“ вляво; Т199 Е3: + „Тренировка“
+    var inner = '<div class="lmrow"><span id="dtBox">' + dtBtnHtml() + '</span><span id="cyBox">' + cyBtnHtml() + "</span>" + (MN.on ? '<span id="pzBox">' + pzBtnHtml() + "</span>" : "") /* Т257 т. 7: „Пауза“ — до „Цикъл“ (само под ключа) */ + '<span id="trBox">' + trBtnHtml() + '</span></div>'   // Т242 етап 4: + „Цикъл“   // Т205: „Защо 21 дни?“ / „Какво следва?“ (#logMore) — в заглавието „Лог“ (logSecHtml); Т109: „График“ вляво; Т199 Е3: + „Тренировка“
       + (full ? lgTabsHtml() + '<div class="lface"><div class="lfc' + lgOff("free") + '" data-lface="free">' : "")   // Т199 Е3: „Текст“ — както досега
       + '<div class="lf lw" id="logWrite"><label for="f_text" style="position:absolute;left:-9999px">Какво и колко хапна или пи</label>'
       + '<textarea id="f_text" rows="2" placeholder="какво и колко хапна или пи"></textarea>'
@@ -5640,6 +5652,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function foodNavSub() { var n = foodPastDays().length; return n ? daysWord(n) : "още няма"; }
   function refreshLogView() {
     dtRender(); cyRender(); trRender();   // Т109: нов ден → пак „График“; Т199 Е3: и „Тренировка“; Т242 етап 4: и „Цикъл“
+    if (MN.on) pzRender();   // Т257 т. 7: и „Пауза“
     ftHeadSync();   // Т132: заглавието с целта (теглото / 21-вият ден)
     if (logMeasure() && logFull()) lgDaySync();   // Т232 (Chris 27.11 21:43): „Денят“ при „знаещи“ — изяденото днес (сборът на днешните записи) на място
     var n = logDays(), key = n >= LOG_TARGET || logFree() ? "done" : "info", today = foodToday();   // Т128: днешният списък и сборът — денят на храната; Т208: свободен лог — „Какво следва?“
@@ -7830,6 +7843,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (btn.getAttribute("data-info") === "dtype") return dtOpen(btn);   // Т109: „График“
     if (btn.getAttribute("data-info") === "trday") return trOpen(btn);   // Т199 Е3: „Тренировки“
     if (btn.getAttribute("data-info") === "cyday") return cyOpen(btn);   // Т242 етап 4: „Цикъл“
+    if (btn.getAttribute("data-info") === "pzday") return pzOpen(btn);   // Т257 т. 7: „Пауза“ (само под ключа)
     var key = btn.getAttribute("data-info"), f = INFO[key], same = IPOP && IPOP.btn === btn;
     var par = !same && f && IPOP && !IPOP.par && IPOP.pop.contains(btn) ? IPOP : null;   // Т231 (Chris 27.11 20:2x): ⓘ в отворен балон („Тренировки“, „График“) — балонът на ⓘ застава върху него; затваряне → обратно в него
     if (btn.id === "brandBtn") nflSeen("victus");   // Т144д
@@ -11745,6 +11759,10 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     stale: "06:00"                           // „сметнато до ДД.ММ“ — ако след 06:00 сметката не е за вчера
   };
   var MN_INFO = {   // Т257 (т. 5): ⓘ — черновите от пробата v19.4 (#infoA / #infoB), без треньора; одобрението — от Chris при прегледа
+    pz_info: { t: "Пауза", b: [   // Т257 т. 7 (DEC-0273): чернова — одобрява Chris при прегледа
+      "Пауза — дни, в които си болен, пиеш лекарства, нямаш апетит или имаш травма. Отбележи началото, а когато свърши — и края.",
+      "Тези дни не влизат в сметката и целта не се проверява, докато трае паузата. Отметките „без апетит“ и „на лекарства“ показват колко е сериозно.",
+      "Смяната в тренировките не е пауза — тя се вижда от „Тренировки“."] },
     mz_day: { t: "Защо тези числа", b: [
       "Целта е колко да ядеш на ден. Тя тръгва от изяденото средно в първите 21 дни и не се мени от ден на ден — проверява се веднъж седмично, в понеделник.",
       "Второто число е колко ядеш средно в последните 21 дни и какво прави теглото ти при това. То се смята всеки ден, затова леко мърда.",
@@ -11762,7 +11780,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       "Когато теглото две поредни седмици не върви към желаното, целта се проверява и при нужда се сменя."] }
   };
   function mnKey() { var on = !MN.off && (COACH_SELF || COACH_OWN); MN.on = on; document.documentElement.classList.toggle("t257k", on); return on; }   // Т257: само своят акаунт на Chris (COACH_SELF — в аппа; COACH_OWN — ?c= на своя)
-  function mnInfo() { if (!MN.on) return; INFO.mz_day = MN_INFO.mz_day; var b = MN_INFO.mz_num.b.slice(); if (mcReg(MC)) b[1] += " Буквите под датата са типът на деня."; INFO.mz_num = { t: MN_INFO.mz_num.t, b: b }; }
+  function mnInfo() { if (!MN.on) return; INFO.pz_info = MN_INFO.pz_info; INFO.mz_day = MN_INFO.mz_day; var b = MN_INFO.mz_num.b.slice(); if (mcReg(MC)) b[1] += " Буквите под датата са типът на деня."; INFO.mz_num = { t: MN_INFO.mz_num.t, b: b }; }
   function mnSg(n) { n = Math.round(n); return (n > 0 ? "+" : n < 0 ? "−" : "") + fmtInt(n); }   // ±1 234 (fmtInt е без знак)
   function mnDm(k) { return k ? fmtDate(k).slice(0, 5) : ""; }
   function mnDays(M) {   // 21-те дни: { d, k, p, c, f, fib, w, type, rows } — от модела (MC.days: k · p · fib, ако ги дава — т. 8), иначе от лога (сборът на деня; фибрите — CALC.fib на запис)
@@ -11924,10 +11942,11 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     card.style.setProperty("--mz-rib", MN.eq.rib + "px"); card.style.setProperty("--mz-msg", MN.eq.msg + "px");
   }
   function mnSync() { var c = MN.on && P.hrana ? P.hrana.querySelector(":scope > .card.ldday.mz") : null; mnObserve(c); if (c) mnEq(c); mnSeen(); }
-  function mnSeen() {   // т. 8 б: предложението на модела е показано на треньора („Предложение“ в „Храна“) → „видяно“ в базата веднъж (с 0033, след одобрението)
+  function mnSeen() {   // т. 8 б: предложението на модела е показано на треньора („Предложение“ в „Храна“) → coach_cycle_seen(id) веднъж; грешка / няма функцията — нищо
     var d = MN.on && COACH && current === "hrana" ? mpGet() : null; if (!d || d.seen || !d.id || !P.hrana || !P.hrana.querySelector(":scope > .card.ldmp")) return;
     MN.seenAsk = MN.seenAsk || {}; if (MN.seenAsk[d.id]) return; MN.seenAsk[d.id] = 1;
-    // Т257 (CDB-GYM 01:43, пазачът db-matches): извикването на базата за „видяно“ — с 0033 (част II, след одобрението); дотогава „видяно“ — само от данните (decisions[].seen)
+    var q; try { q = sb.rpc("coach_cycle_seen", { p_id: d.id }); } catch (x) { return; }
+    safe(Promise.resolve(q)).then(function (r) { var o = r && !r.error ? r.data : null; if (o && o.seen && MC && Array.isArray(MC.decisions)) { MC.decisions.forEach(function (x) { if (x.id === d.id) { x.seen = o.seen; if (!x.state || x.state === "ново") x.state = "видяно"; } }); lgDaySync(); } });
   }
   var MN_RO = null;
   window.addEventListener("resize", function () { if (MN.on) { clearTimeout(MN.rz); MN.rz = setTimeout(mnSync, 120); } });   // Т257: и при завъртане / смяна на ширината
@@ -13947,7 +13966,9 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   //   Отваря се върху балона (както часовникът от балон); докосване извън / Esc / „Отказ“ → без промяна.
   var CC = null;   // { btn, pop, k: "s" | "e", sel, lo, hi, d0 (понеделникът горе вляво), n (седмиците), drag, over, L }
   var CC_W = 280, CC_H = 26, CC_R = 40;   // лицето: 7 колони × 40; редът с дните от седмицата — 26; седмица — 40
+  var CC_KIND = "cy";   // Т257 т. 7: чий е календарът — „Цикъл“ (cy) или „Пауза“ (pz)
   function ccRange(k) {   // → [lo, hi] — кои дни може да се изберат
+    if (CC_KIND === "pz") { var t2 = todayStr(), r2 = pzRun(); return k === "e" && r2 ? [r2.s, t2] : [dayPlus(t2, -20), t2]; }   // паузата: начало — до 20 дни назад; край — от началото до днес (set_pause)
     var t = todayStr(), r = cyRun();
     if (k === "e" && r) { var h = dayPlus(r.s, 10); return [r.s, h < t ? h : t]; }
     return [dayPlus(t, -10), t];
@@ -13977,9 +13998,10 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     layPlace(CC.pop, { ref: b, over: CC.over, y: b.getBoundingClientRect().bottom });
   }
   function ccResize() { ccPlace(); if (CC) ccRender(); }
-  function ccOpen(btn, k) {
+  function ccOpen(btn, k, kind) {
     ccClose();
-    var r = cyRun(), t = todayStr(), lr = ccRange(k), sel = k === "s" ? (r ? r.s : t) : (r && r.e <= t ? r.e : t), del = k === "s" ? !!r : !!r && r.e <= t;
+    CC_KIND = kind === "pz" ? "pz" : "cy";
+    var r = CC_KIND === "pz" ? pzRun() : cyRun(), t = todayStr(), lr = ccRange(k), sel = k === "s" ? (r ? r.s : t) : (r && r.e <= t ? r.e : t), del = k === "s" ? !!r : !!r && r.e <= t;
     if (sel < lr[0] || sel > lr[1]) sel = lr[1];
     var w0 = ccWd(lr[0]), n = Math.ceil((w0 + Math.round((Date.parse(lr[1]) - Date.parse(lr[0])) / 864e5) + 1) / 7);
     var pop = document.createElement("div");
@@ -13987,7 +14009,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     pop.innerHTML = '<div class="tph"></div><svg class="tpdial" viewBox="0 0 280 160" aria-hidden="true" focusable="false"></svg>'
       + '<div class="tpf">' + (del ? '<button type="button" class="tpk tpdel" aria-label="Махни">' + ic("trash") + "</button>" : "") + '<button type="button" class="tpb tpno">Отказ</button><button type="button" class="tpb tpnow">Днес</button><button type="button" class="tpb tpok">Готово</button></div>';
     document.body.appendChild(pop);
-    CC = { btn: btn, pop: pop, k: k, sel: sel, lo: lr[0], hi: lr[1], d0: dayPlus(lr[0], -w0), n: n, drag: false, over: layUnder(btn) };
+    CC = { btn: btn, pop: pop, k: k, sel: sel, lo: lr[0], hi: lr[1], d0: dayPlus(lr[0], -w0), n: n, drag: false, over: layUnder(btn), kind: CC_KIND };
     var CQ = CC; CC.L = layerOpen({ k: "tpcal", st: { tpcal: 1 }, el: pop, close: function () { if (CC === CQ) ccClose(true); } });
     btn.setAttribute("aria-expanded", "true");
     ccPlace(); ccRender(); window.addEventListener("resize", ccResize);
@@ -14037,6 +14059,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     });
   }
   function ccDone(del) {   // „Готово“ / „Махни“ → set_cycle
+    if (CC && CC.kind === "pz") return pzDone(del);   // Т257 т. 7: паузата — set_pause
     if (!CC || CY.busy) return;
     var k = CC.k, sel = CC.sel, r = cyRun(), t = todayStr(), s, e;
     ccClose(true);
@@ -14062,6 +14085,109 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       CY.busy = false;
       if (!res || res.error || res.data !== true) { CY.days = prev; CY.err = true; }
       cyPopSync(); cyRender();
+    });
+  }
+  // ════════ Т257 т. 7 (DEC-0273; Chris 07.12 22:33 „съгласен с бутона, но да има и тикче без апетит и на лекарства“): „ПАУЗА“ — САМО ПОД КЛЮЧА ════════
+  //   До „Цикъл“, същият вид и календар (ccOpen …, "pz"): „Начало“ · „Край“ (с датите, щом ги има) + отметките „Без апетит“ · „На лекарства“. Записът —
+  //   set_pause(p_token, p_start, p_end, p_no_appetite, p_meds) (миграцията 0032; S\t274_api.md): без край — отворена (p_end = null); „Махни“ при „Начало“ —
+  //   p_start = null (цялата); при „Край“ — краят (пак отворена). Сегашната — последният елемент на pauses, свършил до днес − 20 или течащ. Отметките без пауза —
+  //   за следващото „Начало“; при пауза — записват се веднага. Без функцията в базата — „Още не е включено.“ (нищо не се сменя). Без право на запис
+  //   (огледалото, ?c= без токен) — бутонът бледо, балонът само за четене: датите и отметките се виждат (DEC-0273 — отбелязва само човекът).
+  var PZ_UI = { busy: false, err: "", na: false, meds: false };
+  var PZ_ERR = { off: "Още не е включено.", fail: "Неуспешно. Опитай пак." };
+  function pzRun() {   // сегашната пауза → { s, e, na, meds } | null
+    var L = PZ.list, x = L.length ? L[L.length - 1] : null, t = todayStr(); if (!x) return null;
+    var s = String(x.from).slice(0, 10), e = String(x.to || x.from).slice(0, 10);
+    return e >= dayPlus(t, -20) ? { s: s, e: e, na: x.no_appetite === true, meds: x.meds === true } : null;
+  }
+  function pzWho() { return !!CAN_WRITE; }
+  function pzBtnHtml() {
+    if (!MN.on) return "";
+    var on = !!PZ.days[todayStr()];
+    return '<button type="button" class="lm dtb pzb' + (on ? " on" : "") + (pzWho() ? "" : " ro") + '" id="pzBtn" data-info="pzday" aria-haspopup="dialog" aria-expanded="false" aria-controls="infoPop">Пауза</button>';
+  }
+  function pzRender() {
+    var box = document.getElementById("pzBox"); if (!box) return;
+    var b = document.getElementById("pzBtn"); if (!b) { box.innerHTML = pzBtnHtml(); return; }
+    b.classList.toggle("on", !!PZ.days[todayStr()]);
+  }
+  function pzChips() {   // „Начало“ · „Край“ (краят — щом е днес или по-рано: отворената пауза още няма край) + отметките
+    var r = pzRun(), t = todayStr(), ed = r && r.e <= t ? r.e : null, ro = !pzWho(), na = r ? r.na : PZ_UI.na, md = r ? r.meds : PZ_UI.meds;
+    function chip(k, lab, d, dis) { return '<button type="button" class="dtchip' + (d ? " on" : "") + '" data-pz="' + k + '" aria-pressed="' + !!d + '" aria-haspopup="dialog" aria-expanded="false"' + (dis ? " disabled" : "") + ">" + lab + (d ? " · " + esc(ldnDm(d)) : "") + "</button>"; }
+    function mk(k, lab, on) { return '<button type="button" class="dtchip pzmk' + (on ? " on" : "") + '" data-pzm="' + k + '" role="checkbox" aria-checked="' + on + '"' + (ro ? " disabled" : "") + ">" + lab + "</button>"; }
+    return '<div class="dtc">' + chip("s", "Начало", r ? r.s : null, ro) + chip("e", "Край", ed, ro || !r) + '</div><div class="dtc pzm">' + mk("na", "Без апетит", na) + mk("meds", "На лекарства", md) + "</div>";
+  }
+  function pzPopHtml() { return '<div class="pzc">' + pzChips() + "</div>" + (PZ_UI.err ? '<div class="ok show err dte">' + esc(PZ_UI.err) + "</div>" : ""); }
+  function pzPopSync() {
+    var p = IPOP && IPOP.pop.classList.contains("pzpop") ? IPOP.pop : null; if (!p) return;
+    var c = p.querySelector(".pzc"), h = pzChips(); if (c && c.innerHTML !== h) c.innerHTML = h;
+    var e = p.querySelector(".dte");
+    if (PZ_UI.err && !e) p.insertAdjacentHTML("beforeend", '<div class="ok show err dte">' + esc(PZ_UI.err) + "</div>");
+    else if (PZ_UI.err && e) e.textContent = PZ_UI.err;
+    else if (!PZ_UI.err && e) e.parentNode.removeChild(e);
+  }
+  function pzOpen(btn) {   // = cyOpen; без право на запис — само за четене
+    var same = !!IPOP && (IPOP.btn === btn || (!!IPOP.par && IPOP.par.btn === btn));
+    infoClose(false, false, !same);
+    if (same || !MN.on) return;
+    PZ_UI.err = "";
+    var pop = document.createElement("div");
+    pop.className = "ipop dtpop pzpop lay" + (pzWho() ? "" : " pzro"); pop.id = "infoPop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "Пауза"); pop.setAttribute("data-info", "pzday"); pop.tabIndex = -1;
+    pop.innerHTML = '<div class="iph"><b class="ipht">Пауза' + infoBtn("pz_info") + '</b><button type="button" class="ipx" aria-label="Затвори">' + ic("close") + "</button></div>" + pzPopHtml();
+    document.body.appendChild(pop);
+    IPOP = { btn: btn, pop: pop, sync: pzPopSync };
+    btn.setAttribute("aria-expanded", "true");
+    infoPlace(); window.addEventListener("resize", infoPlace);
+    popFit(pop);
+    ipPush();
+    pop.querySelector(".ipx").addEventListener("click", function () { infoClose(true); });
+    pop.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest(".dtchip"); if (!b || b.disabled || PZ_UI.busy || !pzWho()) return;
+      if (b.hasAttribute("data-pz")) ccOpen(b, b.getAttribute("data-pz"), "pz");
+      else if (b.hasAttribute("data-pzm")) pzMark(b.getAttribute("data-pzm"));
+    });
+    try { pop.focus({ preventScroll: true }); } catch (x) {}
+  }
+  function pzOpenEnd(r) { return !r || r.e > todayStr() ? null : r.e; }   // краят за записа: отворената (след днес) — null
+  function pzMark(k) {   // отметката: при пауза — записва се веднага (за целия период); без пауза — за следващото „Начало“
+    var r = pzRun();
+    if (!r) { PZ_UI[k] = !PZ_UI[k]; PZ_UI.err = ""; pzPopSync(); return; }
+    pzSave(r.s, pzOpenEnd(r), k === "na" ? !r.na : r.na, k === "meds" ? !r.meds : r.meds);
+  }
+  function pzDone(del) {   // „Готово“ / „Махни“ от календара
+    if (!CC || PZ_UI.busy) return;
+    var k = CC.k, sel = CC.sel, r = pzRun(), s, e;
+    ccClose(true);
+    var na = r ? r.na : PZ_UI.na, md = r ? r.meds : PZ_UI.meds;
+    if (k === "s") {
+      if (del) { if (!r) return; pzSave(null, null, false, false); return; }
+      s = sel; e = r && pzOpenEnd(r) && r.e >= sel ? r.e : null;   // отбелязаният край остава, щом е след началото; иначе — отворена
+    } else {
+      if (!r) return;
+      s = r.s; e = del ? null : sel;
+    }
+    if (r && s === r.s && e === pzOpenEnd(r)) return;   // нищо не се сменя
+    pzSave(s, e, na, md);
+  }
+  function pzSave(s, e, na, md) {   // изборът се вижда веднага; отказ / грешка → връща се, балонът казва защо
+    if (!pzWho() || PZ_UI.busy) return;
+    var prev = { days: Object.assign({}, PZ.days), list: PZ.list.slice() }, r = pzRun(), t = todayStr(), d;
+    if (r) { for (d = r.s; d <= r.e; d = dayPlus(d, 1)) delete PZ.days[d]; }
+    if (!s) { if (r) PZ.list.pop(); }
+    else {
+      var to = e || (dayPlus(s, 6) > t ? dayPlus(s, 6) : t), row = { from: s, to: to, no_appetite: !!na, meds: !!md };
+      if (r && s <= r.e) PZ.list[PZ.list.length - 1] = row; else PZ.list.push(row);
+      for (d = s; d <= to; d = dayPlus(d, 1)) PZ.days[d] = true;
+    }
+    PZ_UI.busy = true; PZ_UI.err = ""; pzPopSync(); pzRender();
+    var q; try { q = wr("set_pause", { p_token: token, p_start: s, p_end: e, p_no_appetite: !!na, p_meds: !!md }); } catch (x) { q = Promise.reject(x); }
+    safe(Promise.resolve(q)).then(function (res) {
+      PZ_UI.busy = false;
+      var er = res && res.error, off = !!er && (er.code === "PGRST202" || /Could not find the function/i.test(String(er.message || "")));
+      if (!res || er || res.data !== true) { PZ.days = prev.days; PZ.list = prev.list; PZ_UI.err = off ? PZ_ERR.off : PZ_ERR.fail; }
+      else if (!r && s) { PZ_UI.na = false; PZ_UI.meds = false; }   // отметките — вече на паузата
+      pzPopSync(); pzRender();
+      if (logFull()) lgDaySync();   // статусът „Пауза“ на „Денят“
     });
   }
   document.addEventListener("click", function (e) {   // календарът: докосване извън → без промяна (както часовникът); по своя бутон — само затваря
@@ -14618,7 +14744,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   window.__app.t254shr = function (a) { shrSet(a); };   // Т254: „От абонатите“ — само тестът (в базата функцията я няма)
   window.__app.t250 = function () { return { on: KU.on, key: kuKey() }; };   // Т250: ключът на кухнята и лога по черновата
   window.__app.t257 = function () { var X = MN.x; return { on: MN.on, key: document.documentElement.classList.contains("t257k"), n: MN.n, sel: MN.sel, mside: MN.mside, eq: MN.eq, st: X ? X.st : null, fc: X ? X.fc : null, fcK: X ? X.fcK : null, lvl: X ? X.lvl : null, since: X ? X.since : null, startM: X ? X.startM : null, dir: X ? X.dir : null, stale: X ? X.stale : null, R: MN_R }; };   // Т257: ключът и посланието
-  window.__app.t257old = function () { MN.off = true; mnKey(); MN.x = null; delete INFO.mz_day; delete INFO.mz_num; var c = P.hrana && P.hrana.querySelector(":scope > .card.ldday"); if (c) c.__h = null; if (P.hrana) lgDaySync(); };   // Т257: само старите тестове на своя акаунт — картата по модела отпреди (Т242)
+  window.__app.t257pz = { st: function () { return { days: Object.keys(PZ.days).sort(), list: PZ.list.slice(), run: pzRun(), ui: Object.assign({}, PZ_UI) }; }, reload: function () { dtLoad(); } };   // Т257 т. 7: паузата
+  window.__app.t257old = function () { MN.off = true; mnKey(); MN.x = null; delete INFO.mz_day; delete INFO.mz_num; delete INFO.pz_info; var c = P.hrana && P.hrana.querySelector(":scope > .card.ldday"); if (c) c.__h = null; if (P.hrana) lgDaySync(); };   // Т257: само старите тестове на своя акаунт — картата по модела отпреди (Т242)
   window.__app.t250plus = { st: function () { return { mk: Object.assign({}, FIT.mk || {}), fav: Object.keys(FIT.fav || {}), src: Object.assign({}, KIT.srcOf || {}) }; },   // Т250ж+: роботът — знаците и „откъде е“ в паметта
     reload: function () { FIT.mk = {}; FIT.fav = {}; KIT.srcOf = {}; return Promise.all([fitLoad(), kitVerLoad()]); } };   // … и „презареждането“: паметта — празна, четенето — както при зареждане
   window.__app.t247mv = function () { return { t: MV_T, ease: MV_EASE, acc: ACC_MS }; };   window.__app.accStop = accStop;   // Т247 Е2: таблицата на скоростите (за проверката CSS = JS); краят на движението (тестовете във виртуално време)
