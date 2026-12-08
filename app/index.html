@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.119.0">
+<meta name="version" content="v1.119.1">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -11815,7 +11815,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     late: "22:00", early: "04:00",           // „след 22:00“ (и след полунощ до 04:00 — смени)
     p25: 25, p10: 10,                        // белтък на хранене: ≥ 25 г · под 10 г
     fib: 14,                                 // фибри — 14 г на 1 000 ккал (целта)
-    stale: "06:00"                           // „сметнато до ДД.ММ“ — ако след 06:00 сметката не е за вчера
+    stale: "06:00",                          // „сметнато до ДД.ММ“ — ако след 06:00 сметката не е за вчера
+    normStep: 25                             // Т257ж+ (DEC-0268): смяна на нормата = разлика в ккал от предишната ≥ 25 (закръглянето на нормите — N-037); по-малко — същата норма, периодът продължава от по-ранната дата
   };
   var MN_INFO = { pz_info: INFO.pz_info, mz_day: INFO.mz_day, mz_num: INFO.mz_num };   // Т257ж: текстовете — основните ключове в INFO (за всички); тук — препратки (mnInfo: + изречението за смените в mz_num)
   function mnKey() { var on = !MN.off; MN.on = on;   /* Т257ж (Chris 08.12 12:38, 12:42): ЗА ВСИЧКИ — клиентите, своят акаунт, ?c= и „като клиента“; MN.off — само старите тестове (__app.t257old) */ document.documentElement.classList.toggle("t257k", on); if (on && !MN.fr && document.fonts && document.fonts.ready) { MN.fr = 1; document.fonts.ready.then(function () { setTimeout(function () { if (MN.on && typeof mnSync === "function") mnSync(); }, 0); }); } return on; }   // Т257: само своят акаунт на Chris (COACH_SELF — в аппа; COACH_OWN — ?c= на своя)
@@ -11856,7 +11857,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function mnMarked(map) { var t = todayStr(), i; for (i = 0; i < 7; i++) if (map[dayPlus(t, -i)]) return true; return false; }   // отбелязан ден в последните 7
   function mnStartM(t) {   // стартът = средното (не е смяна): целта е първата одобрена — тялото се гледа по 21-те дни още от първия ден
     var h = ftHist(); if (!h || !t.from) return true;
-    return !h.filter(ftApproved).some(function (r) { return String(r.from).slice(0, 10) < t.from; });
+    return mnNormRuns(t).length <= 1;   // Т257ж+: почти същите ккал (под MN_R.normStep) — не е смяна
   }
   function mnFocusAt(L, e, t, st) {   // фокусът за 7-те дни, свършващи в ден e (индекс): данните → белтъкът < 80 % → калориите (надежден запис, над прага) → белтъкът < 90 % → „продължавай“
     if (st.data) return "data";
@@ -11871,7 +11872,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var t = mcT(M), tr = M.trend || {}, L = mnDays(M), isF = mnFullOf(L), A21 = mnAvg(L, isF), R = Math.round, td = todayStr();
     var d1 = M.d1 ? String(M.d1).slice(0, 10) : L.length ? L[L.length - 1].d : "", pct = mcN(tr.pct) ? Number(tr.pct) : 0;
     var W = mnWl(L, L.filter(isF).length), des = mcN(M.desired) ? Number(M.desired) : null, dir = mnDir(M), startM = mnStartM(t);
-    var since = t.from ? Math.max(0, dayDiff(t.from, td) + 1) : 0, SL = L.filter(function (o) { return !t.from || o.d >= t.from; }), SA = mnAvg(SL, isF), fd = SA.n;
+    var from = t.from ? mnFrom(t) : "";   // Т257ж+: началото на периода (презаписването с ±2 ккал не го мести)
+    var since = from ? Math.max(0, dayDiff(from, td) + 1) : 0, SL = L.filter(function (o) { return !from || o.d >= from; }), SA = mnAvg(SL, isF), fd = SA.n;
     var band = Math.max(MN_R.bandMin, R(t.kc * MN_R.band)), sk = SA.kc != null && (fd >= MN_R.foodDays || !startM) ? SA.kc : A21.kc, sp = SA.p != null && (fd >= MN_R.foodDays || !startM) ? SA.p : A21.p;
     var dif = sk != null ? sk - t.kc : 0, stale = !!d1 && (d1 < dayPlus(td, -2) || (d1 < dayPlus(td, -1) && nowHM() >= MN_R.stale));
     var lvl = W.lv, st;
@@ -11909,7 +11911,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     else if (cur === "p") fc = ["Белтъкът", "средно " + (W7.p != null ? W7.p : "—") + " г при норма " + R(t.p) + " г."];
     else if (cur === "k") { var dk = (W7.kc != null ? W7.kc : sk) - t.kc; fc = ["Калориите", "нормата за деня — средно с около " + fmtInt(R(Math.abs(dk) / 50) * 50) + " ккал " + (dk > 0 ? "над" : "под") + " нея."]; }
     else fc = ["Продължавай", "така."];
-    return { t: t, tr: tr, L: L, isF: isF, A21: A21, W: W, lvl: lvl, st: st, fc: fc, fcK: cur, dir: dir, des: des, startM: startM, since: since, fd: fd, sk: sk, sp: sp, dif: dif, band: band, pct: pct, d1: d1, stale: stale };
+    return { t: t, from: from, tr: tr, L: L, isF: isF, A21: A21, W: W, lvl: lvl, st: st, fc: fc, fcK: cur, dir: dir, des: des, startM: startM, since: since, fd: fd, sk: sk, sp: sp, dif: dif, band: band, pct: pct, d1: d1, stale: stale };
   }
   var MN_KK = { good: "mz-good", mid: "mz-mid", att: "mz-att", hold: "mz-hold" };
   var MN_WHY = {   // Т257в (Chris 09:54, 10:07; DEC-0276 т. 3): гърбът на кутията — обяснението защо (пробата v25, ST[].why — дословно; без заглавие)
@@ -11953,7 +11955,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var t = X.t;
     if (back) { var sb = X.stale ? "сметнато до " + mnDm(X.d1) : X.L.length ? mnDm(X.L[0].d) + " – " + mnDm(X.L[X.L.length - 1].d) : "";
       return '<div class="ch ldb"><span class="ttl">Числата</span><span class="sub' + (X.stale ? " mz-stale" : "") + '">' + esc(sb) + "</span>" + ldFlipBtn() + infoBtn("mz_num") + "</div>"; }
-    var sub = X.stale ? "сметнато до " + mnDm(X.d1) : COACH ? "като клиента" : t.from ? "от " + mnDm(t.from) + (X.since ? " · ден " + X.since : "") : "";   // Т257в (Chris 08:51, 08:55): „Норма“ · числото срещу нея · „от ДД.ММ · ден N“
+    var sub = X.stale ? "сметнато до " + mnDm(X.d1) : COACH ? "като клиента" : X.from ? "от " + mnDm(X.from) + (X.since ? " · ден " + X.since : "") : "";   // Т257в (Chris 08:51, 08:55): „Норма“ · числото срещу нея · „от ДД.ММ · ден N“
     return '<div class="ch mz-nh"><span class="ttl"><span class="mz-tt">Норма</span><span class="sub' + (X.stale ? " mz-stale" : "") + '">' + esc(sub) + '</span></span><span class="mz-nv">' + fmtInt(t.kc) + " <small>ккал</small></span>" + ldFlipBtn() + infoBtn("mz_day") + "</div>";
   }
   function mnCardHtml(M) {   // Т257: лицето или гърбът (LD.bk)
@@ -12102,14 +12104,18 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var sd = MN.sel != null ? L[MN.sel] : null;
     return h + "</div>" + '<div class="mz-selln">' + (sd ? WD_SHORT[new Date(sd.d + "T12:00:00Z").getUTCDay()] + " " + mnDm(sd.d) + " · <b>" + (sd.k != null ? fmtInt(sd.k) : "—") + "</b> ккал" + (sd.p != null ? " · белтък " + R(sd.p) + " г" : "") : "натисни стълба — денят и белтъкът") + "</div>";
   }
-  function mnNorms(X) {   // нормите по периоди: одобрените от FT.hist (ккал — котвата), до днес; няма ли — сегашната
-    var h = ftHist(), td = todayStr(), L = [];
+  function mnNorms(X) { return mnNormRuns(X.t); }
+  function mnNormRuns(t) {   // нормите по периоди: одобрените от FT.hist (ккал — котвата) до днес + сегашната от модела; разлика под MN_R.normStep ккал от предишната — същата норма
+    var h = ftHist(), td = todayStr(), L = [], X = { t: t };
     var cur = X.t.from && X.t.from <= td ? X.t.from : "";
     if (h) h.filter(ftApproved).forEach(function (r) { var f = String(r.from).slice(0, 10); if (/^\d{4}-\d{2}-\d{2}$/.test(f) && f <= td && (!cur || f < cur)) L.push([f, ftKc(r)]); });
     L.sort(function (a, b) { return a[0].localeCompare(b[0]); });
     if (cur) L.push([cur, X.t.kc]);   // сегашната — от модела (същото „от“ и число като в заглавката)
-    return L;
+    var R = [];   // Т257ж+: периодите — почти същите ккал (под прага) продължават предишния: датата — по-ранната, числото — последното
+    L.forEach(function (n) { var p = R[R.length - 1]; if (p && Math.abs(n[1] - p[1]) < MN_R.normStep) p[1] = n[1]; else R.push([n[0], n[1]]); });
+    return R;
   }
+  function mnFrom(t) { var R = mnNormRuns(t); return R.length ? R[R.length - 1][0] : t.from; }   // Т257ж+: откога е сегашната норма (началото на периода ѝ)
   function mnPath(X) {   // Т257в: „Пътят“ — линия на времето (пробата v25, timeBlk)
     var td = todayStr(), G = logGroups(), lf = typeof lfOn === "function" && lfOn() && F.from ? String(F.from).slice(0, 10) : "";
     var log0 = lf || (G.length ? G[G.length - 1].day : X.L.length ? X.L[0].d : td), norms = mnNorms(X), w0 = X.L.length ? X.L[0].d : td, w1 = X.L.length ? X.L[X.L.length - 1].d : td;
@@ -12251,7 +12257,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     kv("посоката", X.dir ? esc(X.dir) + (X.des != null && mcN(tr.kg) ? " — желаното " + ldnF1(X.des) + " ↔ " + ldnF1(Number(tr.kg)) + " (" + mcSg1((X.des - Number(tr.kg)) / Number(tr.kg) * 100) + " %)" : "") : "няма" + (X.des == null ? " (без желано тегло)" : ""));
     if (mcN(tr.pct)) { var sp = MN_R.speed[X.dir]; kv("скоростта", mcSg2(Number(tr.pct)) + " % / седм." + (mcN(c.se) ? " ± " + mcF2(Number(c.se)) : "") + (sp ? " · целево " + mcSg2(sp[0]) + " … " + mcSg2(sp[1]) : ""), sp && (X.pct < sp[0] || X.pct > sp[1]) ? "warn" : ""); }
     var NN = mnNorms(X); if (NN.length) kv("нормата", NN.map(function (n) { return fmtInt(n[1]) + " от " + mnDm(n[0]); }).join(" → ") + (NN.length > 1 ? (NN[NN.length - 1][1] > NN[NN.length - 2][1] ? " (вдигната)" : " (свалена)") : "") + (!X.startM && X.since < 21 ? " · нов период — ден " + X.since + " от 21" : ""));   // Т257в
-    kv("стартът", (s.started_on ? "ден 21 — " + esc(mnDm(String(s.started_on).slice(0, 10))) : s.started ? "с нормата отпреди модела" : "—") + " · " + (X.startM ? "нормата = средното (не е смяна)" : "смяна") + (t.from ? " · от " + mnDm(t.from) : ""));
+    kv("стартът", (s.started_on ? "ден 21 — " + esc(mnDm(String(s.started_on).slice(0, 10))) : s.started ? "с нормата отпреди модела" : "—") + " · " + (X.startM ? "нормата = средното (не е смяна)" : "смяна") + (X.from ? " · от " + mnDm(X.from) : ""));
     if (dc[0]) kv("понеделник " + esc(mnDm(String(dc[0].day || "").slice(0, 10))), esc((dc[0].code || "") + (dc[0].why ? " — " + dc[0].why : "")));
     var g = M.guard || {}, gh = mcN(g.h) && Number(g.h) > 0 ? Number(g.h) / 100 : 0, gp = [];
     if (gh && mcN(tr.kg)) gp.push("ИТМ " + ldnF1(Number(tr.kg) / gh / gh)); if (gh && X.des != null) gp.push("при желаното " + ldnF1(X.des / gh / gh)); if (mcN(g.floor)) gp.push("над " + fmtInt(Number(g.floor)));
