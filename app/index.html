@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.121.1">
+<meta name="version" content="v1.121.2">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -11855,6 +11855,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       if (DT.late) note = (note ? note + " · " : "") + CY_LATE;   // Т244 (DEC-0204): цикълът е отбелязан късно — предложението е сметнато без тези дни
       if (p.review) sg.push("под " + fmtInt(mcN(g.floor) ? Number(g.floor) : 1400) + " — прегледай");
       if (p.ask) sg.push("ИТМ при желаното 18,5–20 — само с твоето одобрение");
+      if (K7.on && Array.isArray(MC.remind) && MC.remind.map(String).indexOf(String(d.id)) >= 0 && /^\d{4}-\d{2}-\d{2}/.test(String(d.day || ""))) { var rn = Math.max(0, dayDiff(String(d.day).slice(0, 10), todayStr())); sg.push("без отговор " + rn + (rn === 1 ? " ден" : " дни")); }   // Т257м (в, N-104 v2): от датата на предложението до днес
       h = '<div class="ln-blk"><p class="mp-w"><b>' + esc(d.code || "") + "</b> · " + esc(ldnDm(String(d.day || "").slice(0, 10))) + (d.why ? " · " + esc(d.why) : "") + "</p>"
         + (note ? '<p class="mp-w">' + esc(note) + "</p>" : "")
         + (sg.length ? '<div class="mp-sg">' + sg.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div>" : "")
@@ -11999,8 +12000,17 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     normStep: 25                             // Т257ж+ (DEC-0268): смяна на нормата = разлика в ккал от предишната ≥ 25 (закръглянето на нормите — N-037); по-малко — същата норма, периодът продължава от по-ранната дата
   };
   var MN_INFO = { pz_info: INFO.pz_info, mz_day: INFO.mz_day, mz_num: INFO.mz_num };   // Т257ж: текстовете — основните ключове в INFO (за всички); тук — препратки (mnInfo: + изречението за смените в mz_num)
-  function mnKey() { var on = !MN.off; MN.on = on; K7.on = on && !!(COACH_SELF || COACH_OWN) && !VIEW_AS; document.documentElement.classList.toggle("t257s", K7.on);   /* Т257к Г: ключът на новото */   /* Т257ж (Chris 08.12 12:38, 12:42): ЗА ВСИЧКИ — клиентите, своят акаунт, ?c= и „като клиента“; MN.off — само старите тестове (__app.t257old) */ document.documentElement.classList.toggle("t257k", on); if (on && !MN.fr && document.fonts && document.fonts.ready) { MN.fr = 1; document.fonts.ready.then(function () { setTimeout(function () { if (MN.on && typeof mnSync === "function") mnSync(); }, 0); }); } return on; }   // Т257: само своят акаунт на Chris (COACH_SELF — в аппа; COACH_OWN — ?c= на своя)
-  function mnInfo() { if (!MN.on) return; INFO.pz_info = MN_INFO.pz_info; INFO.mz_day = MN_INFO.mz_day; var b = MN_INFO.mz_num.b.slice(); if (mcReg(MC)) b[1] += " Буквите под датата са типът на деня."; INFO.mz_num = { t: MN_INFO.mz_num.t, b: b }; }
+  function mnKey() { var on = !MN.off; MN.on = on; K7.on = on && !!(COACH_SELF || COACH_OWN) && !VIEW_AS; document.documentElement.classList.toggle("t257s", K7.on); mnInfoK7();   /* Т257к Г: ключът на новото; Т257м — текстовете при ключа */   /* Т257ж (Chris 08.12 12:38, 12:42): ЗА ВСИЧКИ — клиентите, своят акаунт, ?c= и „като клиента“; MN.off — само старите тестове (__app.t257old) */ document.documentElement.classList.toggle("t257k", on); if (on && !MN.fr && document.fonts && document.fonts.ready) { MN.fr = 1; document.fonts.ready.then(function () { setTimeout(function () { if (MN.on && typeof mnSync === "function") mnSync(); }, 0); }); } return on; }   // Т257: само своят акаунт на Chris (COACH_SELF — в аппа; COACH_OWN — ?c= на своя)
+  // Т257м (Chris 09.12 10:20 „приемам текстовете действай“; PLAN Т257м — дословно): под ключа t257s — (1) „Какво следва?“ b[0]; (2) „Числата“ — „Пътят“;
+  //   (3) „Числата“ — нов абзац „Как ядеш“ след него; (4) нов ⓘ mz_pre на картата „Преди анализа“. Вън от ключа — старите текстове.
+  var MN_K7_TX = { log0: "Логът продължава и след 21-те дни: броячът показва колко дни си писал, без край. Когато нещо не върви, отговорът обикновено се вижда в записите от дните преди това.", path: "„Пътят“ най-горе са три реда до днес: колко дни си писал от колко си в аппа (и откога е сегашният период, ако е имало прекъсване), сегашната норма и от кой ден е, и теглото — колко тегления има и кога е следващата оценка или проверка.", eat: "„Как ядеш“ брои храненията и хапванията на ден: записите до 45 минути един от друг са едно хранене; хранене е от 300 ккал или 15 г белтък нагоре, по-малкото е хапване. Записи без сметка не се броят.",
+    pre: { t: "Преди анализа", b: ["Тук ще е нормата ти — колко да ядеш на ден. Тя идва с анализа след 21-те дни лог и се смята по твоите числа, не по формула.", "Дотогава картата не показва числа: първо се събира истинската картина — какво ядеш и какво прави теглото при това.", "Кутията отдолу казва какво е важно сега."] } };
+  function mnInfoK7() {   // при ключа: „Какво следва?“ b[0] (заглавието остава) и mz_pre; „Числата“ — в mnInfo
+    if (!K7.on) return;
+    var ld = INFO.log_done.b.slice(); if (Array.isArray(ld[0]) && ld[0][1] !== MN_K7_TX.log0) { ld[0] = [ld[0][0], MN_K7_TX.log0]; INFO.log_done = { t: INFO.log_done.t, b: ld }; }
+    INFO.mz_pre = MN_K7_TX.pre;
+  }
+  function mnInfo() { if (!MN.on) return; mnInfoK7(); INFO.pz_info = MN_INFO.pz_info; INFO.mz_day = MN_INFO.mz_day; var b = MN_INFO.mz_num.b.slice(); if (mcReg(MC)) b[1] += " Буквите под датата са типът на деня."; if (K7.on && /^„Пътят“/.test(b[2])) b.splice(2, 1, MN_K7_TX.path, MN_K7_TX.eat); /* Т257м (2), (3) */ INFO.mz_num = { t: MN_INFO.mz_num.t, b: b }; }
   function mnSg(n) { n = Math.round(n); return (n > 0 ? "+" : n < 0 ? "−" : "") + fmtInt(n); }   // ±1 234 (fmtInt е без знак)
   function mnDm(k) { if (!k) return ""; var d = fmtDate(k); return K7.on && /^\d{4}-/.test(String(k)) && String(k).slice(0, 4) !== String(new Date().getFullYear()) ? d.slice(0, 6) + String(k).slice(2, 4) : d.slice(0, 5); }   // Т257к (Chris 22:46, 23:01): годината — къса („09.01.27“), само когато не е тази (от днешната дата; и за датите на оценките)
   // ════════ Т257и (Chris 08.12 14:44 „базата решава, аппът само показва“; находките — tools/app/viki/t257z_logika.md): полетата на модела ════════
@@ -12308,7 +12318,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function mnPreX() { return MN.xp = { stale: false, st: { id: "pre21", n: "Преди анализа", k: "hold", ex: "Сега се мери колко храна ти трябва. Нормата идва с анализа след 21-те дни." }, fc: ["Данните", "записвай всичко и се тегли всяка сутрин."] }; }
   function mnPreHtml() {   // лицето — „Норма · с анализа“, кутията „Преди анализа“ (обяснението — на гърба); без числа, без обръщане на картата
     var X = mnPreX(), eq = K7.on && MN.eqp ? ' style="--mz-msg:' + MN.eqp.msg + 'px"' : "";   // последният размер (без подскачане до mnEqPre)
-    return '<div class="card panel ldday ldn mz mzpre" data-key="ld_day"' + eq + '><div class="ch mz-nh"><span class="ttl"><span class="mz-tt">Норма</span><span class="sub">преди анализа</span></span><span class="mz-nv">с анализа</span>' + infoBtn("mz_day") + "</div>"
+    return '<div class="card panel ldday ldn mz mzpre" data-key="ld_day"' + eq + '><div class="ch mz-nh"><span class="ttl"><span class="mz-tt">Норма</span><span class="sub">преди анализа</span></span><span class="mz-nv">с анализа</span>' + infoBtn(K7.on ? "mz_pre" : "mz_day") + "</div>"
       + '<div class="ldsum ln-b mz-f">' + mnMsg(X, MN.mside === "why" ? "why" : "msg") + "</div></div>";
   }
   function mnTurn() {   // Т257в (DEC-0276 т. 5): кутията — в две половини около вертикалната ос (220 + 330 ms), без смяна на височината; „намалено движение“ — наведнъж
@@ -12408,7 +12418,6 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var stop = run > MZP.gap;   // и сега — над 7 празни дни до вчера: сегашен период няма (базата — без cur_from / log_s0)
     var b = /^\d{4}-\d{2}-\d{2}/.test(String(M.log_s0 || "")) ? String(M.log_s0).slice(0, 10) : "";   // от базата (нощното смятане), щом го дава
     if (b && b >= log0 && b <= td) s0 = b;
-    var lf = lfOn() && F.from ? String(F.from).slice(0, 10) : ""; if (lf > s0 && lf <= td) s0 = lf;   // новото начало — нов период
     function cnt(a) { var n = 0; for (k in R) if (k >= a) n++; return n; }
     var G = M.log && typeof M.log === "object" && /^\d{4}-\d{2}-\d{2}/.test(String(M.log.from || "")) && mcN(M.log.n) && mcN(M.log.x) ? M.log : null;   // Б1: от базата (0039 — _mc_log)
     if (G) { var cf = /^\d{4}-\d{2}-\d{2}/.test(String(G.cur_from || "")) ? String(G.cur_from).slice(0, 10) : "";
@@ -12507,14 +12516,14 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var n = L.length, wd = [], we = [], meals = 0, snacks = 0, nd = 0, late = 0, p25 = 0, p10 = 0, mt = 0, tr = 0, R = Math.round;
     L.forEach(function (o) {
       var dw = new Date(o.d + "T12:00:00Z").getUTCDay(); if (X.isF(o)) (dw === 0 || dw === 6 ? we : wd).push(o.k);
-      var rs = o.rows.filter(function (v) { return v.text; }).map(function (v) { var h = hmNum(v.tm); if (h >= 0 && h < 720 && v.e && v.e.created_at && sofiaDay(v.e.created_at) > o.d) h += 1440; return { h: h, v: v }; })   // нощният запис — след полунощ (Т128)
+      var rs = o.rows.filter(function (v) { var n = v.num; return v.text && !!n && (Number(n.k) > 0 || Number(n.p) > 0 || Number(n.c) > 0 || Number(n.f) > 0); }) /* Т257м (а, N-116): без сметка — не се брои */ .map(function (v) { var h = hmNum(v.tm); if (h >= 0 && h < 720 && v.e && v.e.created_at && sofiaDay(v.e.created_at) > o.d) h += 1440; return { h: h, v: v }; })   // нощният запис — след полунощ (Т128)
         .filter(function (x) { return x.h >= 0; }).sort(function (a, b) { return a.h - b.h; }), U = [];
       rs.forEach(function (x) { var u = U[U.length - 1]; if (!u || x.h - u.h1 > MN_R.unit) { u = { h1: x.h, k: 0, p: 0, has: false }; U.push(u); } u.h1 = x.h; if (x.v.num) { u.k += Number(x.v.num.k) || 0; u.p += Number(x.v.num.p) || 0; u.has = true; } });   // до 45 мин от предишния — същото цяло
       if (U.length) nd++;
-      if (rs.some(function (x) { var k = x.v.tm || ""; return k >= MN_R.late || (k && k < MN_R.early); })) late++;
+      if (o.rows.some(function (v) { var k = v.text ? v.tm || "" : ""; return k >= MN_R.late || (k && k < MN_R.early); })) late++;   // „След 22:00“ — всички записи, както досега
       U.forEach(function (u) {
-        if (u.has && u.k < MN_R.mealK && u.p < MN_R.mealP) { snacks++; return; }   // без числата — хранене (не се знае)
-        meals++; if (!u.has) return; mt++; if (u.p >= MN_R.p25) p25++; else if (u.p < MN_R.p10) p10++;
+        if (u.k < MN_R.mealK && u.p < MN_R.mealP) { snacks++; return; }
+        meals++; mt++; if (u.p >= MN_R.p25) p25++; else if (u.p < MN_R.p10) p10++;
       });
       if (TRD[o.d]) tr++;
     });
