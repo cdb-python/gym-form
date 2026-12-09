@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.122.0">
+<meta name="version" content="v1.122.1">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -11749,7 +11749,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function mcT(M) { var t = M.target; return { kc: Number(t.kcal), p: Number(t.p) || 0, c: Number(t.c) || 0, f: Number(t.f) || 0, meals: Number(t.meals) || 0, from: t.from ? String(t.from).slice(0, 10) : "" }; }
   function mcReg(M) {   // режимът по тип ден (от анализа): [{t, m, kc}] — само при хора на смени; иначе null
     var g = M && M.regime; if (!g || typeof g !== "object" || Array.isArray(g)) return null;
-    var L = Object.keys(g).map(function (k) { var o = g[k] || {}; return { t: k, m: Number(o.meals) || 0, kc: Number(o.kcal) || 0 }; }).filter(function (x) { return x.m > 0 && x.kc > 0; });
+    var L = Object.keys(g).map(function (k, i) { var o = g[k] || {}; return { t: k, m: Number(o.meals) || 0, kc: Number(o.kcal) || 0, o: Number(o.order) || 99, i: i }; }).filter(function (x) { return x.m > 0 && x.kc > 0; });
+    L.sort(function (a, b) { return (a.o - b.o) || (a.i - b.i); });   // Т260: редът на смените — по order (мястото в clients.day_types; jsonb подрежда ключовете по дължина); без order — както идват
     return L.length ? L : null;
   }
   function mcAbbr(t) { return String(t).split(/\s+/).filter(Boolean).map(function (w) { return w.charAt(0).toUpperCase(); }).join(""); }   // „След нощна“ → „СН“
