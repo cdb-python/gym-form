@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.122.1">
+<meta name="version" content="v1.122.2">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -2806,6 +2806,11 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   :where(html.t257k) .mz-bar.mz-w7 { max-width: 30px; } :where(html.t257k) .mz-bar.mz-w14 { max-width: 18px; } :where(html.t257k) .mz-bar.mz-w21 { max-width: 12px; width: 86%; }
   :where(html.t257k) .mz-bar.mz-low { opacity: 0.45; }
   :where(html.t257k) .mz-bar.mz-on { background: var(--ink); opacity: 1; }
+  /* Т260б (вариант Б): хапчето с типа на деня под датата — парче от стълба (ширината и цветът му) */
+  .mz-pill { display: grid; place-items: center; box-sizing: border-box; width: 72%; height: 13px; border-radius: 3px; background: var(--lnbar); color: var(--ink); font-size: 9px; font-weight: 800; line-height: 1; letter-spacing: -0.3px; white-space: nowrap; overflow: hidden; }
+  .mz-pill.mz-w7 { max-width: 30px; } .mz-pill.mz-w14 { max-width: 18px; } .mz-pill.mz-w21 { max-width: 12px; width: 86%; font-size: 7px; letter-spacing: -0.4px; }
+  .mz-pill.mz-low { opacity: 0.45; } .mz-pill.mz-on { background: var(--ink); color: var(--card); opacity: 1; } .mz-pill.mz-pill0 { background: none; }
+  .ln-col > .mz-pill { width: 62%; max-width: 24px; }   /* mcWeek — стълбът там е 62 %, max 24 px */
   :where(html.t257k) .mz-tl { position: absolute; left: -2px; right: -2px; height: 0; border-top: 2px dashed var(--ink); }
   :where(html.t257k) .mz-al { position: absolute; left: -2px; right: -2px; height: 0; border-top: 1.5px solid var(--muted); opacity: 0.7; }
   :where(html.t257k) .mz-bv { position: absolute; left: 50%; transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl; color: var(--lnnum); font-size: 10px; font-weight: 700; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -2956,6 +2961,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   html.t257s .card.panel.ldday.mz .mz-col.mz-wk { box-shadow: inset 1px 0 0 var(--mzrim); }
   html.t257s .card.panel.ldday.mz .mz-bar { background: var(--mzbar); }
   html.t257s .card.panel.ldday.mz .mz-bar.mz-on { background: var(--ink); }
+  html.t257s .card.panel.ldday.mz .mz-pill:not(.mz-pill0):not(.mz-on) { background: var(--mzbar); }   /* Т260б: цветът на стълба */
+  html.t257s .card.panel.ldday.mz .mz-lg { line-height: 18px; }   /* Т260б: легендата под графиката — редът е 18 px и когато mnFit смали шрифта (при 7 дни текстът е по-дълъг) — височината не мърда при 7 · 14 · 21 */
   html.t257s .card.panel.ldday.mz .mz-bv.mz-up { background: var(--card); }
   html.t257s .card.panel.ldday.mz .mz-tl { left: -3px; right: -3px; }
   html.t257s .card.panel.ldday.mz .mz-lg b { color: inherit; font-weight: 700; }   /* знаците — 9 px (Т257ф+): с 22 px на пробата редът не се побира и на 375 → пренася се (V-094) */
@@ -11753,7 +11760,10 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     L.sort(function (a, b) { return (a.o - b.o) || (a.i - b.i); });   // Т260: редът на смените — по order (мястото в clients.day_types; jsonb подрежда ключовете по дължина); без order — както идват
     return L.length ? L : null;
   }
-  function mcAbbr(t) { return String(t).split(/\s+/).filter(Boolean).map(function (w) { return w.charAt(0).toUpperCase(); }).join(""); }   // „След нощна“ → „СН“
+  function mcAbbr(t) { var w = String(t).split(/\s+/).filter(Boolean).map(function (x) { return x.charAt(0); }); return w.map(function (c, i) { return i === w.length - 1 ? c.toLocaleUpperCase("bg") : c.toLocaleLowerCase("bg"); }).join(""); }   // Т260б (Chris 16:07): „След нощна“ → „сН“ (беше „СН“); „Дневна“ → „Д“
+  function mcPill(ty, n, low, on) {   // Т260б (вариант Б; пробата v32.4 — .sm-pl): хапчето под датата — ширината и цветът на стълба; ден без тип — празно място със същата височина
+    return '<span class="mz-pill mz-w' + n + (ty ? "" : " mz-pill0") + (low ? " mz-low" : "") + (on ? " mz-on" : "") + '"' + (ty ? ' title="' + esc(mcLow(ty)) + '"' : ' aria-hidden="true"') + ">" + (ty ? esc(mcAbbr(ty)) : "") + "</span>";
+  }
   function mcLow(t) { return String(t).charAt(0).toLocaleLowerCase("bg") + String(t).slice(1); }
   function mcMealRow(M, t) {   // „На хранене“: при смени — по днешния отбелязан тип от режима; иначе — броят хранения на целта; без тях — редът го няма
     var R = Math.round, reg = mcReg(M), cur = reg && M.today_type ? reg.filter(function (x) { return x.t === M.today_type; })[0] : null, kc, m, lab;
@@ -11782,7 +11792,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       return '<div class="ln-col"><div class="ln-bx">' + (k != null ? '<i class="ln-bar" style="height:' + bh.toFixed(1) + 'px"></i>' : "") + '<i class="ln-tl" style="bottom:' + th.toFixed(1) + 'px"></i>'
         + (k != null ? '<span class="ln-v" style="bottom:' + (Math.max(bh, th) + 3).toFixed(1) + 'px">' + fmtInt(R(k)) + "</span>" : "") + "</div>"
         + '<span class="ln-d"><span class="ln-wd">' + (d ? WD_SHORT[new Date(d + "T12:00:00Z").getUTCDay()] + " " : "") + "</span>" + d.slice(8, 10) + "</span>"
-        + (reg ? '<span class="ln-ty">' + (o.type ? esc(mcAbbr(o.type)) : " ") + "</span>" : "") + "</div>";
+        + (reg ? mcPill(o.type, 7, false, false) : "") + "</div>";   // Т260б: същото хапче (един образец)
     }).join("") + "</div>";
   }
   function mcShifts(M) {   // „Храненията по смени“ — само при хора на смени с режим по тип ден
@@ -12411,7 +12421,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       h += '<div class="mz-col' + (mon && i && n > 7 ? " mz-wk" : "") + '"><div class="mz-bx" data-mzsel="' + i + '">' + (o.k != null ? '<i class="mz-bar mz-w' + n + (on ? " mz-on" : "") + (X.isF(o) ? "" : " mz-low") + '" style="height:' + bh.toFixed(1) + 'px"></i>' : "")
         + '<i class="mz-tl" style="bottom:' + th.toFixed(1) + 'px"></i>' + (ah != null ? '<i class="mz-al" style="bottom:' + ah.toFixed(1) + 'px"></i>' : "")
         + (lab ? '<span class="mz-bv' + (on && ins ? " mz-on" : "") + (ins ? "" : " mz-up") + '" style="bottom:' + (ins ? 3 : bh + 2).toFixed(1) + 'px">' + lab + "</span>" : "") + "</div>"
-        + '<span class="mz-d">' + day + "</span>" + (reg && n === 7 ? '<span class="ln-ty">' + (o.type ? esc(mcAbbr(o.type)) : " ") + "</span>" : "") + "</div>";
+        + '<span class="mz-d">' + day + "</span>" + (reg ? mcPill(o.type, n, o.k != null && !X.isF(o), on) : "") + "</div>";   // Т260б (Chris 15:55–16:12, вариант Б): хапчето — при 7 · 14 · 21
     });
     var sd = MN.sel != null ? L[MN.sel] : null;
     return h + "</div>" + '<div class="mz-selln">' + (sd ? WD_SHORT[new Date(sd.d + "T12:00:00Z").getUTCDay()] + " " + mnDm(sd.d) + " · <b>" + (sd.k != null ? fmtInt(sd.k) : "—") + "</b> ккал" + (sd.p != null ? " · белтък " + R(sd.p) + " г" : "") : "натисни стълба — денят и белтъкът") + "</div>";
