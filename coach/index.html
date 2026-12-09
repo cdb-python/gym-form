@@ -520,7 +520,7 @@
     if (w == null) return ["Мерки " + (r.last_meas_day ? "<b>" + ddmm(r.last_meas_day) + "</b>" : "—"), grps(th, true)];
     var a = '<b class="n w5">' + num1(w) + "</b>" + NB + "кг", b;
     if (r.prev_weight != null && r.prev_weight_day && r.last_weight_day) {
-      var d = Math.round((w - r.prev_weight) * 10) / 10, ww = r.coach_self === true ? WWS[r.client_id] : null;
+      var d = Math.round((w - r.prev_weight) * 10) / 10, ww = WWS[r.client_id] || null;   // Т259б: за всички редове
       if (ww) a += ww === "малко данни" ? "" : " " + (ww === "стои" ? '<span class="dl">=</span>' : '<span class="dl ' + (ww === "качва се" ? "dup" : "ddown") + '">' + (ww === "качва се" ? "↑" : "↓") + "</span>");   // Т259а: по думата на прочита
       else a += " " + (d === 0 ? '<span class="dl">=</span>' : '<span class="dl ' + (d > 0 ? "dup" : "ddown") + '">' + (d > 0 ? "↑" : "↓") + num1(Math.abs(d)) + "</span>");
       b = nn(dayDiff(r.prev_weight_day, r.last_weight_day)) + NB + "д";
