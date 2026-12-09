@@ -520,8 +520,9 @@
     if (w == null) return ["Мерки " + (r.last_meas_day ? "<b>" + ddmm(r.last_meas_day) + "</b>" : "—"), grps(th, true)];
     var a = '<b class="n w5">' + num1(w) + "</b>" + NB + "кг", b;
     if (r.prev_weight != null && r.prev_weight_day && r.last_weight_day) {
-      var d = Math.round((w - r.prev_weight) * 10) / 10;
-      a += " " + (d === 0 ? '<span class="dl">=</span>' : '<span class="dl ' + (d > 0 ? "dup" : "ddown") + '">' + (d > 0 ? "↑" : "↓") + num1(Math.abs(d)) + "</span>");
+      var d = Math.round((w - r.prev_weight) * 10) / 10, ww = r.coach_self === true ? WWS[r.client_id] : null;
+      if (ww) a += ww === "малко данни" ? "" : " " + (ww === "стои" ? '<span class="dl">=</span>' : '<span class="dl ' + (ww === "качва се" ? "dup" : "ddown") + '">' + (ww === "качва се" ? "↑" : "↓") + "</span>");   // Т259а: по думата на прочита
+      else a += " " + (d === 0 ? '<span class="dl">=</span>' : '<span class="dl ' + (d > 0 ? "dup" : "ddown") + '">' + (d > 0 ? "↑" : "↓") + num1(Math.abs(d)) + "</span>");
       b = nn(dayDiff(r.prev_weight_day, r.last_weight_day)) + NB + "д";
     } else b = "<b>" + ddmm(r.last_weight_day || r.last_meas_day) + "</b>";
     return [a, grps([b].concat(th), true)];
@@ -535,6 +536,15 @@
   //   източник и същото правило като в апа (Т132): цел И (собствен акаунт ИЛИ 21 дни лог). coach_food_targets() — едно извикване за
   //   списъка; няма го (старата база) / грешка → картата както досега.
   var FTS = {}, FTP = {};   // Т220 (3): FTP — неодобреното предложение за цел по клиент (coach_food_targets → target.prop, Т220в); няма го → без знак
+  var WWS = {};   // Т259а: думата на прочита на теглото по клиент (coach_weight_words — едно извикване за списъка)
+  function wwsLoad() {
+    var q; try { q = sb.rpc("coach_weight_words"); } catch (x) { return Promise.resolve(); }
+    return Promise.resolve(q).then(function (res) {
+      if (!res || res.error || !Array.isArray(res.data)) return;
+      var m = {}; res.data.forEach(function (x) { if (x && x.client_id && /^(стои|слиза|качва се|малко данни)$/.test(String(x.word || ""))) m[x.client_id] = x.word; });
+      WWS = m; if (!list.classList.contains("hidden")) render();
+    }, function () {});
+  }
   function ftsLoad() {
     var q; try { q = sb.rpc("coach_food_targets"); } catch (x) { return Promise.resolve(); }
     return Promise.resolve(q).then(function (res) {
@@ -679,6 +689,7 @@
   function loadList() {
     if (!ROWS.length) state("Зарежда…");
     ftsLoad();   // Т134: целите — успоредно; идват → картите се пре-рисуват
+    wwsLoad();   // Т259а: думите на прочита на теглото — успоредно
     return sb.rpc("coach_list_clients").then(function (res) {
       if (res.error) { state(/forbidden|42501|permission/i.test(String(res.error.message || res.error.code)) ? "Този акаунт няма достъп до клиентите." : "Списъкът не се зареди. Опитай пак."); outBtn.style.display = "block"; return; }
       ROWS = res.data || [];
