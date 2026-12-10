@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.122.2">
+<meta name="version" content="v1.122.3">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -1621,6 +1621,9 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   #p-razgovor .chatwrap { flex: 1; min-height: 0; display: flex; }
   #p-razgovor .chat { flex: 1; min-height: 0; }
   body.chat-on { padding-bottom: 0; }
+  /* Т261 (Chris 10.12 08:31–08:46): „Разговор“ — заключена рамка: страницата не се превърта, само чатът; горната и долната лента — на мястото си */
+  html.chatlk, html.chatlk body { overflow: hidden; overscroll-behavior: none; }
+  #p-razgovor .chat { overscroll-behavior: contain; }
   /* Т98: Храни › „Храни“ — страницата стои (както „Разговор“), храните са в бокс със собствен скрол; заглавният ред — закрепен горе.
      Само при височина ≥ 500 px (KIT_BOXMQ): хоризонтално на телефона за бокса не остава място → страницата се скролва както досега. */
   @media (min-height: 500px) {
@@ -9038,13 +9041,14 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var S = KB.S, el0 = KB.el; KB.on = false; KB.S = null; KB.el = null; clearTimeout(KB.t);
     document.body.classList.remove("kbopen");
     if (KU.on) { var nvd = document.getElementById("tabs"); if (nvd) nvd.classList.remove("dim"); }   // Т250г (т. 5): лентата се връща светла (не притъмнена от превъртането за полето)
-    var st = KB.stay = mvOn() ? mvStay(S, el0) : null;   // Т247 Е1 (V-062 v3): човекът е още там — екранът стои; страницата — едва при излизане (mvExit)
+    var cht = chatKb(el0), st = KB.stay = mvOn() && !cht ? mvStay(S, el0) : null;   // Т247 Е1 (V-062 v3): човекът е още там — екранът стои; страницата — едва при излизане (mvExit); Т261: не и в „Разговор“
     var kl = document.querySelector("#p-kuhnya .klist.kbk"); if (kl && !(st && st.kit)) { kl.classList.remove("kbk"); kl.style.height = ""; }
     if (S && S.sdd) srchDdPlace(S);   // старото правило (160–420, над лентата); Т247 Е1 — при стоене: до лентата
     if (KU.on) lgDdFix(S);   // Т250и: и отвореният списък в лога (клавиатурата беше на балона за храненето) — пак до лентата
     var on = document.querySelector("nav.tabs button.on"); if (on) { navSlidePlaced = false; navSlide(on.getAttribute("data-tab")); }   // маркерът — скритата лента не е мерена
     if (IPOP) infoPlace();
     layRoom(true);   // Т227: клавиатурата си отиде, лентата е пак видима — мястото отдолу наново (слоевете — по новите си места)
+    if (cht) { chatFit(false); return; }   // Т261: „Разговор“ — рамката на пълната височина, страницата горе
     if (st) { mvKitFill(); return; }   // Т247 Е1: без popUnfit — маркерът (#popSpacer) остава, страницата не слиза
     if (!EAT && !IPOP && !TP && !(FPK && FPK.ov)) popUnfit();   // удължената страница — до края си; балон над нея — той я връща
   }
@@ -9205,7 +9209,24 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     }
     var nw = !KB.on || KB.el !== el;   // Т202: всяко друго поле — лентата скрита; полето и бутонът му — над клавиатурата
     KB.on = true; KB.el = el; document.body.classList.add("kbopen");
+    if (chatKb(el)) { chatFit(true); return; }   // Т261: „Разговор“ — рамката до клавиатурата (без kbFit; при всяка промяна на видимото — и айфонът, offsetTop)
     if (nw || why === "rs") { if (!(KU.on && ancKbFit(el))) kbFit(el); }   // ново поле / клавиатурата смени височината; превъртането от човека — не се пипа; Т250в (v49 т. 3, само при ключа): в лога — табовете горе
+  }
+  // Т261 (Chris 10.12 08:31–08:46): „Разговор“ с клавиатура — рамката (#p-razgovor) точно до видимото над клавиатурата (visualViewport: height, offsetTop —
+  //   и айфонът); полето и „Изпрати“ — залепени над нея (CHAT_GAP), последното съобщение — видимо, ако чатът е бил на дъното. Затваряне — пълната височина, горе.
+  var CHAT_GAP = 0;
+  function chatKb(el) { return !!(el && el.closest && el.closest("#p-razgovor .cform")); }
+  function chatFit(on, quiet) {
+    var p = document.getElementById("p-razgovor"), vv = window.visualViewport; if (!p) return;
+    var ch = p.querySelector(".chat"), f = p.querySelector(".cform"), end = !!ch && ch.scrollTop + ch.clientHeight >= ch.scrollHeight - 4;
+    if (!on || !vv || !f || !p.classList.contains("on")) {
+      if (!p.style.height) return;
+      p.style.height = ""; if (!quiet && window.scrollY) window.scrollTo(0, 0); if (ch && end) ch.scrollTop = ch.scrollHeight; return;
+    }
+    if (window.scrollY) window.scrollTo(0, 0);
+    var d = vv.offsetTop + vv.height - CHAT_GAP - f.getBoundingClientRect().bottom;
+    if (Math.abs(d) >= 0.5) p.style.height = Math.max(120, p.getBoundingClientRect().height + d).toFixed(1) + "px";
+    if (ch && end) ch.scrollTop = ch.scrollHeight;
   }
   (function kbWire() {
     var vv = window.visualViewport; if (!vv) return;
@@ -15200,6 +15221,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (P[tab]) agSoon(P[tab]);   // Т97: полетата на показания раздел
     paneTitle.textContent = TABS[tab];
     document.body.classList.toggle("chat-on", tab === "razgovor");
+    document.documentElement.classList.toggle("chatlk", tab === "razgovor"); if (tab !== "razgovor") chatFit(false, true);   // Т261: рамката — само докато „Разговор“ е отворен
     if (tab !== "kuhnya") document.body.classList.remove("kbox");   // Т98
     if (tab === "nachalo") refreshNow();   // Т82 Г (Chris 04:47): видяното по другия път (Разговор, анализът, въпросник, формата) — веднага, без презареждане
     navTab(prev, tab);   // Т181: пътят на човека в историята (еднаквите поредни — без запис; „Назад“ — без)
