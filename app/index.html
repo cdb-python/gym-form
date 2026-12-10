@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.122.3">
+<meta name="version" content="v1.122.4">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -590,6 +590,20 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .lmrow #dtBox { flex: none; display: flex; align-items: center; }   /* Т199 Е3: „margin-right: auto“ → #logMore { margin-left: auto } (до „График“ — и „Тренировка“) */
   .lmrow .lm.dtb.on { margin: -3px 0; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: #fff; text-decoration: none; }
   .lmrow .lm.dtb.ro { cursor: not-allowed; opacity: 0.55; }   /* Т242 етап 4 (DEC-0174): огледалото и треньорът (?c=) — бледо, без натискане (смяната, тренировката, цикълът) */
+  /* Т262 (Chris 10.12 09:30–10:16; черновата „Отметките над лога“, вариант В): малки кръгли чипове с иконки — 28 px, ≥ 32 широки, иконата 16 px, полето ≥ 32 px;
+     ненатиснат — обрисован, само иконата; натиснат — запълнен (цветът на „on“) + кратката форма (12,5 px, 800, tabular). Редът — винаги един: смяната вляво, вдясно — останалите, 6 px. */
+  .lmrow { flex-wrap: nowrap !important; justify-content: flex-end !important; align-items: center; gap: 6px; row-gap: 0 !important; --rows: 1 !important; }
+  .lmrow > #dtBox, .lmrow > #cyBox, .lmrow > #pzBox, .lmrow > #trBox { margin-left: 0 !important; }
+  .lmrow > #dtBox:not(:empty) { margin-right: auto; }
+  .lmrow > :is(#dtBox, #cyBox, #pzBox, #trBox):empty { display: none; }
+  .lmrow .lm.dtb.lmc { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; height: 28px; min-width: 32px; margin: 0; padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; font-family: inherit; line-height: 1; text-decoration: none; white-space: nowrap; }
+  .lmrow .lm.dtb.lmc:not(.on) { background: var(--card); color: var(--accent-dark); }   /* ненатиснат — обрисован; натиснатият — фонът и буквите на „on“ (както досега, по темите) */
+  .lmrow .lm.dtb.lmc::before { content: ""; position: absolute; inset: -3px -1px; }   /* чувствителното поле — поне 32 px */
+  .lmrow .lmc svg.ic { width: 16px; height: 16px; vertical-align: 0; }
+  .lmrow .lmc b { font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .lmrow .lm.dtb.lmc.on { margin: 0; padding: 0 10px 0 8px; border-color: transparent; }
+  .lmrow .lm.dtb.lmc.on.nl { padding: 0 7px; }
+  .lmrow .lmc.nl b { display: none; }
   .dtpop .dtc { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 2px; }
   .dtchip { flex: none; height: 32px; margin: 0; padding: 0 11px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--ink); font-family: inherit; font-size: var(--vu-f14, 13.5px); font-weight: 600; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .dtchip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -3108,6 +3122,12 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   html.t247k table.fitt tr:last-child > td { border-bottom: 0; }
   html.t247k table.fitt th { background: var(--ts); }
   html.t247k :is(.ipop.fitpop, .fitpg, .rgo) .fitt tr + tr td { border-top: 0; }
+  /* Т262 т. 9 (Chris 10:20 „това е проблемно“ · 10:30 „да добави я към задачата“): в тъмна тема фонът и линиите на .fitt бяха смесени с #fff — светъл фон под
+     светлия текст (страницата „Рецепта“, балоните Fit / БГ, „Цялата рецепта“). Както таблиците в картите и изследванията в тъмно (.card .body table, table.labt):
+     фонът — картата, рамката и линиите — тъмните; заглавният ред (--soft) и зебрата (--zebra) — както са. Светлата — непипната; „Режим“ (.rgtb, .rgmt) — както е. */
+  body.skin2.dark :is(.ipop.fitpop, .fitpg) table.fitt:not(.rgtb):not(.rgmt) { background: var(--d-card); border-color: var(--d-frame); }
+  body.skin2.dark :is(.ipop.fitpop, .fitpg) table.fitt:not(.rgtb):not(.rgmt) :is(th, td) { border-bottom-color: var(--d-line); }
+  body.skin2.dark :is(.ipop.fitpop, .fitpg) table.fitt:not(.rgtb):not(.rgmt) th { color: var(--d-th); }   /* заглавният ред — буквите като в другите таблици в тъмно (.card .body th, labt th); беше --muted (3,4:1) */
   html.t247k :is(.ipop.fitpop, .fitpg, .rgo) .fitt :is(td, th):first-child { padding-left: 10px; } html.t247k :is(.ipop.fitpop, .fitpg, .rgo) .fitt :is(td, th):last-child { padding-right: 10px; }
   .rgo table.fitt th, .rgo table.fitt td { border: 0; background: none; }
   .rgo table.fitt td:first-child, .rgo table.fitt th:first-child { width: auto; }
@@ -3426,7 +3446,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   body.skin2 #p-hrana > .sec[data-key="logsec"] > .card.panel[data-key="log"] { margin-left: calc(-1 * var(--pl)); margin-right: calc(-1 * var(--pr)); border-top: 2px solid var(--soft); border-radius: 0 0 14px 14px; }
   body.skin2 #p-hrana > .sec[data-key="logsec"] > .card.panel[data-key="log"] > .ch { padding-left: var(--pl); padding-right: var(--pr); border-bottom: 0; border-radius: 0; }
   body.skin2 #p-hrana > .sec[data-key="logsec"] > .card.panel[data-key="log"] > .body { padding: 9px var(--pr) 4px var(--pl); background: none; }
-  body.skin2 #p-hrana > .sec[data-key="logsec"] > .card.panel[data-key="log"] > .body > .lmrow { margin-top: 3px; }   /* хапчето излиза 3 px над реда си → 9 px под лентата */
+  body.skin2 #p-hrana > .sec[data-key="logsec"] > .card.panel[data-key="log"] > .body > .lmrow { margin-top: 0; }   /* Т262: чипът е в реда (не излиза над него, както хапчето) — пак 9 px под лентата; беше 3 px */   /* хапчето излиза 3 px над реда си → 9 px под лентата */
   /* … буквите и линковете върху нея, тъмната — ролята за лента (както знаците на отворените заглавки; акцентът там не се чете) */
   body.skin2.dark #p-hrana > .sec[data-key="logsec"] > h2.lgh, body.skin2.dark #p-hrana > .sec[data-key="logsec"] > h2.lgh :is(.ibtn, #logMore), body.skin2.dark #p-hrana > .sec[data-key="logsec"] > .card.panel[data-key="log"] > .ch :is(.ico, .ttl, .ibtn) { color: var(--d-stript); }
   body.skin2.dark #p-hrana > .sec[data-key="logsec"] > h2.lgh #logMore { text-decoration-color: color-mix(in srgb, var(--d-stript) 40%, transparent); }
@@ -3616,6 +3636,9 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     bmr: '<path d="M12 20.8c-3.4 0-6.1-2.5-6.1-5.8 0-2.5 1.3-4.3 2.7-6 .2 1.5.9 2.5 1.9 3-.1-3.4 1.4-6.2 3.9-8.3-.3 2.5.6 4.3 2 6 1.2 1.5 1.8 3.2 1.8 5.3 0 3.3-2.7 5.8-6.2 5.8Z"></path><path d="M12 20.8c-1.7 0-3-1.2-3-2.9 0-1.8 1.3-2.9 2.3-4.4.4 1 1 1.6 1.7 2.1.9.6 2 1.4 2 2.5 0 1.6-1.3 2.7-3 2.7Z"></path>',
     bp: '<circle cx="10.4" cy="9.6" r="6.2"></circle><path d="M6.85 7.55l-.87-.5M10.4 5.5v-1M13.95 7.55l.87-.5"></path><path d="M10.4 9.6l2.3-2.76"></path><circle cx="10.4" cy="9.6" r=".8"></circle><path d="M10.4 15.8v1.2a2.4 2.4 0 0 0 2.4 2.4h2.6"></path><ellipse cx="18" cy="19.4" rx="2.6" ry="1.7"></ellipse>',
     clock: '<circle cx="12" cy="12" r="8.2"></circle><path d="M12 7.6V12l3 1.8"></path>',
+    cycle: '<path d="M12 3.4C9 7.5 5.8 10.7 5.8 14.6a6.2 6.2 0 0 0 12.4 0c0-3.9-3.2-7.1-6.2-11.2Z"></path><circle cx="12" cy="14.6" r="1.4"></circle>',   // Т262: tools/app/icons/ui/cycle.svg (79e8e38f)
+    pause: '<circle cx="12" cy="12" r="8.2"></circle><path d="M10 9v6M14 9v6"></path>',   // Т262: tools/app/icons/ui/pause.svg (746c983d)
+    bed: '<path d="M3 7.5v9M3 12.8h18v3.7M21 12.8v-2.1a2.7 2.7 0 0 0-2.7-2.7h-6v4.8"></path><circle cx="7.6" cy="9.9" r="1.7"></circle>',   // Т262: tools/app/icons/ui/bed.svg (f993b301; след нощна)
     close: '<path d="M6.2 6.2l11.6 11.6M17.8 6.2 6.2 17.8"></path>',
     daily: '<circle cx="13.4" cy="4.3" r="1.8"></circle><path d="M12.6 7.6l-1.4 5.8"></path><path d="M11.2 13.4l-1.6 3.4-2 3.6"></path><path d="M11.2 13.4l2.2 3.2 1.6 4"></path><path d="M12.4 8.6l2.4 2.4 2.4.6"></path><path d="M12.2 8.8l-2.4 1.4-1.2 2.8"></path>',
     dishes: '<path d="M4.5 16.4a7.5 7.5 0 0 1 15 0"></path><path d="M3 16.4h18"></path><path d="M5.8 19.4h12.4"></path><circle cx="12" cy="7.6" r="1.1"></circle>',
@@ -3694,7 +3717,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       "Тук пишеш всичко, което ядеш и пиеш — най-добре в момента, или до края на деня.",
       "Към всяка храна сложи и колко. Имаш ли везна — претегли и пиши грамовете: така е най-точно. Нямаш ли — пиши на око: шепа, лъжица, резен, филия, купичка, чаша. И двете вършат работа.",
       "Часът се слага сам; можеш да го смениш. Днешните записи се поправят с молива и се трият с кошчето — до края на деня.",   // Т250ж (за всички; черновата — беше INFO_T250): + молива и кошчето — днес
-      "„Тренировка“ горе вдясно отбелязва, че днес тренираш, и в колко часа. Тренировката застава в деня на своя час, между храненията — така се вижда какво си ял преди и след нея. В ден без тренировка не се отбелязва нищо.",   // Т230 (DEC-0135; Chris 27.11.2026 19:3x „Да, с този абзац“) — дословно
+      "Над полето са отметките за деня — с иконки: смяната, цикълът, паузата и тренировката. Натиснатата показва накратко какво е отбелязано: буквата на смяната, от коя дата е цикълът, колко причини са отбелязани за паузата и часа на тренировката. Тренировката застава в деня на своя час, между храненията — така се вижда какво си ял преди и след нея.",   // Т262 (Chris 10:09 — одобрен, т. 9; „причината за паузата“ → „колко причини са отбелязани за паузата“ след 09:59)   // Т230 (DEC-0135; Chris 27.11.2026 19:3x „Да, с този абзац“) — дословно
       "Целта са 21 дни с поне един запис. Виж „Защо 21 дни?“ горе вдясно."] },
     // Т231 (Chris 27.11 20:2x) (DEC-0136; въпросник 20:1x — одобрени, дословно): ⓘ в заглавката на балоните „Тренировки“ и „График“ (ключовете ≠ trday / dtype — те отварят балоните)
     tr_info: { t: "Тренировки", b: [
@@ -13477,16 +13500,51 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function trOn() { return true; }   // Т230 (Chris 27.11 19:02) „нека всички имат бутон тренировка от самото начало, откачете го от кухнята“ (DEC-0135 → DEC-0058): за всеки клиент с лог от ден 1 — 21-те дни, свободният лог, режимът, кухнята; без флаг (беше: KIT.on && KIT.loaded)
   function trWho() { return CAN_WRITE ? "client" : ""; }   // Т242 етап 4 (DEC-0174, Chris 01.12 11:16 „строго индивидуално“): отбелязва само човекът (и треньорът на своя акаунт — по токена); ?c= и огледалото — бледо, без натискане
   function trTxt(t) { return t ? "Тренировка " + t : "Тренировка"; }
+  // Т262 (Chris 10.12 09:30–10:16; черновата „Отметките над лога“, вариант В): отметките над лога — малки кръгли чипове с иконки. Ненатиснат — обрисован, само
+  //   иконата; натиснат — запълнен, иконата + кратката форма (смяната — буквата: Д · Н · сН · П; цикълът — „ДД.ММ“ на старта; паузата — броят причини; тренировката —
+  //   „ЧЧ:ММ“). Пълното име — aria-label и title. Тесен телефон — първо цикълът и паузата стават само иконка (lmFit). Балоните — същите (id, data-info).
+  var LM_TIC = { "Дневна": "sun", "Нощна": "moon", "След нощна": "bed", "Почивка": "habits" };   // почивката — чашата на комплекта (IC.habits = icons/ui/cup.svg, 23123e2c)
+  function lmDm(d) { return d ? String(d).slice(8, 10) + "." + String(d).slice(5, 7) : ""; }
+  function lmO(k) {   // → { on, i — иконата, l — кратката форма, f — пълното име }
+    var t = todayStr();
+    if (k === "sh") { var cur = DT.days[t] || null; return { on: !!cur, i: cur ? LM_TIC[cur] || "clock" : "clock", l: cur ? mcAbbr(cur) : "", f: cur ? "Днес: " + cur : "График — какъв ден е днес" }; }
+    if (k === "cy") { var on = !!CY.days[t], r = on ? cyRun() : null; return { on: on, i: "cycle", l: r ? lmDm(r.s) : "", f: r ? "Цикъл от " + lmDm(r.s) : "Цикъл" }; }
+    if (k === "pz") { var pon = !!PZ.days[t], pr = pon ? pzRun() : null, n = pr ? (pr.na ? 1 : 0) + (pr.meds ? 1 : 0) : 0;
+      return { on: pon, i: "pause", l: n ? String(n) : "", f: pr ? "Пауза от " + lmDm(pr.s) + (pr.na ? " · без апетит" : "") + (pr.meds ? " · на лекарства" : "") : "Пауза" }; }
+    var tr = TRD[t] || null; return { on: !!tr, i: "training", l: tr || "", f: trTxt(tr) };
+  }
+  function lmIn(k) { var o = lmO(k); return ic(o.i) + (o.on && o.l ? "<b>" + esc(o.l) + "</b>" : ""); }
+  function lmA(k) { var o = lmO(k); return ' title="' + esc(o.f) + '" aria-label="' + esc(o.f) + '"'; }
+  function lmCls(k) { var o = lmO(k); return " lmc" + (o.on && !o.l ? " nl" : ""); }
+  function lmSet(b, k) {   // на място (балонът остава закачен за същия бутон)
+    var o = lmO(k); b.classList.toggle("on", o.on); b.classList.toggle("nl", o.on && !o.l); b.innerHTML = ic(o.i) + (o.on && o.l ? "<b>" + esc(o.l) + "</b>" : ""); b.title = o.f; b.setAttribute("aria-label", o.f); lmFitSoon();
+  }
+  function lmFit() {   // тесен телефон: не се ли събира редът — първо цикълът и паузата (натиснати) — само иконка; смяната и часът — винаги с кратката форма
+    Array.prototype.forEach.call(document.querySelectorAll(".lmrow"), function (row) {
+      Array.prototype.forEach.call(row.querySelectorAll(".lmc.nl"), function (e) { if (e.querySelector("b")) e.classList.remove("nl"); });
+      if (row.getClientRects().length && lmOver(row)) Array.prototype.forEach.call(row.querySelectorAll("#cyBtn.on, #pzBtn.on"), function (e) { if (e.querySelector("b")) e.classList.add("nl"); });
+    });
+  }
+  function lmOver(row) {   // редът е подравнен вдясно — преливането отива наляво (scrollWidth не го вижда): сборът от ширините + 6 px между тях > ширината на реда
+    var k = Array.prototype.filter.call(row.children, function (c) { return c.getClientRects().length; }), w = 0, g = parseFloat(getComputedStyle(row).columnGap) || 0;
+    k.forEach(function (c) { w += c.getBoundingClientRect().width; });
+    return w + g * Math.max(0, k.length - 1) > row.clientWidth + 0.5;
+  }
+  var LM_T = 0;
+  function lmFitSoon() { clearTimeout(LM_T); LM_T = setTimeout(lmFit, 0); }
+  window.addEventListener("resize", lmFitSoon);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lmFitSoon);   // шрифтът сменя ширините — мерим пак
   function trBtnHtml() {
     if (!trOn()) return "";
     var cur = TRD[todayStr()] || null, w = trWho();
-    return '<button type="button" class="lm dtb trb' + (cur ? " on" : "") + (w ? "" : " ro") + '" id="trBtn"' + (w ? ' data-info="trday" aria-haspopup="dialog" aria-expanded="false" aria-controls="infoPop"' : ' disabled aria-disabled="true"') + ">" + esc(trTxt(cur)) + "</button>";
+    lmFitSoon();
+    return '<button type="button" class="lm dtb trb' + lmCls("tr") + (cur ? " on" : "") + (w ? "" : " ro") + '" id="trBtn"' + lmA("tr") + (w ? ' data-info="trday" aria-haspopup="dialog" aria-expanded="false" aria-controls="infoPop"' : ' disabled aria-disabled="true"') + ">" + lmIn("tr") + "</button>";
   }
   function trRender() {   // надписът — на място (балонът остава закачен за същия бутон)
     var box = document.getElementById("trBox"); if (!box) return;
     if (!trOn()) { box.innerHTML = ""; return; }
     var b = document.getElementById("trBtn"); if (!b) { box.innerHTML = trBtnHtml(); return; }
-    var cur = TRD[todayStr()] || null; b.textContent = trTxt(cur); b.classList.toggle("on", !!cur);
+    lmSet(b, "tr");   // Т262
   }
   function trLast() { var t = todayStr(), k = Object.keys(TRD).filter(function (x) { return x < t; }).sort(); return k.length ? TRD[k[k.length - 1]] : ""; }   // Т204: последната тренировка преди днес
   function trPopHtml() {   // = dtPopHtml на смените: .dtc с бутоните; тук — „Тренировка“ (вкл. / изкл.) + часът
@@ -14508,13 +14566,14 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function cyBtnHtml() {
     if (!CY.on) return "";
     var on = !!CY.days[todayStr()], w = cyWho();
-    return '<button type="button" class="lm dtb cyb' + (on ? " on" : "") + (w ? "" : " ro") + '" id="cyBtn"' + (w ? ' data-info="cyday" aria-haspopup="dialog" aria-expanded="false" aria-controls="infoPop"' : ' disabled aria-disabled="true"') + ">Цикъл</button>";
+    lmFitSoon();
+    return '<button type="button" class="lm dtb cyb' + lmCls("cy") + (on ? " on" : "") + (w ? "" : " ro") + '" id="cyBtn"' + lmA("cy") + (w ? ' data-info="cyday" aria-haspopup="dialog" aria-expanded="false" aria-controls="infoPop"' : ' disabled aria-disabled="true"') + ">" + lmIn("cy") + "</button>";
   }
   function cyRender() {
     var box = document.getElementById("cyBox"); if (!box) return;
     if (!CY.on) { box.innerHTML = ""; return; }
     var b = document.getElementById("cyBtn"); if (!b) { box.innerHTML = cyBtnHtml(); return; }
-    b.classList.toggle("on", !!CY.days[todayStr()]);
+    lmSet(b, "cy");   // Т262
   }
   function cyChips() {   // „Начало“ · „Край“ — с датата, щом я има; краят — щом е днес или по-рано (бъдещият — още не е отбелязан: затваря се сам)
     var r = cyRun(), t = todayStr(), ed = r && r.e <= t ? r.e : null;
@@ -14694,12 +14753,13 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function pzBtnHtml() {
     if (!MN.on) return "";
     var on = !!PZ.days[todayStr()];
-    return '<button type="button" class="lm dtb pzb' + (on ? " on" : "") + (pzWho() ? "" : " ro") + '" id="pzBtn" data-info="pzday" aria-haspopup="dialog" aria-expanded="false" aria-controls="infoPop">Пауза</button>';
+    lmFitSoon();
+    return '<button type="button" class="lm dtb pzb' + lmCls("pz") + (on ? " on" : "") + (pzWho() ? "" : " ro") + '" id="pzBtn"' + lmA("pz") + ' data-info="pzday" aria-haspopup="dialog" aria-expanded="false" aria-controls="infoPop">' + lmIn("pz") + "</button>";
   }
   function pzRender() {
     var box = document.getElementById("pzBox"); if (!box) return;
     var b = document.getElementById("pzBtn"); if (!b) { box.innerHTML = pzBtnHtml(); return; }
-    b.classList.toggle("on", !!PZ.days[todayStr()]);
+    lmSet(b, "pz");   // Т262
   }
   function pzChips() {   // „Начало“ · „Край“ (краят — щом е днес или по-рано: отворената пауза още няма край) + отметките
     var r = pzRun(), t = todayStr(), ed = r && r.e <= t ? r.e : null, ro = !pzWho(), na = r ? r.na : PZ_UI.na, md = r ? r.meds : PZ_UI.meds;
@@ -14789,7 +14849,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function dtBtnHtml() {
     if (!DT.on) return "";
     var cur = DT.days[todayStr()] || null, ro = !CAN_WRITE;
-    return '<button type="button" class="lm dtb' + (cur ? " on" : "") + (ro ? " ro" : "") + '" id="dtBtn"' + (ro ? ' disabled aria-disabled="true"' : ' data-info="dtype" aria-haspopup="dialog" aria-expanded="false" aria-controls="infoPop"') + ">" + esc(cur || "График") + "</button>";
+    lmFitSoon();
+    return '<button type="button" class="lm dtb' + lmCls("sh") + (cur ? " on" : "") + (ro ? " ro" : "") + '" id="dtBtn"' + lmA("sh") + (ro ? ' disabled aria-disabled="true"' : ' data-info="dtype" aria-haspopup="dialog" aria-expanded="false" aria-controls="infoPop"') + ">" + lmIn("sh") + "</button>";
   }
   function dtRender() {   // надписът — на място (балонът остава закачен за същия бутон)
     var box = document.getElementById("dtBox"), b = document.getElementById("dtBtn");
@@ -14797,7 +14858,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (!DT.on) { box.innerHTML = ""; return; }
     if (!b) { box.innerHTML = dtBtnHtml(); return; }
     var cur = DT.days[todayStr()] || null;
-    b.textContent = cur || "График"; b.classList.toggle("on", !!cur);
+    lmSet(b, "sh");   // Т262
   }
   function dtPopHtml() {
     var cur = DT.days[todayStr()] || null;
@@ -15227,7 +15288,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     navTab(prev, tab);   // Т181: пътят на човека в историята (еднаквите поредни — без запис; „Назад“ — без)
     if (tab === "razgovor") { window.scrollTo(0, 0); setTop(); chatBottom(); markChatRead(); }
     else if (!noScroll) window.scrollTo(0, scrollMem[tab] || 0);
-    if (tab === "hrana") refreshEatTimes();
+    if (tab === "hrana") { refreshEatTimes(); lmFitSoon(); }   // Т262: чиповете над лога — мерени, когато разделът е видим
     if (tab === "merki") refreshMeasTime();   // Т162
     seenTabMark(tab);   // Т147: клиентът — отворените панели на показания раздел (и „Кухня“)
     setTimeout(svScan, 80);   // Т186: отвореното на екрана в новия раздел
