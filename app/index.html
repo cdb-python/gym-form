@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.122.4">
+<meta name="version" content="v1.122.5">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -1213,18 +1213,22 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   #kRows > .kgh { padding: 12px 0 4px; color: var(--muted); font-size: 12.5px; font-weight: var(--vu-w6, 700); border-top: 1px solid var(--border); }
   #kRows > .kgh:first-child { padding-top: 8px; border-top: 0; }
   #kRows > .kgh + .krow { border-top: 0; }
-  .kpop .kst { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, auto); column-gap: 14px; row-gap: 4px; align-items: baseline; margin: 0 0 10px; }
+  .kpop .kst { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, auto); column-gap: 0; row-gap: 4px; align-items: stretch; margin: 0 0 10px; }   /* Т263 (V-101): клетките в реда — един горен и долен ръб (беше baseline), без празно между колоните (беше column-gap: 14px) */
+  .kpop .kst > :not(:nth-child(5n+1)) { padding-left: 14px; }   /* Т263: разстоянието между колоните — в клетката (ивицата — плътна през реда); числата — на мястото си */
+  .kpop .kst > .s { font-size: var(--vu-f155, 15px); }   /* Т263: клетката на името — с размера на числата → една line-height и една линия на буквите с тях (редът — 22,5 px, както досега) */
+  .kpop .kst > .s > .kstn { font-size: 14px; line-height: 1; }   /* … самото име — 14 px, както досега, без да мести линията и височината на реда */
   .kpop .kst > .h { text-align: right; }   /* Т199 Е4: буквите — ситните (.ml) */
-  .kpop .kst > .s { font-size: 14px; overflow-wrap: anywhere; }
+  .kpop .kst > .s { overflow-wrap: anywhere; }   /* Т263: размерът на името — в .kstn (14 px) */
   .kpop .kst > b { font-size: var(--vu-f155, 15px); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
   .kpop .kst > .base { font-weight: 800; }
   .kpop .kst > .k100 { grid-column: 1 / -1; }
   /* Т158: таблицата на рецептата и на личното ястие — съставките (г · П · В · М · ккал — Т199 Е4), сборът, разпределението; числата подравнени */
-  .ktb { display: grid; grid-template-columns: minmax(0, 1fr) repeat(5, auto); column-gap: 10px; row-gap: 3px; align-items: baseline; margin: 0 0 10px; font-variant-numeric: tabular-nums; }
+  .ktb { display: grid; grid-template-columns: minmax(0, 1fr) repeat(5, auto); column-gap: 0; row-gap: 3px; align-items: stretch; margin: 0 0 10px; font-variant-numeric: tabular-nums; }   /* Т263 (V-101; Chris 10.12 14:08–14:31): клетките в реда — един горен и долен ръб (беше baseline → стъпало в ивицата и линията), без празно между колоните (беше column-gap: 10px) */
+  .ktb > :not(:nth-child(6n+1)) { padding-left: 10px; }   /* Т263: разстоянието между колоните — в клетката; ивицата и линията — плътни през целия ред; числата — на мястото си */
   .ktb > .h { text-align: right; }   /* Т199 Е4: буквите — ситните (.ml) */
   .ktb > .n { font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; min-width: 0; }
   .ktb > .n i { font-style: normal; color: var(--muted); font-size: var(--vu-f125, 13px); }
-  .ktb > b { font-size: 14px; font-weight: var(--vu-w4, 500); text-align: right; white-space: nowrap; }
+  .ktb > b { font-size: 14px; line-height: 1.3; font-weight: var(--vu-w4, 500); text-align: right; white-space: nowrap; }   /* Т263 (V-101): една височина на реда на текста за името и числата — 1.3, на имената (беше наследената, 1.55 / 1.45) → едноредовото — на една линия на буквите, името на два реда — числата на първия */
   .ktb > .sum { font-weight: 800; border-top: 1px solid var(--border); padding-top: 4px; }
   .ktb > .per { font-weight: var(--vu-w6, 700); }
   .dish .ktb, .bank .ktb { margin: 8px 0 0; }
@@ -2538,10 +2542,10 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
      историята на храненето — записите (.lrow, както в „Днес“); историята на мерките — редовете на метъра и на часовника (от втория нататък) */
   .ktb.kln > :nth-child(n+13):not(.sum):not(.per), .mblk > .mv ~ .mv { border-top: 1px solid var(--border); }
   .ktb.kln > :nth-child(n+13):not(.sum):not(.per) { padding-top: 4px; }   /* като „Цялото ястие“ */
-  .ktb.kln > :nth-child(n+13):not(.sum):not(.per):not(.kk) { margin-right: -10px; padding-right: 10px; }   /* линията — плътна и през празното между колоните; числата — на мястото си */
+  /* Т263: махнато „margin-right: -10px; padding-right: 10px“ (линията през празното между колоните) — празното го няма (разстоянието — в клетката) */
   /* Т224 (Chris 26.11.2026 10:58 „Да, и двете“): линията над „Цялото ястие“ (и над „Цялата рецепта“ — рецептата е същата таблица) — плътна през колоните,
      като линиите между продуктите (беше на прекъсвания — празното между колоните без линия); числата — на мястото си */
-  .ktb.kln > .sum:not(.kk) { margin-right: -10px; padding-right: 10px; }
+  /* Т263: махнато „.ktb.kln > .sum:not(.kk) { margin-right: -10px; padding-right: 10px }“ — линията над сбора е плътна сама */
   .mblk > .mv ~ .mv { margin-top: 3px; padding-top: 4px; }   /* 3 px над линията, 4 под нея — като в ястието */
   /* ════════ Т201 (DEC-0101; Chris 23.11.2026 07:09 · 07:13): търсачката и клавиатурата ════════
      „при клик в сърча, излиза клавиатурата, ботом бара се качва над нея, страницата мърда не достатъчно нагоре и не се вижда дроп менюто“.
@@ -3164,7 +3168,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .ldsum.ldb > .sumr:nth-of-type(even),
   table.mct tr:nth-child(even) > td,
   table.labt tr:nth-child(even) > td { background-image: linear-gradient(var(--zebra), var(--zebra)); }
-  .ktb.kln > :is(:nth-child(7), :nth-child(8), :nth-child(9), :nth-child(10), :nth-child(11)):not(.sum):not(.per) { margin-right: -10px; padding-right: 10px; }   /* първият ред на ивица — и през празното между колоните (както линиите на другите) */
+  /* Т263: махнато — първият ред на ивица през празното между колоните (margin-right: -10px) — ивицата е плътна сама */
   /* принтът (т. 2–4): само горната страница, черно на бяло, без лентите (лентата долу, шапката, балоните — скрити); бутоните — не */
   @media print {
     html.vp-on, html.vp-on body { overflow: visible; height: auto; }
@@ -9755,7 +9759,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var h = (f.lic ? (licBrand(f) ? '<p class="kmeta">' + esc(licBrand(f)) + "</p>" : "") : '<p class="kmeta">' + esc(kitCap(f.grp || f.k)) + (f.sg ? " › " + esc(f.sg) : "") + "</p>")   // Т240: личната — марката (ако е различна)   // Т154: групата › подгрупата на базата
       + '<div class="kst"><span></span>' + macHead("h");   // Т148: по състояние; Т199 Е4: П · В · М · ккал, ситните букви (беше ккал · П · В · М)
     kitStates(f).forEach(function (s) {
-      h += '<span class="s' + (s.base ? " base" : "") + '" data-s="' + esc(s.s) + '">' + esc(kitCap(s.s)) + "</span>" + MAC4.map(function (k) {
+      h += '<span class="s' + (s.base ? " base" : "") + '" data-s="' + esc(s.s) + '"><span class="kstn">' + esc(kitCap(s.s)) + "</span></span>" + MAC4.map(function (k) {   // Т263: името — в .kstn (една линия на буквите с числата)
         var cl = (k[0] === "kc" ? "kk" : "") + (s.base ? (k[0] === "kc" ? " base" : "base") : "");
         return "<b" + (cl ? ' class="' + cl + '"' : "") + ">" + (k[0] === "kc" ? kitKc(s.kc) : kitN1(s[k[0]])) + "</b>";
       }).join("");
