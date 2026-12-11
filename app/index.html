@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.122.7">
+<meta name="version" content="v1.122.8">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -8921,10 +8921,11 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     srchDdOpen(S, false, true);
     if (S.so.pick) S.so.pick(f, S); else fpkOpen(srchRoot(S), f, f.t === "dish" ? Object.assign({}, S.so.pk || {}, bgPk(f)) : S.so.pk || {});
   }
-  function srchClear(S) { S.q = ""; S.all = false; var i = document.getElementById(S.si.q); if (i) i.value = ""; srchList(S); }   // Е2 / Е3: след „Добави“ / „Запиши“
+  function srchClear(S) { S.q = ""; S.all = false; var i = document.getElementById(S.si.q); if (i) i.value = ""; if (sqmCtx(S)) sqmIn(S, ""); srchList(S); }   // Е2 / Е3: след „Добави“ / „Запиши“; Т265б: празното поле — пазената окончателна
   // ── Т265 (DEC-0285; Chris 11.12 08:10–09:56 „давай“): „търсено, а липсва“ — тихият запис в общата търсачка, САМО в двата контекста „Храни“: логът ("log")
   //   и книгата в кухнята ("book"); рецептите, сглобяването на ястие / рецепта, „Моите“ и лентите — не. Човекът не вижда нищо ново; ⓘ — без промяна.
-  //   Окончателната дума: 2 000 мс без промяна · Enter · затваряне на падащия / смяна на таба (и на таба в кухнята) / излизане / скриване на страницата.
+  //   Окончателната дума: 2 000 мс без промяна · Enter · затваряне на падащия / смяна на таба (и на таба в кухнята) / излизане / скриване на страницата;
+  //   Т265б: празно поле (✕ / изтрито докрай) и смяна с друга дума — веднага; SQM.p пази най-дългата стойност на текущата дума (триенето буква по буква не я губи).
   //   От частите на една дума — само най-дългата: окончателната чака като кандидат (SQM.c) до друга дума или затваряне („фрз“ → „фрзнк“ — само „фрзнк“).
   //   „Ненамерено“ = 0 попадения в ЦЯЛАТА база храни на таба (KIT.foods + личните), със srchQ / srchHit — без филтрите (0 заради филтъра ≠ липса).
   //   Не се записва: празно · < 3 букви след kitNorm · само цифри · > 40 знака (реже се) · същата дума в същия ден на същото устройство (SQM_KEY) ·
@@ -8941,7 +8942,18 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     for (i = 0; i < a.length; i++) if (srchHit(a[i], Q.w, Q.r)) return false;
     return true;
   }
-  function sqmIn(S, v) { if (!sqmCtx(S)) return; clearTimeout(SQM.t); SQM.p = { ctx: sqmCtx(S), v: v }; SQM.t = setTimeout(sqmFin, SQM_MS); }   // писане → след 2 с без промяна — окончателна
+  function sqmIn(S, v) {   // писане → след 2 с без промяна — окончателна. Т265б (Chris 11.12 10:27 „изтривах ги веднага и пишех нови“): SQM.p пази НАЙ-ДЪЛГАТА стойност
+    var x = sqmCtx(S), n, p, pn; if (!x) return;   //   на текущата дума — изтритата / сменената не се губи
+    clearTimeout(SQM.t); SQM.t = 0;
+    if (SQM.p && SQM.p.ctx !== x) sqmFin();   // друго място — пазената е окончателна
+    n = kitNorm(v); p = SQM.p;
+    if (!n) { if (p) sqmFin(); return; }   // (3) полето е празно (✕ или изтрито докрай) — пазената е окончателна веднага
+    if (!p) SQM.p = { ctx: x, v: v };
+    else if (n.indexOf(pn = kitNorm(p.v)) === 0) p.v = v;   // (1) продължава пазената — пазената = новата
+    else if (pn.indexOf(n) === 0) { }   // (2) начало на пазената (триене буква по буква) — пазената остава
+    else { sqmFin(); SQM.p = { ctx: x, v: v }; }   // (4) нито продължава, нито е начало (изтрито част и написано друго) — пазената окончателна веднага, новата — пазена
+    SQM.t = setTimeout(sqmFin, SQM_MS);   // (1) (2) (4) — таймерът 2 с наново
+  }
   function sqmFin() {   // окончателната дума → кандидатът (само ненамерената); друга дума — предишният кандидат заминава
     clearTimeout(SQM.t); SQM.t = 0; var p = SQM.p; SQM.p = null; if (!p || !sqmCan()) return;
     var q = sqmWord(p.v), c = SQM.c; if (!q || !sqmMiss(q)) return;
@@ -9009,7 +9021,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     });
     document.addEventListener("keydown", function (e) {
       var t = e.target, S = srchOf(t);
-      if (S && t.id === S.si.q && e.key === "Enter") { e.preventDefault(); clearTimeout(S.qt); srchList(S); if (sqmCtx(S)) { clearTimeout(SQM.t); SQM.p = { ctx: sqmCtx(S), v: t.value }; sqmFlush(); } try { t.blur(); } catch (x) {} return; }   // Т265: Enter — окончателна
+      if (S && t.id === S.si.q && e.key === "Enter") { e.preventDefault(); clearTimeout(S.qt); srchList(S); if (sqmCtx(S)) { sqmIn(S, t.value); sqmFlush(); } try { t.blur(); } catch (x) {} return; }   // Т265: Enter — окончателна
       if (e.key !== "Escape" || e.defaultPrevented) return;   // Esc — горният слой, ако е наш (балонът „Филтри“ / ⓘ — своето)
       var L = LY[LY.length - 1]; if (!L || (L.k !== "sdd" && L.k !== "fpk")) return;
       e.preventDefault(); L.close();
