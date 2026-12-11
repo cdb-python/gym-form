@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.122.14">
+<meta name="version" content="v1.122.15">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -1681,6 +1681,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .cq b { display: block; color: var(--accent-dark); font-size: var(--vu-f125, 12px); }
   .cm { color: var(--muted); font-size: var(--vu-f125, 13px); }
   .cb a { color: var(--accent-dark); font-weight: 600; word-break: break-all; }
+  .cb a[data-go] { color: inherit; font-weight: var(--vu-w6, 700); text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 2px; word-break: normal; overflow-wrap: anywhere; cursor: pointer; }   /* Т268: вътрешната връзка — подчертана, удебелена, „ ›“ (като в картите); цветът — на текста в мехурчето: акцентът върху тона на треньора в тъмно е 1,2 : 1 */
   .cmeta { display: flex; align-items: center; gap: 10px; padding: 2px 4px 0; color: var(--muted); font-size: var(--vu-f125, 12px); }
   .cnew { padding: 0 7px; border-radius: 999px; background: #e0821e; color: #fff; font-size: 11px; font-weight: var(--vu-w6, 700); }
   /* Т115 (Chris 13.11 08:41): отметките под СВОИТЕ съобщения, до часа — ✓ записано · ✓✓ доставено (сиви) · ✓✓ прочетено (оранжеви —
@@ -4077,7 +4078,17 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function notePreview(t) { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > 50 ? t.slice(0, 50) + "…" : t; }
   function isQaNote(t) { return String(t || "").indexOf(QA_HEAD) === 0; }
   function qaTitleOf(t) { var s = String(t || ""); if (!isQaNote(s)) return ""; return s.slice(QA_HEAD.length).split("\n")[0].trim(); }
-  function msgHtml(s) { return esc(s).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g, "<br>"); }
+  // ── Т268 (Chris 11.12 21:10–21:13 „да, действай“): вътрешни връзки в чата — само в съобщенията на треньора (Chris / Вики, kind 'coach'): „[текст](#раздел:ключ)“ →
+  //   <a data-go="раздел:ключ">текст ›</a> (видът — като връзките в картите; натискане → go — разделът и картата, и в огледалото). Сигурността: разделът — само
+  //   от познатите (MSG_GO, както табовете в sw.js), ключът — само букви, цифри и „_“ (1–80), текстът — вече през esc (без „<“), без „://“; без href, без
+  //   атрибути от текста. Всичко друго — остава текст. Съобщенията на клиента — без промяна. Прегледът (цитатът) — само текстът на връзката (msgPlain).
+  var MSG_GO = { nachalo: 1, hrana: 1, merki: 1, danni: 1, razgovor: 1 }, msgGoRe = /\[([^\[\]\n<]{1,80})\]\(#([a-z]{1,12}):(\w{1,80})\)/g;
+  function msgHtml(s, coach) {
+    var h = esc(s);
+    if (coach) h = h.replace(msgGoRe, function (all, t, tab, key) { return MSG_GO.hasOwnProperty(tab) && t.indexOf("://") < 0 && t.trim() ? '<a data-go="' + tab + ":" + key + '">' + t + " ›</a>" : all; });
+    return h.replace(/(https?:\/\/[^\s<"']+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g, "<br>");   // Т268 (сигурност): без кавички в адреса — esc не ги бяга, а в href те излизат от атрибута
+  }
+  function msgPlain(s) { return String(s || "").replace(msgGoRe, function (all, t, tab, key) { return MSG_GO.hasOwnProperty(tab) && t.indexOf("://") < 0 && t.trim() ? t : all; }); }   // Т268: прегледът — само текстът на връзката
   function dayLabelChat(ts) { try { return new Date(ts).toLocaleDateString("bg-BG", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Sofia" }); } catch (e) { return ""; } }
   // ── Т119: „Променен отговор …“ → кои отговори са сменени. Повторното изпращане носи само сменените (qaParse ги натрупва) → сравнение
   //   с натрупаното от ПО-РАННИТЕ записи със същото заглавие: различен текст или нов отговор. Махнат отговор не се праща (празното не тръгва).
@@ -4110,7 +4121,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     els.forEach(function (el) { el.__qsh = true; el.classList.add("shim"); QSH.push(el); });
     accRun(revealChanges(els[0], root, false), { el: els[0] }, false);   // екранът — до първия сменен
   }
-  function quoteText(e) { if (e.deleted_at) return "Изтрито съобщение"; if (isQaNote(e.note)) return "Отговорите на въпросника"; return notePreview(e.note) || logSummary(e); }   // Т114: изтритото (само при треньора)
+  function quoteText(e) { if (e.deleted_at) return "Изтрито съобщение"; if (isQaNote(e.note)) return "Отговорите на въпросника"; return notePreview(e.kind === "coach" ? msgPlain(e.note) : e.note) || logSummary(e); }   // Т114: изтритото (само при треньора)
   // Кой е „аз" в чата: клиентът на своята страница, Chris в режим треньор.
   function isMine(coachRow) { return COACH ? coachRow : !coachRow; }
   function clientShort() { return String(D.name || "Клиент").replace(/^DEV\s*[—-]?\s*/, "").split(/[\s(]/)[0] || "Клиент"; }
@@ -4311,7 +4322,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
         + (m.mine ? "" : '<div class="cwho">' + esc(whoLabel(!!m.coach)) + "</div>")
         + (p ? '<div class="cq" data-goto="' + esc(m.to) + '"><b>' + esc(whoLabel(p.kind === "coach")) + "</b>" + esc(quoteText(p)) + "</div>" : "")
         + (m.meas ? '<div class="cm">' + esc(m.meas) + "</div>" : "")
-        + msgHtml(m.note) + rxPill(m) + '</div><div class="cmeta"><span>' + esc(time) + "</span>"
+        + msgHtml(m.note, !!m.coach) + rxPill(m) + '</div><div class="cmeta"><span>' + esc(time) + "</span>"
         + (m.tk ? tkHtml(m) : "")   // Т115
         + (m.del ? '<span class="cdl">изтрито</span>' : "")
         + (m.ed ? (hs ? '<button type="button" class="ced" data-hist="' + esc(m.id) + '" aria-expanded="' + hOpen + '">редактирано</button>' : '<span class="ced">редактирано</span>') : "")
