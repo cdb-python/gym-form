@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.122.6">
+<meta name="version" content="v1.122.7">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -3609,6 +3609,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   var K7 = { on: false };
   var sb = window.supabase.createClient(SB_URL, SB_KEY, { global: { fetch: function (u, o) {   // Т257к В2 (г): „видяно“ при прибиране на аппа — keepalive (заявката не се реже); само при ключа
     if (K7.on && /\/rpc\/client_mark_items_seen\b/.test(String(u && u.url ? u.url : u))) o = Object.assign({}, o || {}, { keepalive: true });
+    if (/\/rpc\/log_search_miss\b/.test(String(u && u.url ? u.url : u))) o = Object.assign({}, o || {}, { keepalive: true });   // Т265: „търсено, а липсва“ — и при скриване на страницата
     return fetch(u, o);
   } } });
 
@@ -8902,6 +8903,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       srchDdPlace(S);
     } else {
       S.sdd = false;
+      if (sqmCtx(S)) sqmFlush();   // Т265: затварянето — окончателна
       var d0 = document.getElementById(S.si.dd); if (FPK && d0 && FPK.ov === d0) fpkClose(true);   // Т199 Е3: балонът над него — с него
       var pc0 = d0 && d0.closest("#p-hrana .card.panel"); if (pc0) pc0.classList.remove("sddo");
       if (d0 && d0.parentNode) mvRm(d0);   // Т247 Е2: листът се прибира нагоре (средно)
@@ -8920,6 +8922,44 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (S.so.pick) S.so.pick(f, S); else fpkOpen(srchRoot(S), f, f.t === "dish" ? Object.assign({}, S.so.pk || {}, bgPk(f)) : S.so.pk || {});
   }
   function srchClear(S) { S.q = ""; S.all = false; var i = document.getElementById(S.si.q); if (i) i.value = ""; srchList(S); }   // Е2 / Е3: след „Добави“ / „Запиши“
+  // ── Т265 (DEC-0285; Chris 11.12 08:10–09:56 „давай“): „търсено, а липсва“ — тихият запис в общата търсачка, САМО в двата контекста „Храни“: логът ("log")
+  //   и книгата в кухнята ("book"); рецептите, сглобяването на ястие / рецепта, „Моите“ и лентите — не. Човекът не вижда нищо ново; ⓘ — без промяна.
+  //   Окончателната дума: 2 000 мс без промяна · Enter · затваряне на падащия / смяна на таба (и на таба в кухнята) / излизане / скриване на страницата.
+  //   От частите на една дума — само най-дългата: окончателната чака като кандидат (SQM.c) до друга дума или затваряне („фрз“ → „фрзнк“ — само „фрзнк“).
+  //   „Ненамерено“ = 0 попадения в ЦЯЛАТА база храни на таба (KIT.foods + личните), със srchQ / srchHit — без филтрите (0 заради филтъра ≠ липса).
+  //   Не се записва: празно · < 3 букви след kitNorm · само цифри · > 40 знака (реже се) · същата дума в същия ден на същото устройство (SQM_KEY) ·
+  //   COACH / VIEW_AS / !CAN_WRITE / !token. Пращането — sb.rpc("log_search_miss", …).then(noop, noop) (като appReport; D-025), без wr() (не е „свой запис“),
+  //   с keepalive (sb fetch); функцията (0045) я няма / грешка → тихо. Ключът — само своят акаунт на Chris (sqmKey: COACH_SELF), после — за всички.
+  var SQM = { on: false, p: null, t: 0, c: null, n: 0 }, SQM_KEY = "app_sqm_" + KEY_ID, SQM_MS = 2000;
+  function sqmKey() { SQM.on = !!COACH_SELF; return SQM.on; }
+  function sqmCan() { return SQM.on && !COACH && !VIEW_AS && !!CAN_WRITE && !!token; }
+  function sqmCtx(S) { return S === KIT ? "book" : S && S.sk === "log" ? "log" : ""; }
+  function sqmWord(v) { var q = kitNorm(v).slice(0, 40).trim(); return (q.match(/[a-zа-яѝ]/g) || []).length < 3 || /^[\d\s]+$/.test(q) ? "" : q; }
+  function sqmMiss(q) {   // нула попадения в цялата база храни на таба — без филтрите
+    var Q = srchQ({ q: q }), a = KIT.foods.concat(LIC.foods || []), i;
+    if (!Q.w.length || !KIT.foods.length) return false;   // базата още не е дошла — нищо
+    for (i = 0; i < a.length; i++) if (srchHit(a[i], Q.w, Q.r)) return false;
+    return true;
+  }
+  function sqmIn(S, v) { if (!sqmCtx(S)) return; clearTimeout(SQM.t); SQM.p = { ctx: sqmCtx(S), v: v }; SQM.t = setTimeout(sqmFin, SQM_MS); }   // писане → след 2 с без промяна — окончателна
+  function sqmFin() {   // окончателната дума → кандидатът (само ненамерената); друга дума — предишният кандидат заминава
+    clearTimeout(SQM.t); SQM.t = 0; var p = SQM.p; SQM.p = null; if (!p || !sqmCan()) return;
+    var q = sqmWord(p.v), c = SQM.c; if (!q || !sqmMiss(q)) return;
+    if (c && c.ctx === p.ctx && (q.indexOf(c.q) === 0 || c.q.indexOf(q) === 0)) { if (q.length > c.q.length) c.q = q; return; }   // части на една дума — най-дългата
+    if (c) sqmSend();
+    SQM.c = { q: q, ctx: p.ctx };
+  }
+  function sqmFlush() { if (SQM.p) sqmFin(); if (SQM.c) sqmSend(); }   // затваряне / смяна на таба / излизане / скриване
+  function sqmSend() {
+    var c = SQM.c, d = todayStr(), m = null; SQM.c = null; if (!c || !sqmCan()) return;
+    try { m = JSON.parse(lsGet(SQM_KEY) || "null"); } catch (e) { m = null; }
+    if (!m || m.d !== d || !Array.isArray(m.w)) m = { d: d, w: [] };
+    if (m.w.indexOf(c.q) > -1) return;   // същата дума — днес вече (това устройство)
+    m.w.push(c.q); lsSet(SQM_KEY, JSON.stringify(m)); SQM.n++;
+    try { Promise.resolve(sb.rpc("log_search_miss", { p_token: token, p_items: [{ q: c.q, ctx: c.ctx }] })).then(function () {}, function () {}); } catch (x) {}
+  }
+  window.addEventListener("pagehide", function () { sqmFlush(); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") sqmFlush(); });
   (function wireSrch() {   // едно окабеляване за всички места (книгата — също): [data-sctx] казва контекста
     document.addEventListener("click", function (e) {   // щракване извън падащия списък → затваря го (не и в балона „Филтри“, часовника, балона за добавяне)
       var t = e.target;
@@ -8963,12 +9003,13 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     document.addEventListener("input", function (e) {
       var t = e.target, S = srchOf(t); if (!S || t.id !== S.si.q) return;
       S.q = t.value; S.all = false;   // ново търсене — пак във филтрираното
+      sqmIn(S, t.value);   // Т265: „търсено, а липсва“ — само „Храни“ (логът, книгата)
       if (S.so.mode === "dd" && !S.sdd) srchDdOpen(S, true);
       clearTimeout(S.qt); S.qt = setTimeout(function () { srchList(S); }, 120);
     });
     document.addEventListener("keydown", function (e) {
       var t = e.target, S = srchOf(t);
-      if (S && t.id === S.si.q && e.key === "Enter") { e.preventDefault(); clearTimeout(S.qt); srchList(S); try { t.blur(); } catch (x) {} return; }
+      if (S && t.id === S.si.q && e.key === "Enter") { e.preventDefault(); clearTimeout(S.qt); srchList(S); if (sqmCtx(S)) { clearTimeout(SQM.t); SQM.p = { ctx: sqmCtx(S), v: t.value }; sqmFlush(); } try { t.blur(); } catch (x) {} return; }   // Т265: Enter — окончателна
       if (e.key !== "Escape" || e.defaultPrevented) return;   // Esc — горният слой, ако е наш (балонът „Филтри“ / ⓘ — своето)
       var L = LY[LY.length - 1]; if (!L || (L.k !== "sdd" && L.k !== "fpk")) return;
       e.preventDefault(); L.close();
@@ -11601,7 +11642,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       if (b.closest("[data-sctx]")) return;   // Т199 Е1: търсачката (книгата и другите места) — wireSrch
       var v;
       if ((KU.on ? KIT.seg !== "foods" : KIT.seg === "dishes") && !b.hasAttribute("data-kseg") && kitDishClick(b)) return;   // Т95
-      if ((v = b.getAttribute("data-kseg"))) { if (KIT.seg !== v) { KIT.seg = v; kitRender(); } }
+      if ((v = b.getAttribute("data-kseg"))) { if (KIT.seg !== v) { sqmFlush(); KIT.seg = v; kitRender(); } }   // Т265: смяната на таба — окончателна
     });
     p.addEventListener("input", function (e) {
       if ((KU.on ? KIT.seg !== "foods" : KIT.seg === "dishes") && kitDishInput(e.target)) return;   // Т95 (търсачката — wireSrch, Т199 Е1)
@@ -15264,6 +15305,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   });
   function switchTab(tab, noScroll, after) { doSwitch(tab, noScroll); if (after) after(); }
   function doSwitch(tab, noScroll) {
+    sqmFlush();   // Т265: смяната на раздела — окончателна дума
     tpClose(); eatClose(); infoClose(); lgClose(); accStop(); cmClose();   // Т66 · Т92 · Т114 · Т199 Е3; Т203: логът — преди accStop (връщането на удължената страница свършва тук)
     if (!TABS[tab] || (tab === "kuhnya" && !KIT.nav)) tab = "nachalo";   // Т94: кухнята — само когато бутонът я има
     var prev = current;   // Т181
@@ -15399,6 +15441,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   window.__app.t254 = function () { return { on: RCK.on, key: rcKey() }; };   // Т254: ключът — общият списък „Рецепти“ (само своят акаунт на Chris)
   window.__app.t254shr = function (a) { shrSet(a); };   // Т254: „От абонатите“ — само тестът (в базата функцията я няма)
   window.__app.t250 = function () { return { on: KU.on, key: kuKey() }; };   // Т250: ключът на кухнята и лога по черновата
+  window.__app.t265 = function () { return { on: SQM.on, can: sqmCan(), p: SQM.p ? SQM.p.v : null, c: SQM.c ? SQM.c.q + "|" + SQM.c.ctx : null, n: SQM.n }; };   // Т265: „търсено, а липсва“
   window.__app.t257 = function () { var X = MN.x; return { on: MN.on, fitBad: MN.fitBad || null, fib: X ? X.L.map(function (o) { return [o.d, o.fib, !!o.fu]; }) : null, key: document.documentElement.classList.contains("t257k"), n: MN.n, sel: MN.sel, mside: MN.mside, eq: MN.eq, st: X ? X.st : null, fc: X ? X.fc : null, fcK: X ? X.fcK : null, lvl: X ? X.lvl : null, wl: X && X.W ? X.W.lv : null, bst: X ? !!X.bst : null, k7: K7.on, w9: X ? X.w9 || null : null, since: X ? X.since : null, startM: X ? X.startM : null, dir: X ? X.dir : null, stale: X ? X.stale : null, R: MN_R }; };   // Т257: ключът и посланието
   window.__app.t257pz = { st: function () { return { days: Object.keys(PZ.days).sort(), list: PZ.list.slice(), run: pzRun(), ui: Object.assign({}, PZ_UI) }; }, reload: function () { dtLoad(); } };   // Т257 т. 7: паузата
   window.__app.t257old = function () { MN.off = true; mnKey(); MN.x = null; delete INFO.mz_day; delete INFO.mz_num; delete INFO.pz_info; var c = P.hrana && P.hrana.querySelector(":scope > .card.ldday"); if (c) c.__h = null; if (P.hrana) lgDaySync(); };   // Т257: само старите тестове на своя акаунт — картата по модела отпреди (Т242)
@@ -15595,6 +15638,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     rcKey();   // Т254 (Chris 06.12 23:18 → 07.12 00:20; само при ключа — rcKey, html.t254k)
     kuKey();   // Т250 (DEC-0246…0260) → Т250ж: кухнята и логът по черновата — за всички
     mnKey();   // Т257 (DEC-0272…0274): „Денят“ / „Числата“ по пробата — само своят акаунт (COACH_SELF; ?c= на своя — COACH_OWN)
+    sqmKey();   // Т265 (DEC-0285): „търсено, а липсва“ — само своят акаунт на Chris (COACH_SELF), после — за всички
     VIEW_AS = !COACH && VIEWER && !isDev && !COACH_SELF;   // треньорът на това устройство → само за преглед; DEV и своят акаунт (Т73) остават за запис
     var TOKH = window.__cdbTok;   // Т183: устройство с вход на треньор — бележката за токена чака данните: пише се само своят акаунт
     if (!COACH && TOKH && TOKH.hold) { var ht = TOKH.hold; TOKH.hold = null; TOKH.last = { t: ht, saved: ht === token && (!VIEWER || COACH_SELF) }; if (TOKH.last.saved) TOKH.save(ht); }
