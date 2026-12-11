@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.122.13">
+<meta name="version" content="v1.122.14">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -534,6 +534,9 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .lrows .lrow:first-child { border-top: none; }
   .lrow .tm { flex: none; min-width: 40px; padding-top: 1px; color: var(--muted); font-size: var(--vu-f125, 13px); white-space: nowrap; }
   .lrow .tx { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+  /* Т267 (DEC-0288, H-025): записано напред — „предстои“: сиво (текстът, числата, храните; ✎ 🗑 — както са); надписът — под часа, без да мести текста */
+  .lrow.soon .tx, .lrow.soon.ate .tx, .lrow.soon .wt, .lrow.soon .lk, .lrow.soon .lfd { color: var(--muted); }
+  .lrow .tm .lsoon { display: block; width: 0; overflow: visible; white-space: nowrap; margin-top: 1px; color: var(--muted); font-size: 10.5px; font-weight: var(--vu-w6, 700); line-height: 1.2; }   /* 10,5 px — събира се в колоната на часа и празното до текста (40 + 10 px) */
   .lrow.ate .tx { color: var(--accent-dark); font-weight: 600; }
   .lrow .wt { color: var(--accent-dark); font-weight: 600; }
   /* Т56: „Изядох“ със снимка — час · име · ккал вдясно (в колона); под тях сив ред с храните (под името) */
@@ -5768,7 +5771,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (m) { t = m[1]; tm = m[2]; }
     var cx = !num && CALC && e.id && t ? CALC[e.id] : null, ap = false;   // Т105: записът без числа, но със сметката на нощния скрипт → „≈“
     if (cx && cx.k != null) { num = { k: +cx.k || 0, p: +cx.p || 0, c: +cx.c || 0, f: +cx.f || 0 }; ap = true; }
-    return { text: t, tm: tm, ate: t.indexOf("✅ ") === 0, e: e, foods: foods, num: num, approx: ap };
+    return { text: t, tm: tm, ate: t.indexOf("✅ ") === 0, e: e, foods: foods, num: num, approx: ap, tx: !!m };   // Т267: tx — часът е от текста (записано за час)
   }
   // Т56: сборът на деня — само от записите с числа; „без сметка“ = записи с текст без числа (свободни, стари ✅); само тегло не се брои
   // Т105: и от сметката на нощния скрипт (CALC) — тези записи са „≈“ (ap)
@@ -5867,7 +5870,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (e.waist != null && e.waist !== "") parts.push('<span class="wt">' + ic("waist", "icl") + "талия " + esc(num1(e.waist)) + " см</span>");
     if (e.height != null && e.height !== "") parts.push('<span class="wt">' + ic("height", "icl") + "ръст " + esc(e.height) + " см</span>");
     var snap = v.ate && ((v.num && !v.approx) || v.foods);   // Т56: ккал вдясно, храните на сив ред отдолу
-    return '<div class="lrow' + (v.ate ? " ate" : "") + (snap ? " snap" : "") + (editing ? " fixing" : "") + (asking ? " asking" : "") + '"' + (fix ? ' data-eid="' + esc(e.id) + '"' : "") + ' data-f="' + esc(e.id || e.created_at || "") + '"><span class="tm">' + esc(v.tm) + '</span><span class="tx">' + parts.join(editing ? " " : " · ") + "</span>"
+    return '<div class="lrow' + (v.ate ? " ate" : "") + (snap ? " snap" : "") + (editing ? " fixing" : "") + (asking ? " asking" : "") + (v.soon ? " soon" : "") + '"' + (fix ? ' data-eid="' + esc(e.id) + '"' : "") + ' data-f="' + esc(e.id || e.created_at || "") + '"><span class="tm">' + esc(v.tm) + (v.soon ? '<small class="lsoon">предстои</small>' : "") + '</span><span class="tx">' + parts.join(editing ? " " : " · ") + "</span>"
       + (v.num ? '<span class="lk' + (v.approx ? " ap" : "") + '">' + (v.approx ? "≈ " : "") + Math.round(v.num.k) + " ккал</span>" : "")   // Т105: „≈“ — сметката на нощния скрипт
       + lbxHtml(v)   // Т113: ✎ и 🗑
       + (snap && v.foods ? '<span class="lfd">' + esc(v.foods) + "</span>" : "")
@@ -5936,6 +5939,17 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function foodPastSig() { return foodPastDays().map(function (g) { return g.day + ":" + g.rows.map(function (v) { return v.e.id + "=" + v.e.text; }).join(","); }).join("|"); }   // Т128: промяна в миналите дни?
   function daysWord(n) { return n + (n === 1 ? " ден" : " дни"); }
   function foodNavSub() { var n = foodPastDays().length; return n ? daysWord(n) : "още няма"; }
+  // ── Т267 (DEC-0288, H-025; Chris 11.12 20:39–20:49 „давай, за всички“): записване напред — денят по часа, в който пишеш (базата, 0049: 05:00–24:00 → днес).
+  //   Днешен запис с час от текста („— ядено ЧЧ:ММ“ / „— в ЧЧ:ММ“), по-късен от сега (по София) → в лога стои сиво с малък надпис „предстои“ под часа; брои се
+  //   в сбора на деня, ✎ 🗑 — както за днешните. Щом часът дойде — нормален: един таймер до най-ранния такъв час (минутен часовник на лога няма) и при връщане
+  //   в аппа. Вчерашни / по-стари — никога „предстои“. Аппът не решава деня — показва каквото върне сървърът („Записано към вчера.“ — непипнато).
+  var LSOON_T = 0;
+  function lsoonArm(hm) {
+    clearTimeout(LSOON_T); LSOON_T = 0; if (!hm) return;
+    var d = new Date(), left = (hmNum(hm) - hmNum(nowHM())) * 60 - d.getSeconds();
+    LSOON_T = setTimeout(function () { LSOON_T = 0; refreshLogView(); }, Math.max(1, left) * 1000 + 300);
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && document.querySelector("#logToday .lrow.soon")) refreshLogView(); });   // Т267: заспалият таймер — при връщане
   function refreshLogView() {
     dtRender(); cyRender(); trRender();   // Т109: нов ден → пак „График“; Т199 Е3: и „Тренировка“; Т242 етап 4: и „Цикъл“
     if (MN.on) pzRender();   // Т257 т. 7: и „Пауза“
@@ -5953,6 +5967,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var tEl = document.getElementById("logToday");   // днешният брой е на бутона (Т15) — в заглавния ред го няма (Т16, решение на CDB-GYM)
     // без запис днес: бутонът вече казва „Няма записи днес“; приветливият ред е само за съвсем празен лог
     var ts = tg ? daySum(tg.rows) : null;   // Т56: сборът днес (само ако има записи с числа)
+    var nw = nowHM(), soonAt = ""; if (tg) tg.rows.forEach(function (v) { v.soon = today === todayStr() && v.tx && v.tm > nw; if (v.soon && (!soonAt || v.tm < soonAt)) soonAt = v.tm; });   // Т267 (DEC-0288, H-025): записано напред — „предстои“ до часа си; сборът — непипнат
+    lsoonArm(soonAt);
     var fa = document.activeElement, ff = fa && fa.classList && fa.classList.contains("lfix") ? [fa.selectionStart, fa.selectionEnd] : null;   // Т70
     function rowsHtml() {
       return tg ? (ts.n ? '<div class="lsum' + (tg.rows.some(delShown) ? " hb" : "") + '" id="logSum"><span class="ls-l">Общо днес</span>' + sumCells(ts) + "</div>" : "") + trMerge(today, tg.rows)   // Т199 Е3: + тренировката на часа си
