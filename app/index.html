@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.122.10">
+<meta name="version" content="v1.122.11">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -3169,6 +3169,23 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   table.mct tr:nth-child(even) > td,
   table.labt tr:nth-child(even) > td { background-image: linear-gradient(var(--zebra), var(--zebra)); }
   /* Т263: махнато — първият ред на ивица през празното между колоните (margin-right: -10px) — ивицата е плътна сама */
+  /* Т266 (DEC-0287; Chris 11.12 18:33 „строим точно както в черновата“) — от черновата „Кухнята и логът“ (5646d4d6), дословно: */
+  /* черновата 11.12 („какво и колко“): продуктите с грамовете в акордеона на „Моите“ — видът на таблиците в балона на рецептата („ПРОДУКТИТЕ“, .fitt:
+     шрифтът, редовете, рамката, зебрата, числата вдясно; светло и тъмно — същите правила); състоянието — сиво до името, като в таблицата на ястието (.ktb .n i) */
+  .bki table.fitt.kwhat { width: 100%; table-layout: auto; margin: 8px 0 0; border-collapse: collapse; font-size: var(--vu-f14, 13.5px); font-variant-numeric: tabular-nums; }   /* в картата (.card .body table — fixed, 40 %) — като в балона */
+  .bki .kwhat td, .bki .kwhat th { padding: 6px 2px; text-align: right; }
+  .bki .kwhat td:first-child, .bki .kwhat th:first-child { width: auto; text-align: left; }
+  .bki .kwhat td:last-child, .bki .kwhat th:last-child { width: 1%; white-space: nowrap; }
+  .bki .kwhat th { color: var(--muted); font-size: var(--vu-f11, 11.5px); font-weight: var(--vu-w6, 700); }
+  .bki .kwhat tr + tr td { border-top: 1px solid var(--border); }
+  .bki .kwhat td i { font-style: normal; color: var(--muted); font-size: var(--vu-f125, 13px); }
+  html.t247k .bki .kwhat tr + tr td { border-top: 0; }
+  html.t247k .bki .kwhat :is(td, th):first-child { padding-left: 10px; } html.t247k .bki .kwhat :is(td, th):last-child { padding-right: 10px; }
+  .bki .kwhat tr:nth-child(even) > td { background-image: linear-gradient(var(--zebra), var(--zebra)); }
+  body.skin2.dark .bki table.fitt.kwhat { background: var(--d-card); border-color: var(--d-frame); }
+  body.skin2.dark .bki table.fitt.kwhat :is(th, td) { border-bottom-color: var(--d-line); }
+  body.skin2.dark .bki table.fitt.kwhat th { color: var(--d-th); }
+  .bki .dpor { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }   /* „1 порция ≈ N г · N ккал“ — видът на сивия ред под ястието (.dpc) */
   /* принтът (т. 2–4): само горната страница, черно на бяло, без лентите (лентата долу, шапката, балоните — скрити); бутоните — не */
   @media print {
     html.vp-on, html.vp-on body { overflow: visible; height: auto; }
@@ -10010,7 +10027,55 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       + (KIT.derr === d.id ? '<div class="dfxe">Неуспешно. Опитай пак.</div>' : "")
       + "</div></div></div>";
   }
-  function kitDishRow_t250(d) {   // редът — като в банката: името (+ „· пре трен“ / „· 100 г“) · П · В · М · ккал; отвореното — таблицата, приготвянето, % · ✎ 🗑
+  // ════════ Т266 (DEC-0287; Chris 11.12 17:06–18:54 „давай“): „КАКВО И КОЛКО“ — акордеонът в „Моите“ на кухнята (Ядене по норма · Моите рецепти) ════════
+  //   Дословно от черновата „Кухнята и логът“ (infografiki/kuhnya_chernova/app.html, 5646d4d6 — диффът срещу f123b565: само акордеонът); кодът по смени
+  //   (ysm*, чиповете, YSM_*) — НЕ. Отвореното: % П · В · М (вдясно, под макросите на заглавния ред) · продуктите с грамовете · начинът — целият ·
+  //   „Цялото ястие ›“ / „Цялата рецепта ›“ вляво и ✎ 🗑 вдясно (.dfoot). Пълната страница — една за ястията и рецептите (kitTbl). „Режим“, табът
+  //   „Рецепти“ (Fit · Готови) и балоните в лога — непипнати. Ключът — само своят акаунт на Chris (kikKey: COACH_SELF); без него — както досега.
+  var KIK = { on: false };
+  function kikKey() { KIK.on = !!COACH_SELF; return KIK.on; }
+  function kitPctRowHtml(m) {   // 11.12 (Chris 17:55 „на мястото на чиповете … вдясно под макросите грамаж от тайтъла. но В акордеона“): първият ред на отвореното — дяловете П · В · М в %, в колоните на заглавния ред
+    if (!m) return "";
+    var e = [(Number(m.p) || 0) * 4, (Number(m.c) || 0) * 4, (Number(m.f) || 0) * 9], t = e[0] + e[1] + e[2]; if (!(t > 0)) return "";
+    var sh = { p: Math.round(e[0] * 100 / t), c: Math.round(e[1] * 100 / t), f: Math.round(e[2] * 100 / t) };
+    return '<div class="bkh dpcr" style="cursor:default" aria-hidden="true"><span class="bkn"></span>' + MAC4.map(function (k) { return '<span class="kv"><small class="ml">' + (k[0] === "kc" ? "" : sh[k[0]] + " %") + "</small></span>"; }).join("") + "</div>";
+  }
+  function whatTbl(rows) {   // [[име, състояние, г]] → таблицата продукт · г
+    return '<table class="fitt kwhat">' + fitTr(["продукт", "г"], true) + rows.map(function (x) { return fitTr([esc(x[0]) + (x[1] ? " <i>" + esc(x[1]) + "</i>" : ""), x[2] == null || x[2] === "" ? "—" : kitG(x[2])]); }).join("") + "</table>";
+  }
+  function whatPor(t) { return t ? '<p class="dpor">' + t + "</p>" : ""; }
+  function kitWhatRows(items) { return (items || []).map(function (it) { return [kitFN(it.id), it.st || kitState(KIT.byId[it.id]), kitGOk(it.g) ? kitGNum(it.g) : null]; }); }
+  function kitRecPor(d) {   // „1 палачинка ≈ 83 г · 187 ккал“; без порции — „100 г · 224 ккал“ (без готово тегло — „100 г сурово“, както в реда)
+    var b = kitRecBase(d), pn = Number(d.pn) || 0; if (!d.m || !(b > 0)) return "";
+    if (pn > 0) { var g1 = b / pn; return "1 " + esc(lgUnit(d)) + " ≈ " + kitG(Math.round(g1)) + " г · " + kitKc(d.m.kc * g1 / b) + " ккал"; }
+    return (Number(d.w) > 0 ? "100 г" : "100 г сурово") + " · " + kitKc(d.m.kc * 100 / b) + " ккал";
+  }
+  function kitWhatHtml(d) {   // акордеонът: рецептата — продуктите за цялото + реда за порцията; оразмереното ястие — продуктите; черновата — списъкът, както е
+    if (d.k === "recipe" && d.m) return whatTbl(kitWhatRows(d.items)) + whatPor(kitRecPor(d));
+    if (d.st === "sized" && d.m) return whatTbl(kitWhatRows(d.items));
+    return kitDishInner(d);
+  }
+  function kitDishRow_kik(d) {   // редът — като в банката: името (+ „· пре трен“ / „· 100 г“) · П · В · М · ккал; отвореното (черновата 11.12) — продуктите и грамовете, начинът, „Цялото ястие ›“ · ✎ 🗑
+    var rec = d.k === "recipe", me = kitCanW(), open = !!KIT.dio[d.id], ask = KIT.ask && KIT.ask.id === d.id, lbl = rec ? (Number(d.w) > 0 ? "100 г" : "100 г сурово") : "";
+    var par = d.parent ? KIT.dishes.filter(function (x) { return x.id === d.parent; })[0] : null;
+    var dv = d;   // Т266: ястието по смени (черновата 10.12) — не се пренася (Chris 17:52)
+    return '<div class="bk kd" data-did="' + esc(d.id) + '"><button type="button" class="bkh" data-bkx="' + esc(d.id) + '" aria-expanded="' + open + '"><span class="bkn">' + esc(d.n) + (rec ? kitSrcMk(d) : "") + (rec ? "" : kitTrTag(d.tr)) + (lbl ? " <i>· " + lbl + "</i>" : "") + "</span>"
+      + kitKvHtml(kitRowMac(dv), true) + "</button>"
+      + '<div class="bki"' + (open ? "" : " hidden") + '><div class="dish">'
+      + (par ? '<p class="dpar">Промяна на „' + esc(par.n) + "“</p>" : "") + (dv.m ? kitPctRowHtml(kitRowMac(dv)) : "") + kitWhatHtml(d)
+      + (d.note ? '<div class="dprep"><b>Начин на приготвяне</b><p>' + esc(d.note) + "</p></div>" : "")   // черновата 11.12: начинът — целият
+      + '<div class="dfoot"><span class="dpc"><button type="button" class="dlink" data-vpo="' + esc(d.id) + '">' + (rec ? "Цялата рецепта" : "Цялото ястие") + ' ›</button></span><span class="dact">'   // 11.12 (Chris 18:24 „цялото ястие и молива с коша ако се събират на един ред“): връзката — вляво, ✎ 🗑 — вдясно
+      + kitCBtn("data-dedit", d.id, "dbtn", ic("edit"), "Промени ястието", me) + kitShareBtn(d) + kitCBtn("data-ddel", d.id, "dbtn", ic("trash"), "Изтрий ястието", me) + "</span></div>"
+      + (ask ? delAskHtml({ yes: "data-dyes", yv: d.id, no: "data-dno", nv: "1", busy: KIT.dbusy }) : "")   // Т199 Е1: двойното питане
+      + (KIT.derr === d.id ? '<div class="dfxe">Неуспешно. Опитай пак.</div>' : "")
+      + "</div></div></div>";
+  }
+  function kitRecTblP(d) {   // черновата 11.12 (т. 3): рецептата на страницата — като ястието: продуктите (г · П · В · М · ккал) · „Цялата рецепта“ · на 100 г · 1 порция · дял
+    var rows = kitRecRows(d.items || [], d.m, d.w, d.pn, d.un), pr = pctRow(d.m);
+    if (pr) rows.push({ n: "дял", pct: pr });
+    return kitTbl(rows, "kln");
+  }
+  function kitDishRow_t250(d) { if (KIK.on) return kitDishRow_kik.apply(this, arguments);   // Т266: под ключа — „какво и колко“; редът — като в банката: името (+ „· пре трен“ / „· 100 г“) · П · В · М · ккал; отвореното — таблицата, приготвянето, % · ✎ 🗑
     var rec = d.k === "recipe", me = kitCanW(), open = !!KIT.dio[d.id], ask = KIT.ask && KIT.ask.id === d.id, lbl = rec ? (Number(d.w) > 0 ? "100 г" : "100 г сурово") : "";
     var par = d.parent ? KIT.dishes.filter(function (x) { return x.id === d.parent; })[0] : null;
     return '<div class="bk kd" data-did="' + esc(d.id) + '"><button type="button" class="bkh" data-bkx="' + esc(d.id) + '" aria-expanded="' + open + '"><span class="bkn">' + esc(d.n) + (rec ? kitSrcMk(d) : "") + (rec ? "" : kitTrTag(d.tr)) + (lbl ? " <i>· " + lbl + "</i>" : "") + "</span>"
@@ -10040,13 +10105,14 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     Array.prototype.forEach.call(p.querySelectorAll('#kBody > .card.panel.kreg .card[data-key^="kd_r"]'), function (c) { KIT.dopen[c.getAttribute("data-key").slice(3)] = wantOpen(c); });   // Т223: „Архив“ в „Режим“ и старите режими
   }
   function kitVpHtml(d) {   // т. 18: страницата — таблицата, % и целият „Начин на приготвяне“ (редовете — както са написани)
+    if (KIK.on && KU.on && d.k === "recipe" && d.m) return '<div class="dish dpage">' + kitRecTblP(d) + (d.note ? '<div class="dprep"><b>Начин на приготвяне</b><p>' + esc(d.note) + "</p></div>" : "") + "</div>";   // Т266 (черновата 11.12, т. 3): рецептата — като ястието
     return '<div class="dish dpage">' + (KU.on && d.k !== "recipe" && d.st === "sized" && d.m ? kitDishTbl(d, true) : kitDishInner(d)) + (!KU.on && d.m ? '<p class="dpcv">' + pctCell(d.m) + "</p>" : "")   // Т250в (черновата v49 т. 1, само при ключа): процентите — ред „дял“ под „Цялото ястие“ (сивият ред .dpcv — вън)
       + (d.note ? '<div class="dprep"><b>Начин на приготвяне</b><p>' + esc(d.note) + "</p></div>" : "") + "</div>";
   }
   function kitVpOpen(id) {   // „Цялата рецепта ›“ / „Цялото ястие ›“ → страница-слой (vpOpen — „назад“, дръпване); затваря се → обратно в отворения акордеон
     var d = KIT.dishes.filter(function (x) { return x.id === id; })[0]; if (!d) return;
     var rec = d.k === "recipe";   // Т234 (Chris 28.11 07:43–08:41) (т. 2): една страница — „Рецепта“ (порцията · макросите · продуктите · начинът, като Fit / БГ) или „Ястие“; името — горе в страницата; „Принтирай“
-    VPAGE.kdish = { t: rec ? "Рецепта" : "Ястие", pr: true, h: function () { return '<div class="fitpg"><h2 class="vpt">' + esc(d.n) + "</h2>" + (rec ? kitRecPgHtml(d) : kitVpHtml(d)) + "</div>"; } };
+    VPAGE.kdish = { t: rec ? "Рецепта" : "Ястие", pr: true, h: function () { return '<div class="fitpg"><h2 class="vpt">' + esc(d.n) + "</h2>" + (rec && !(KIK.on && KU.on) ? kitRecPgHtml(d) : kitVpHtml(d)) + "</div>"; } };   // Т266 (черновата 11.12, т. 4): под ключа — рецептата на същата страница като ястието
     vpOpen("kdish");
   }
   function kitRecPgHtml(d) {   // Т234 (Chris 28.11 07:43–08:41) (т. 2): рецептата от „Моите рецепти“ — разделите на Fit / БГ (ПОРЦИЯТА · МАКРОСИТЕ · ПРОДУКТИТЕ · нето · ПРИГОТВЯНЕ); числата — kitRecRows (готово / сурово)
@@ -15454,6 +15520,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   window.__app.t254 = function () { return { on: RCK.on, key: rcKey() }; };   // Т254: ключът — общият списък „Рецепти“ (само своят акаунт на Chris)
   window.__app.t254shr = function (a) { shrSet(a); };   // Т254: „От абонатите“ — само тестът (в базата функцията я няма)
   window.__app.t250 = function () { return { on: KU.on, key: kuKey() }; };   // Т250: ключът на кухнята и лога по черновата
+  window.__app.t266 = function () { return { on: KIK.on }; };   // Т266: ключът на акордеона „какво и колко“
   window.__app.t265 = function () { return { on: SQM.on, can: sqmCan(), p: SQM.p ? SQM.p.v : null, c: SQM.c ? SQM.c.q + "|" + SQM.c.ctx : null, n: SQM.n }; };   // Т265: „търсено, а липсва“
   window.__app.t257 = function () { var X = MN.x; return { on: MN.on, fitBad: MN.fitBad || null, fib: X ? X.L.map(function (o) { return [o.d, o.fib, !!o.fu]; }) : null, key: document.documentElement.classList.contains("t257k"), n: MN.n, sel: MN.sel, mside: MN.mside, eq: MN.eq, st: X ? X.st : null, fc: X ? X.fc : null, fcK: X ? X.fcK : null, lvl: X ? X.lvl : null, wl: X && X.W ? X.W.lv : null, bst: X ? !!X.bst : null, k7: K7.on, w9: X ? X.w9 || null : null, since: X ? X.since : null, startM: X ? X.startM : null, dir: X ? X.dir : null, stale: X ? X.stale : null, R: MN_R }; };   // Т257: ключът и посланието
   window.__app.t257pz = { st: function () { return { days: Object.keys(PZ.days).sort(), list: PZ.list.slice(), run: pzRun(), ui: Object.assign({}, PZ_UI) }; }, reload: function () { dtLoad(); } };   // Т257 т. 7: паузата
@@ -15651,6 +15718,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     rcKey();   // Т254 (Chris 06.12 23:18 → 07.12 00:20; само при ключа — rcKey, html.t254k)
     kuKey();   // Т250 (DEC-0246…0260) → Т250ж: кухнята и логът по черновата — за всички
     mnKey();   // Т257 (DEC-0272…0274): „Денят“ / „Числата“ по пробата — само своят акаунт (COACH_SELF; ?c= на своя — COACH_OWN)
+    kikKey();   // Т266 (DEC-0287): акордеонът в „Моите“ — „какво и колко“ — само своят акаунт на Chris (COACH_SELF), после — за всички
     sqmKey();   // Т265 (DEC-0285): „търсено, а липсва“ → Т265г: за всички (треньорът, огледалото и без токен — не: sqmCan)
     VIEW_AS = !COACH && VIEWER && !isDev && !COACH_SELF;   // треньорът на това устройство → само за преглед; DEV и своят акаунт (Т73) остават за запис
     var TOKH = window.__cdbTok;   // Т183: устройство с вход на треньор — бележката за токена чака данните: пише се само своят акаунт
