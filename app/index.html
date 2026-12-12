@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.122.20">
+<meta name="version" content="v1.122.21">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -8340,10 +8340,12 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var bb = document.getElementById("brandBtn");
     try { (L.from && L.from.isConnected ? L.from : nx ? nx.el.querySelector(".vph .back") : bb).focus({ preventScroll: true }); } catch (x) {}
   }
+  var VPR = [];   // Т270 (г): плъзганията в кутии (vpScrollTo), които още вървят — accStop ги довършва веднага (както движението на страницата)
   function vpScrollTo(vb, y) {   // плавно, без движение — наведнъж; Т270 (в) т. 15 (V-060): под ключа — бавното (ACC_MS, 400 ms) и кривата (accEase); беше ~320 ms, ease-out
+    if (vb.__vps) vb.__vps.stop = true;   // Т270 (г): новото плъзгане на същата кутия спира старото (не се бият кадър по кадър)
     if (REDUCE) { vb.scrollTop = y; return; }
-    var y0 = vb.scrollTop, t0 = 0, mv = mvOn(), ms = mv ? ACC_MS : 320;
-    function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / ms), e = mv ? accEase(k) : 1 - Math.pow(1 - k, 3); vb.scrollTop = y0 + (y - y0) * e; if (k < 1) requestAnimationFrame(step); }
+    var y0 = vb.scrollTop, t0 = 0, mv = mvOn(), ms = mv ? ACC_MS : 320, run = vb.__vps = { vb: vb, y: y, stop: false }; VPR.push(run);
+    function step(t) { if (run.stop) return; if (!t0) t0 = t; var k = Math.min(1, (t - t0) / ms), e = mv ? accEase(k) : 1 - Math.pow(1 - k, 3); vb.scrollTop = y0 + (y - y0) * e; if (k < 1) requestAnimationFrame(step); else { run.stop = true; if (vb.__vps === run) vb.__vps = null; } }
     requestAnimationFrame(step);
   }
   function vpClick(e, L) {   // Т144б: котвите — превъртат в .vpb (адресът не се сменя); „Прочети повече ›“ — страницата Victus отгоре
@@ -8657,7 +8659,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   //   Т199 Е2: старите чипове на „Комбинирай“ (ctx ed) — вън; „＋ Ястие“ / „＋ Рецепта“ — общата търсачка (контекстите „dish“ / „rec“)
   var KIT_ORGS = [["animal", "Животински"], ["plant", "Растителни"]];
   function kitFiltOpen(btn) {
-    var same = IPOP && IPOP.btn === btn;
+    var same = IPOP && IPOP.btn === btn; KIT.kfr = 0;   // Т270 (г): нов балон — без резерв (отгоре)
     infoClose(false, false, !same);
     if (same) return;
     var pop = document.createElement("div");
@@ -8679,11 +8681,29 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     pop.addEventListener("click", kitFiltClick);
     try { pop.focus({ preventScroll: true }); } catch (x) {}
   }
+  // ── Т270 (г) т. 11 (V-063 v2; DEC-0290): „Филтри“ — отворената папка: заглавието ѝ горе в балона, колкото и малко да е под нея (последната) — резерв
+  //   отдолу в дървото (.kft, padding-bottom; KIT.kfr — пази се при прерисуването от kitFiltFill); кутията (#kfBody) се плъзга с времето и кривата на
+  //   двигателя (vpScrollTo). Затваряне — кутията слиза до края на съдържанието в същото време, резервът се маха след това (без скок).
+  function kitFrTarget(bd, fo, fon, fch) {   // крайното място — подредбата наведнъж (в същия ход, без кадър), мерене, обратно
+    var kt = bd.querySelector(".kft"); if (!kt) return null;
+    var st = fch.map(function (c) { return c.n.classList.contains("open"); }), pb = kt.style.paddingBottom;
+    fch.forEach(function (c) { c.n.classList.toggle("open", c.open); }); kt.style.paddingBottom = "";
+    var mx = Math.max(0, bd.scrollHeight - bd.clientHeight), ty = fon && mx > 1 ? Math.round(fo.getBoundingClientRect().top - bd.getBoundingClientRect().top + bd.scrollTop) : Math.min(bd.scrollTop, mx);   // всичко се събира в балона (без вътрешен скрол) — нищо не мърда, без резерв
+    fch.forEach(function (c, i) { c.n.classList.toggle("open", st[i]); }); kt.style.paddingBottom = pb;
+    return { y: Math.max(0, ty), res: fon && mx > 1 ? Math.max(0, ty - mx) : 0 };
+  }
+  function kitFrGo(bd, ft) {
+    var kt = bd.querySelector(".kft"), tok = KIT.kfrT = (KIT.kfrT || 0) + 1;
+    if (ft.res >= (KIT.kfr || 0)) { KIT.kfr = ft.res; if (kt) kt.style.paddingBottom = ft.res ? ft.res + "px" : ""; }   // повече място — веднага (празно отдолу, нищо не мърда)
+    var done = function () { if (KIT.kfrT !== tok) return; KIT.kfr = ft.res; var k2 = bd.querySelector(".kft"); if (k2) k2.style.paddingBottom = ft.res ? ft.res + "px" : ""; };   // по-малко — след плъзгането
+    if (REDUCE || !mvOn()) { if (bd.__vps) bd.__vps.stop = true; bd.scrollTop = ft.y; done(); return; }
+    vpScrollTo(bd, ft.y); setTimeout(done, ACC_MS + 40);
+  }
   function kitFiltFill() {   // дървото (бледите — според изборите) и „Изчисти“ (бледо без избор, и ★) / „Покажи N храни“
     if (!IPOP || !IPOP.pop.classList.contains("kfpop")) return;
     var bd = IPOP.pop.querySelector("#kfBody"), st = bd ? bd.scrollTop : 0, ft = IPOP.pop.querySelector(".kfft");
     srchUse(SRCH[IPOP.ctx]);   // Т199 Е1
-    if (bd) { bd.innerHTML = kitTreeHtml(); bd.scrollTop = st; }
+    if (bd) { bd.innerHTML = kitTreeHtml(); var kt0 = bd.querySelector(".kft"); if (kt0 && KIT.kfr) kt0.style.paddingBottom = KIT.kfr + "px"; bd.scrollTop = st; }   // Т270 (г): резервът на отворената папка — и след прерисуването
     if (ft) ft.innerHTML = '<button type="button" class="kfclr" data-kfclr="1"' + (kitAnySel() ? "" : " disabled") + '>Изчисти</button><button type="button" class="btn kfshow" data-kfshow="1">Покажи ' + kitWord(SX, SX.list.length) + "</button>";   // Т228: „Покажи N рецепти“
     kitFiltPlace();
   }
@@ -9749,7 +9769,9 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
         var xb = x.querySelector(".kfob"), xa = x.querySelector(".kar"); if (xb) xb.setAttribute("aria-expanded", String(o)); if (xa) xa.textContent = o ? "▾" : "▸";
       });
       fch.sort(function (x, y) { return (y.n === fo) - (x.n === fo); });   // отварящата се — първа (както навсякъде)
+      var bd = fo.closest("#kfBody"), ft = bd ? kitFrTarget(bd, fo, fon, fch) : null;   // Т270 (г): заглавието на папката — горе в балона (резерв отдолу, колкото трябва)
       accRun(fch, null, !mvOn());
+      if (ft) kitFrGo(bd, ft);
       return;
     }
     if ((v = b.getAttribute("data-ktw"))) {   // група ▸/▾ — Т270 (в) (A-012 v2): по една отворена в папката; едно движение; без движение — наведнъж (hidden)
@@ -15308,10 +15330,17 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       }
     }
     else if (sc && (sc.open || closeAbove)) { var hd = accHead(sc.open || sc.close); if (hd) y1 = hd.getBoundingClientRect().top + window.scrollY - topOffset(); }
-    y1 = Math.max(0, Math.min(Math.round(y1), max));   // извън възможния скрол → границата още от началото
+    // Т270 (г) т. 11 (V-063 v2, A-012 v2; DEC-0290 — Chris 12.12 12:02: „последната карта — резерв отдолу, заглавието винаги горе“): отваряне ({open}) и
+    //   препратка ({el}) — заглавието горе ВИНАГИ: колкото и малко да е под него, страницата се удължава с резерв отдолу (#accSpacer) — точно колкото трябва,
+    //   и той ОСТАВА след движението (беше: само докато трае, после — границата на съдържанието: последната карта спираше по-ниско). Затваряне ({close}),
+    //   {y} — в границите на съдържанието: резервът се маха в същото движение (скролът слиза плавно, без скок). Без скрол (null) — мястото стои (резервът —
+    //   колкото то иска). Смяната на раздела — резервът вън (doSwitch).
+    y1 = Math.max(0, Math.round(y1));
+    if (sc && !sc.open && !sc.el) y1 = Math.min(y1, max);   // извън възможния скрол → границата още от началото
+    var res = Math.max(0, y1 - max);   // резервът след движението
     if (instant || REDUCE) {   // наведнъж: крайната подредба вече е приложена; скролът — в същия кадър
       items.forEach(function (it) { it.n.__target = null; });
-      spacerSet(0); window.scrollTo(0, y1);
+      spacerSet(res); window.scrollTo(0, y1);   // Т270 (г): резервът — колкото трябва (0 — няма)
       return;
     }
     // къса страница: височината на съдържанието и скролът са линейни по една и съща крива → нужният резерв е най-голям в краищата
@@ -15320,7 +15349,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     // обратно към началното състояние (пак в същия ход) и един цикъл до крайното
     items.forEach(function (it) { setOpen(it.n, true); boxSet(it.b, it.from); it.n.__target = it.open; });
     window.scrollTo(0, y0);
-    var run = ACC_RUN = { items: items, y0: y0, y1: y1, t0: null, raf: 0 };
+    var run = ACC_RUN = { items: items, y0: y0, y1: y1, res: res, t0: null, raf: 0 };   // Т270 (г): res — резервът след края
     function frame(ts) {
       if (ACC_RUN !== run) return;
       if (run.t0 == null) run.t0 = ts;
@@ -15336,7 +15365,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       }
       // край: естествената височина (= измерената цел) и скролът точно на целта — същият кадър, без поправка след него
       run.items.forEach(function (it) { boxSet(it.b, null); setOpen(it.n, it.open); it.n.__target = null; });
-      spacerSet(0);   // y1 е в границите на самото съдържание → махането на резерва не мести нищо
+      spacerSet(run.res);   // Т270 (г): резервът — колкото трябва за y1 (заглавието горе); 0 — y1 е в самото съдържание, махането не мести нищо
       window.scrollTo(0, run.y1);
       ACC_RUN = null;
     }
@@ -15344,11 +15373,15 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   }
   // Т66: край веднага — крайната подредба и целевият скрол, без кадри (смяна на раздел: новият раздел не се мести от стария цикъл)
   function accStop() {
-    var run = ACC_RUN; if (!run) return;
-    cancelAnimationFrame(run.raf); ACC_RUN = null;
-    run.items.forEach(function (it) { boxSet(it.b, null); setOpen(it.n, it.open); it.n.__target = null; });
-    spacerSet(0); window.scrollTo(0, Math.min(run.y1, maxScroll()));
+    var run = ACC_RUN;
+    if (run) {
+      cancelAnimationFrame(run.raf); ACC_RUN = null;
+      run.items.forEach(function (it) { boxSet(it.b, null); setOpen(it.n, it.open); it.n.__target = null; });
+      spacerSet(run.res || 0); window.scrollTo(0, run.res ? run.y1 : Math.min(run.y1, maxScroll()));   // Т270 (г): с резерва — целта (заглавието горе)
+    }
+    vpStop();   // Т270 (г): и плъзганията в кутии (балонът „Филтри“, чатът, страниците) — след крайната подредба (целта е достижима)
   }
+  function vpStop() { VPR.forEach(function (r) { if (!r.stop) { r.stop = true; r.vb.scrollTop = r.y; if (r.vb.__vps === r) r.vb.__vps = null; } }); VPR = []; }   // Т270 (г): кутиите — на целта веднага
   // ── Т270 (а) (A-012 v2, DEC-0290; Chris 12.12 12:02–12:06): картите — по една отворена; хронологията (.acc.multi — месеци / дни) — няколко, без промяна.
   //   accPeers(n) — кои се затварят в същото движение, когато n се отваря: братята в .acc (както досега) · Таблото — всяка отворена карта в ЦЕЛИЯ раздел,
   //   освен тези, в които е n (т. 1; и през „Архив“) · Храна — горното ниво: Режимът (картите му) · Моите ястия · История · Анализ · Архив (т. 2; „Днес“ и
@@ -15486,7 +15519,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function switchTab(tab, noScroll, after) { doSwitch(tab, noScroll); if (after) after(); }
   function doSwitch(tab, noScroll) {
     sqmFlush();   // Т265: смяната на раздела — окончателна дума
-    tpClose(); eatClose(); infoClose(); lgClose(); accStop(); cmClose();   // Т66 · Т92 · Т114 · Т199 Е3; Т203: логът — преди accStop (връщането на удължената страница свършва тук)
+    tpClose(); eatClose(); infoClose(); lgClose(); accStop(); cmClose(); spacerSet(0);   // Т270 (г): резервът отдолу — само в раздела, в който е отворено; Т66 · Т92 · Т114 · Т199 Е3; Т203: логът — преди accStop (връщането на удължената страница свършва тук)
     if (!TABS[tab] || (tab === "kuhnya" && !KIT.nav)) tab = "nachalo";   // Т94: кухнята — само когато бутонът я има
     var prev = current;   // Т181
     if (current) scrollMem[current] = window.scrollY;
