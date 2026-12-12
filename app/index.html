@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.122.19">
+<meta name="version" content="v1.122.20">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -1160,7 +1160,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .kft .kfo + .kfo { border-top: 1px solid var(--border); }
   .kft .kfoh { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 6px; background: var(--kfbg); }
   .kft .kfo.open > .kfoh { box-shadow: 0 1px 0 var(--border); }
-  .kft .kfo:not(.open) > .kfb { display: none; }   /* Т270 (б) т. 8: тялото на папката — през двигателя (accRun); затворена — скрито */
+  .kft .kfo:not(.open) > .kfb { display: none; }
+  .kft .kgb[hidden] { display: none; }   /* Т270 (в): под-групата — затворена */   /* Т270 (б) т. 8: тялото на папката — през двигателя (accRun); затворена — скрито */
   .kft .kfo.open > .kfoh .kfos { display: none; }
   .kft .kfob { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; height: 40px; margin: 0; padding: 0 2px 0 0; border: 0; background: none; color: var(--ink); font-family: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .kft .kar { flex: none; width: 14px; color: var(--muted); font-size: var(--vu-f155, 16px); line-height: 1; text-align: center; }
@@ -1805,6 +1806,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .cmsg.cmon > .cb { outline: 2px solid var(--accent); outline-offset: 1px; }
   .ctoast { position: absolute; left: 50%; bottom: 14px; z-index: 41; transform: translateX(-50%); padding: 6px 14px; border-radius: 999px; background: rgba(28,39,51,0.88); color: #fff; font-size: var(--vu-f14, 13.5px); font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.15s; }
   .ctoast.show { opacity: 1; }
+  html.t247k .ctoast { transition-duration: var(--mv-fast); transition-timing-function: var(--mv-ease); }   /* Т270 (в) т. 16 (V-060): бързо + кривата (беше 0.15s) */
   .ced, .cdl { color: var(--muted); font-size: var(--vu-f11, 11.5px); }
   button.ced { padding: 0; border: none; background: none; font-family: inherit; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 2px; cursor: pointer; }
   .cmsg.cdel > .cb { opacity: 0.5; }
@@ -2045,7 +2047,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   body.skin2 .eatbtn:focus-visible .eatv, body.skin2 .ibtn:focus-visible svg.ic, body.skin2 .flipb:focus-visible svg.ic { box-shadow: none; }   /* Т226 (Chris 26.11 16:17): + знакът за обръщане (като ⓘ) */
   body.skin2 { --hl: color-mix(in srgb, var(--accent) 16%, var(--card)); }
   body.skin2 .flash { outline: none; background-color: var(--hl); transition: background-color 0.4s; }
-  body.skin2 #p-hrana > .sec[data-key="logsec"].flash > h2.lgh, body.skin2 #p-hrana > .sec[data-key="logsec"].flash > .card.panel[data-key="log"] > .ch { background-color: var(--hl); transition: background-color 0.4s; }   /* Т222: логът светва цял — и лентата (картата — .flash) */
+  body.skin2 #p-hrana > .sec[data-key="logsec"].flash > h2.lgh, body.skin2 #p-hrana > .sec[data-key="logsec"].flash > .card.panel[data-key="log"] > .ch { background-color: var(--hl); transition: background-color 0.4s; }
+  html.t247k .flash, html.t247k body.skin2 .flash, html.t247k body.skin2 #p-hrana > .sec[data-key="logsec"].flash > h2.lgh, html.t247k body.skin2 #p-hrana > .sec[data-key="logsec"].flash > .card.panel[data-key="log"] > .ch { transition-duration: var(--mv-slow); transition-timing-function: var(--mv-ease); }   /* Т270 (в) т. 16 (V-060): бавно + кривата (беше 0.4s без нея) */   /* Т222: логът светва цял — и лентата (картата — .flash) */
   body.skin2 .cflash .cb, body.skin2 .cmsg.cmon > .cb { outline: none; background-color: var(--hl); }
   /* ════════ Т191 (Chris 21.11 17:10, DEC-0072): Android — под лентата с жестовете се вижда фонът на аппа („скин 2“, проба само за Chris) ════════
      viewport-fit=cover (в meta) пуска страницата до долния ръб; съдържанието и лентата долу стоят над жестовете с env(safe-area-inset-bottom)
@@ -3577,6 +3580,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   html.vu .mnew .ibtn.mi[aria-expanded="true"] { opacity: 1; }
   html.vu .mnew .ibtn.mi::after { content: ""; position: absolute; inset: -12px; }   /* зоната за пръста — невидимо по-голяма */
   html.vu .mnew .mgn .ibtn.mi { display: inline-flex; margin-left: 4px; vertical-align: -2px; }
+  html.t247k.vu .mnew details.mgrp > summary::after { transition-duration: var(--mv-slow); transition-timing-function: var(--mv-ease); }   /* Т270 (в) т. 12 (V-060): стрелката — с тялото (бавно, кривата); беше .2s */
   @media (max-width: 360px) { html.vu .mnew .mg3 { column-gap: 6px; } html.vu .mnew .mlr { gap: 4px; } html.vu .mnew .mlr > .mn { padding: 2px 5px; } html.vu .mnew .minp { padding: 0 7px 0 8px; gap: 3px; } }   /* тесен телефон: числото и името — цели (мерено на 320 и 360); кръвното и пулсът — по три на ред (Т238е) */
   html.vu .tp .tpd { width: 44px; height: 34px; border-radius: var(--vu-r8); font-size: var(--vu-ffield); font-weight: var(--vu-w4); }   /* часовникът: кутиите „ЧЧ : ММ“ — като полето за число: 34 px, 16 / 400, ширина за 2 цифри + отстоянието (Chris 00:22) */
   html.vu .tp .tpc { font-size: var(--vu-ffield); font-weight: var(--vu-w4); }   /* двоеточието — като цифрите, по средата между кутиите */
@@ -4295,6 +4299,25 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   document.addEventListener("pointerdown", function (e) { if (CMENU && !CMENU.el.contains(e.target)) cmClose(); }, true);
   document.addEventListener("keydown", function (e) { if (CMENU && e.key === "Escape") { e.preventDefault(); cmClose(); } });
   window.addEventListener("resize", function () { if (!CMENU) return; if (Math.abs(window.innerWidth - CMENU.w) > 2) cmClose(); else CMENU.place(); });   // клавиатурата — само височината
+  // ── Т270 (в) т. 9 (A-012 v2 · V-060 · V-061): ✓✓ и „редактирано“ — по едно отворено в чата; отваряне → предното се затваря в същото движение (accRun,
+  //   бавно); само тези два балона се пипат (беше: прерисуване на целия чат, няколко отворени). Кутията на чата се плъзга със същото време и крива
+  //   (vpScrollTo), колкото отвореното да се види (както cShow — мястото е измерено от крайната подредба). Без движение — наведнъж (hidden).
+  function chatAcc(b) {
+    var box = document.getElementById("chatBox"), on = !wantOpen(b), ch = [{ n: b, open: on }], el = accBody(b);
+    if (on && box) Array.prototype.forEach.call(box.querySelectorAll(".ctk[data-tk], .ced[data-hist]"), function (x) { if (x !== b && wantOpen(x)) ch.push({ n: x, open: false }); });
+    ch.forEach(function (c) { var t = c.n.getAttribute("data-tk"), h = c.n.getAttribute("data-hist"); if (t) { if (c.open) CTK[t] = 1; else delete CTK[t]; } if (h) { if (c.open) CHIST[h] = 1; else delete CHIST[h]; } });
+    var y0 = box ? box.scrollTop : 0, y1 = y0;
+    if (on && box && el) {   // крайното място — подредбата наведнъж (в същия ход, без кадър), мерене, обратно
+      var st = ch.map(function (c) { return isOpen(c.n); });
+      ch.forEach(function (c) { setOpen(c.n, c.open); });
+      var br = box.getBoundingClientRect(), r = el.getBoundingClientRect();
+      if (r.bottom > br.bottom - 8) y1 = y0 + r.bottom - br.bottom + 8; else if (r.top < br.top + 8) y1 = y0 - (br.top + 8 - r.top);
+      y1 = Math.max(0, Math.min(Math.round(y1), box.scrollHeight - box.clientHeight));
+      ch.forEach(function (c, i) { setOpen(c.n, st[i]); });
+    }
+    accRun(ch, null, !mvOn());
+    if (box && y1 !== y0) { if (mvOn()) vpScrollTo(box, y1); else box.scrollTop = y1; }
+  }
   function cShow(id, sel) {   // Т114: питането, историята, редактираният балон — в полезрението на чата (без скок до края)
     var box = document.getElementById("chatBox"); if (!box) return;
     var m = Array.prototype.filter.call(box.querySelectorAll(".cmsg"), function (x) { return x.getAttribute("data-id") === id; })[0], el = sel === ".cask" ? box.querySelector(".cask") : m && (sel ? m.querySelector(sel) : m);
@@ -4334,8 +4357,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
         + (m.ed ? (hs ? '<button type="button" class="ced" data-hist="' + esc(m.id) + '" aria-expanded="' + hOpen + '">редактирано</button>' : '<span class="ced">редактирано</span>') : "")
         + (isNew ? '<span class="cnew">ново</span>' : "")
         + "</div>"
-        + (m.tk && CTK[m.id] ? tkInfo(m) : "")
-        + (hOpen ? chHist(m.hist) : "")
+        + (m.tk ? tkInfo(m).replace('<div class="ctki">', '<div class="ctki"' + (CTK[m.id] ? "" : " hidden") + ">") : "")   // Т270 (в) т. 9: винаги (тялото на акордеона), затвореното — скрито
+        + (hs ? chHist(m.hist).replace('<div class="chist">', '<div class="chist"' + (hOpen ? "" : " hidden") + ">") : "")
         + "</div>"
         + (ask ? delAskHtml({ cls: "cask " + (m.mine ? "me" : "them"), attrs: ' data-for="' + esc(m.id) + '"', yes: "data-cyes", yv: m.id, no: "data-cno", nv: "1", busy: !!CDEL.busy,
           err: CDEL.err ? '<div class="cxe">Неуспешно. Опитай пак.</div>' : "" }) : "");   // на свой ред, на цялата ширина; Т199 Е1: двойното питане
@@ -7547,9 +7570,9 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       var px = e.target.closest(".crx[data-rxp]");   // Т116: хапчето → маха своята реакция
       if (px) { var pm = CITEMS[px.getAttribute("data-rxp")]; if (pm && rxMine(pm) && (COACH || CAN_WRITE)) setReact(pm, null); return; }
       var tb = e.target.closest(".ctk[data-tk]");   // Т115: отметките → кога е доставено / прочетено
-      if (tb) { var tid = tb.getAttribute("data-tk"); if (CTK[tid]) delete CTK[tid]; else CTK[tid] = 1; refreshChat(true); if (CTK[tid]) cShow(tid, ".ctki"); return; }
+      if (tb) { if (accBody(tb)) { chatAcc(tb); return; } var tid = tb.getAttribute("data-tk"); if (CTK[tid]) delete CTK[tid]; else CTK[tid] = 1; refreshChat(true); if (CTK[tid]) cShow(tid, ".ctki"); return; }   // Т270 (в) т. 9: на място, през двигателя
       var hb = e.target.closest(".ced[data-hist]");   // Т114: треньорът — предишните текстове
-      if (hb) { var hid = hb.getAttribute("data-hist"); if (CHIST[hid]) delete CHIST[hid]; else CHIST[hid] = 1; refreshChat(true); if (CHIST[hid]) cShow(hid, ".chist"); return; }
+      if (hb) { if (accBody(hb)) { chatAcc(hb); return; } var hid = hb.getAttribute("data-hist"); if (CHIST[hid]) delete CHIST[hid]; else CHIST[hid] = 1; refreshChat(true); if (CHIST[hid]) cShow(hid, ".chist"); return; }   // Т270 (в) т. 9
       if (e.target.closest("[data-cno]")) { if (CDEL && !CDEL.busy) { CDEL = null; refreshChat(true); } return; }
       if (e.target.closest("[data-cyes]")) { delMsg(); return; }
       var q = e.target.closest(".cq");
@@ -8000,18 +8023,20 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     el.style.transition = "none"; el.style.translate = dx + "px " + dy + "px";
     el.style.opacity = String(Math.max(0.35, 1 - Math.max(Math.abs(dx) / window.innerWidth, dy / window.innerHeight)));
   }
+  function mvTr(props, old) { return mvOn() ? props.map(function (p) { return p + " " + MV_T.fast + "ms " + MV_EASE; }).join(", ") : old; }   // Т270 (в) т. 13–14 (V-060): бързо + кривата (под ключа); иначе — старото
+  function mvMs(old) { return mvOn() ? MV_T.fast : old; }
   function ldBack(el) {
     var k = el.__pinK;   // Т250г (т. 1): закованият — пак в страницата, щом се върне (ново дърпане междувременно — остава закован)
     if (REDUCE) { el.style.translate = ""; el.style.opacity = ""; ldUnpin(el); return; }
-    el.style.transition = "translate 0.18s ease-out, opacity 0.18s ease-out"; el.style.translate = ""; el.style.opacity = "";
-    setTimeout(function () { el.style.transition = ""; if (el.__pinK === k) ldUnpin(el); }, 200);
+    el.style.transition = mvTr(["translate", "opacity"], "translate 0.18s ease-out, opacity 0.18s ease-out"); el.style.translate = ""; el.style.opacity = "";   // Т270 (в) т. 13
+    setTimeout(function () { el.style.transition = ""; if (el.__pinK === k) ldUnpin(el); }, mvMs(180) + 20);
   }
   function ldOut(L, el, g) {
     if (KU.on) el.__ldo = 1;   // Т250г (т. 3): затворено с дърпане — без призрак (mvGhost)
     if (REDUCE) { L.close(); ldGone(el); return; }
     var x = g.m === "x" ? (g.dx < 0 ? -1 : 1) * window.innerWidth : 0, y = g.m === "y" ? window.innerHeight : 0;
-    el.style.transition = "translate 0.18s ease-out, opacity 0.18s ease-out"; el.style.translate = x + "px " + y + "px"; el.style.opacity = "0"; el.style.pointerEvents = "none";
-    setTimeout(function () { if (!L.done) { L.close(); ldGone(el); } else { el.style.transition = ""; el.style.translate = ""; el.style.opacity = ""; el.style.pointerEvents = ""; ldGone(el); } }, 180);
+    el.style.transition = mvTr(["translate", "opacity"], "translate 0.18s ease-out, opacity 0.18s ease-out"); el.style.translate = x + "px " + y + "px"; el.style.opacity = "0"; el.style.pointerEvents = "none";   // Т270 (в) т. 13
+    setTimeout(function () { if (!L.done) { L.close(); ldGone(el); } else { el.style.transition = ""; el.style.translate = ""; el.style.opacity = ""; el.style.pointerEvents = ""; ldGone(el); } }, mvMs(180));
   }
   function layerDrag(L) {
     var host = L.el, D = L.drag || {}, g = null;
@@ -8315,10 +8340,10 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var bb = document.getElementById("brandBtn");
     try { (L.from && L.from.isConnected ? L.from : nx ? nx.el.querySelector(".vph .back") : bb).focus({ preventScroll: true }); } catch (x) {}
   }
-  function vpScrollTo(vb, y) {   // плавно (~320 ms), без движение — наведнъж
+  function vpScrollTo(vb, y) {   // плавно, без движение — наведнъж; Т270 (в) т. 15 (V-060): под ключа — бавното (ACC_MS, 400 ms) и кривата (accEase); беше ~320 ms, ease-out
     if (REDUCE) { vb.scrollTop = y; return; }
-    var y0 = vb.scrollTop, t0 = 0;
-    function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 320), e = 1 - Math.pow(1 - k, 3); vb.scrollTop = y0 + (y - y0) * e; if (k < 1) requestAnimationFrame(step); }
+    var y0 = vb.scrollTop, t0 = 0, mv = mvOn(), ms = mv ? ACC_MS : 320;
+    function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / ms), e = mv ? accEase(k) : 1 - Math.pow(1 - k, 3); vb.scrollTop = y0 + (y - y0) * e; if (k < 1) requestAnimationFrame(step); }
     requestAnimationFrame(step);
   }
   function vpClick(e, L) {   // Т144б: котвите — превъртат в .vpb (адресът не се сменя); „Прочети повече ›“ — страницата Victus отгоре
@@ -9647,7 +9672,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   }
   function kitTreeOpen() {   // отворените папки (f) и групи (g); първо отваряне — „Какво носи“ и „Група“ (групите — затворени); Т228: друго дърво — своето (на устройството)
     var T = kitTreeOf(), H = T || KIT;
-    if (!H.to) { var o = null; try { o = JSON.parse(localStorage.getItem(T ? T.tok : KIT_TOK) || "null"); } catch (x) {} H.to = o && Array.isArray(o.f) && Array.isArray(o.g) ? { f: o.f.slice(-1), g: o.g } : { f: T ? T.dflt.slice(0, 1) : ["t"], g: [] }; }   // Т270 (б) т. 8: по една папка — помнената последна; по подразбиране — първата (беше: две)
+    if (!H.to) { var o = null; try { o = JSON.parse(localStorage.getItem(T ? T.tok : KIT_TOK) || "null"); } catch (x) {} H.to = o && Array.isArray(o.f) && Array.isArray(o.g) ? { f: o.f.slice(-1), g: o.g.slice(-1) } : { f: T ? T.dflt.slice(0, 1) : ["t"], g: [] }; }   // Т270 (б) т. 8: по една папка — помнената последна; по подразбиране — първата (беше: две)
     return H.to;
   }
   function kitTreeSave() { var T = kitTreeOf(); try { localStorage.setItem(T ? T.tok : KIT_TOK, JSON.stringify(kitTreeOpen())); } catch (x) {} }
@@ -9669,7 +9694,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       var c = kitLeafCnt(b); h += '<div class="body kfb">';   // Т270 (б) т. 8: съдържанието — винаги (тялото на акордеона; затворената папка го крие — CSS), за да се движи през двигателя
       kitNodes(b).forEach(function (n) {
         h += kitTnHtml(b, n, c);
-        if (n.kids && O.g.indexOf(n.id) > -1) n.kids.forEach(function (k) { h += kitTnHtml(b, k, c); });
+        if (n.kids) { h += '<div class="kgb"' + (O.g.indexOf(n.id) > -1 ? "" : " hidden") + ">"; n.kids.forEach(function (k) { h += kitTnHtml(b, k, c); }); h += "</div>"; }   // Т270 (в): под-групите — винаги (тялото), затворените — скрити
       });
       h += "</div>";
       return h + "</div>";
@@ -9686,7 +9711,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       var c = kitLeafCnt(b); h += '<div class="body kfb">';   // Т270 (б) т. 8: съдържанието — винаги (тялото на акордеона; затворената папка го крие — CSS), за да се движи през двигателя
       kitNodes(b).forEach(function (n) {
         h += kitTnHtml(b, n, c);
-        if (n.kids && O.g.indexOf(n.id) > -1) n.kids.forEach(function (k) { h += kitTnHtml(b, k, c); });
+        if (n.kids) { h += '<div class="kgb"' + (O.g.indexOf(n.id) > -1 ? "" : " hidden") + ">"; n.kids.forEach(function (k) { h += kitTnHtml(b, k, c); }); h += "</div>"; }   // Т270 (в): под-групите — винаги (тялото), затворените — скрити
       });
       h += "</div>";
       return h + "</div>";
@@ -9727,7 +9752,15 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       accRun(fch, null, !mvOn());
       return;
     }
-    if ((v = b.getAttribute("data-ktw"))) { O = kitTreeOpen(); kitTog(O.g, v); kitTreeSave(); kitFiltFill(); return; }   // група ▸/▾
+    if ((v = b.getAttribute("data-ktw"))) {   // група ▸/▾ — Т270 (в) (A-012 v2): по една отворена в папката; едно движение; без движение — наведнъж (hidden)
+      O = kitTreeOpen();
+      if (!accBody(b)) { kitTog(O.g, v); kitTreeSave(); kitFiltFill(); return; }
+      var gon = !wantOpen(b), gf = b.closest(".kfo"), gch = [{ n: b, open: gon }];
+      if (gon && gf) Array.prototype.forEach.call(gf.querySelectorAll("[data-ktw]"), function (x) { if (x !== b && wantOpen(x)) gch.push({ n: x, open: false }); });
+      gch.forEach(function (c) { var id = c.n.getAttribute("data-ktw"), i = O.g.indexOf(id); if (c.open && i < 0) O.g.push(id); if (!c.open && i > -1) O.g.splice(i, 1); c.n.textContent = c.open ? "▾" : "▸"; });
+      kitTreeSave(); accRun(gch, null, !mvOn());
+      return;
+    }
     if (b.classList.contains("ktn") && KIT_LP.done) { KIT_LP.done = false; return; }   // задържането вече избра
     if ((v = b.getAttribute("data-kfox"))) { if (S.fs[v]) S.fs[v] = []; }   // × до папката — само тя
     else if (b.hasAttribute("data-kfclr")) S.fs = kitFsEmpty();   // „Изчисти“ — всичко (подредбата остава); Т228: папките на контекста
@@ -12120,10 +12153,12 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var old = P.hrana.querySelector(":scope > .card.ldmp"), h = mpHtml(), ta = old && old.querySelector("#mpTxt"), foc = !!ta && document.activeElement === ta;
     if (ta) MP.txt = ta.value;
     if (old && old.__h === h) return;
+    var mh0 = old && h && mvOn() && !REDUCE ? old.getBoundingClientRect().height : 0;   // Т270 (в) т. 10 (V-061): височината преди
     if (old) { if (h) old.outerHTML = h; else old.parentNode.removeChild(old); }
     else if (h) P.hrana.insertAdjacentHTML("afterbegin", h);
     var nw = P.hrana.querySelector(":scope > .card.ldmp"); if (!nw) return;
     nw.__h = h;
+    if (mh0 && nw.animate) { var mh1 = nw.getBoundingClientRect().height; if (Math.abs(mh1 - mh0) >= 1) nw.animate([{ height: mh0 + "px", overflow: "hidden" }, { height: mh1 + "px", overflow: "hidden" }], { duration: MV_T.mid, easing: MV_EASE }); }   // беше: скок; сега — плъзгане (средно, кривата — като mvFlip)
     if (MN.on) mnSeen();   // Т257: предложението е показано — „видяно“ (т. 8 б)
     var t2 = nw.querySelector("#mpTxt"); if (t2) { t2.value = MP.txt; if (foc) { try { t2.focus({ preventScroll: true }); } catch (x) {} } }
   }
@@ -13977,15 +14012,15 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     layerDone(V.L, viaPop);   // Т181: × / влачене / Esc / тъмното → махни записа (точно веднъж)
     function rm() { if (V.el.parentNode) V.el.parentNode.removeChild(V.el); }
     if (drop && !REDUCE) {   // влачене надолу — картинката излиза надолу, фонът изчезва
-      V.el.style.transition = "background-color 0.18s ease-out"; V.el.style.backgroundColor = "rgba(0, 0, 0, 0)";
+      V.el.style.transition = mvTr(["background-color"], "background-color 0.18s ease-out"); V.el.style.backgroundColor = "rgba(0, 0, 0, 0)";   // Т270 (в) т. 14
       var ox = drop === "l" ? -window.innerWidth : drop === "r" ? window.innerWidth : 0, oy = ox ? 0 : window.innerHeight;   // Т181: и настрани
-      V.img.style.transition = "transform 0.18s ease-out"; V.img.style.transform = "translate(" + Math.round(ox) + "px," + Math.round(oy) + "px) scale(" + V.s + ")";
-      V.el.style.pointerEvents = "none"; setTimeout(rm, 190);
+      V.img.style.transition = mvTr(["transform"], "transform 0.18s ease-out"); V.img.style.transform = "translate(" + Math.round(ox) + "px," + Math.round(oy) + "px) scale(" + V.s + ")";
+      V.el.style.pointerEvents = "none"; setTimeout(rm, mvMs(180) + 10);
     } else rm();
     if (V.from && V.from.isConnected) try { V.from.focus({ preventScroll: true }); } catch (x) {}
   }
   function imvApply(V, anim) {
-    V.img.style.transition = anim && !REDUCE ? "transform 0.18s ease-out" : "none";
+    V.img.style.transition = anim && !REDUCE ? mvTr(["transform"], "transform 0.18s ease-out") : "none";   // Т270 (в) т. 14
     V.img.style.transform = "translate(" + V.tx + "px," + V.ty + "px) scale(" + V.s + ")";
   }
   function imvBg(V, a) { V.el.style.backgroundColor = "rgba(0, 0, 0, " + Math.round(a * 1000) / 1000 + ")"; }
@@ -15192,7 +15227,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   var REDUCE = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   document.documentElement.classList.toggle("rm", REDUCE);   // Т77: вълната без движение
   function accEase(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }   // ease-in-out cubic — една и съща за височината и за скрола
-  function accPair(n) { return !!n && n.tagName === "BUTTON" && (n.hasAttribute("data-bkx") || n.hasAttribute("data-rmi")); }   // Т247 Е2: редът-бутон и тялото до него (kitDishClick, wireBank, „Режим“) — през двигателя
+  function accPair(n) { return !!n && n.tagName === "BUTTON" && (n.hasAttribute("data-bkx") || n.hasAttribute("data-rmi") || n.hasAttribute("data-ktw") || n.hasAttribute("data-tk") || n.hasAttribute("data-hist")); }   // Т270 (в): + под-групите на „Филтри“, отметките и историята в чата   // Т247 Е2: редът-бутон и тялото до него (kitDishClick, wireBank, „Режим“) — през двигателя
   function isOpen(n) { return accPair(n) ? n.getAttribute("aria-expanded") === "true" : n.tagName === "DETAILS" ? n.open : n.classList.contains("open"); }
   function wantOpen(n) { return n.__target != null ? n.__target : isOpen(n); }   // накъде отива (и по време на движение)
   function logCard(n) { return !!n && !!n.classList && n.classList.contains("panel") && n.getAttribute("data-key") === "log"; }   // Т221 (5): „Днес“ — винаги отворена, не се сгъва
@@ -15200,6 +15235,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   // тялото на акордеона. <details> с повече от едно дете (или с текст направо в него) → обвива се веднъж в .dbody (Т25),
   // за да се движи ЦЯЛОТО съдържание, а не само първото дете
   function accBody(n) {
+    if (accPair(n) && n.hasAttribute("data-ktw")) { var gb = n.parentNode.nextElementSibling; return gb && gb.classList.contains("kgb") ? gb : null; }   // Т270 (в): под-групата — редовете под реда на групата
+    if (accPair(n) && (n.hasAttribute("data-tk") || n.hasAttribute("data-hist"))) { var cm = n.closest(".cmsg"); return cm ? cm.querySelector(n.hasAttribute("data-tk") ? ":scope > .ctki" : ":scope > .chist") : null; }   // Т270 (в) т. 9: в балона на чата
     if (accPair(n)) { var nx = n.nextElementSibling; return n.hasAttribute("data-rmi") ? (nx && nx.classList.contains("rgo") ? nx : null) : n.parentNode.querySelector(":scope > .bki"); }   // Т247 Е2
     if (n.tagName !== "DETAILS") return n.querySelector(":scope > .body");
     var w = n.querySelector(":scope > .dbody"); if (w) return w;
@@ -15584,14 +15621,14 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   window.__app.t254 = function () { return { on: RCK.on, key: rcKey() }; };   // Т254: ключът — общият списък „Рецепти“ (само своят акаунт на Chris)
   window.__app.t254shr = function (a) { shrSet(a); };   // Т254: „От абонатите“ — само тестът (в базата функцията я няма)
   window.__app.t250 = function () { return { on: KU.on, key: kuKey() }; };   // Т250: ключът на кухнята и лога по черновата
-  window.__app.t266 = function () { return { on: KIK.on, run: ACC_RUN ? ACC_RUN.items.map(function (it) { return (it.open ? "+" : "-") + (it.n.getAttribute("data-bkx") || it.n.getAttribute("data-rmi") || it.n.getAttribute("data-fo") || it.n.getAttribute("data-key") || "?"); }).join(",") : "" }; };   // Т270 (б): + храненията на „Режим“ (data-rmi) и папките на „Филтри“ (data-fo)   // Т266 / Т266б: ключът; движението в момента (едно, с всичките промени)   // Т266: ключът на акордеона „какво и колко“
+  window.__app.t266 = function () { return { on: KIK.on, run: ACC_RUN ? ACC_RUN.items.map(function (it) { return (it.open ? "+" : "-") + (it.n.getAttribute("data-bkx") || it.n.getAttribute("data-rmi") || it.n.getAttribute("data-fo") || it.n.getAttribute("data-ktw") || it.n.getAttribute("data-tk") || it.n.getAttribute("data-hist") || it.n.getAttribute("data-key") || "?"); }).join(",") : "" }; };   // Т270 (б): + храненията на „Режим“ (data-rmi) и папките на „Филтри“ (data-fo)   // Т266 / Т266б: ключът; движението в момента (едно, с всичките промени)   // Т266: ключът на акордеона „какво и колко“
   window.__app.t265 = function () { return { on: SQM.on, can: sqmCan(), p: SQM.p ? SQM.p.v : null, c: SQM.c ? SQM.c.q + "|" + SQM.c.ctx : null, n: SQM.n }; };   // Т265: „търсено, а липсва“
   window.__app.t257 = function () { var X = MN.x; return { on: MN.on, fitBad: MN.fitBad || null, fib: X ? X.L.map(function (o) { return [o.d, o.fib, !!o.fu]; }) : null, key: document.documentElement.classList.contains("t257k"), n: MN.n, sel: MN.sel, mside: MN.mside, eq: MN.eq, st: X ? X.st : null, fc: X ? X.fc : null, fcK: X ? X.fcK : null, lvl: X ? X.lvl : null, wl: X && X.W ? X.W.lv : null, bst: X ? !!X.bst : null, k7: K7.on, w9: X ? X.w9 || null : null, since: X ? X.since : null, startM: X ? X.startM : null, dir: X ? X.dir : null, stale: X ? X.stale : null, R: MN_R }; };   // Т257: ключът и посланието
   window.__app.t257pz = { st: function () { return { days: Object.keys(PZ.days).sort(), list: PZ.list.slice(), run: pzRun(), ui: Object.assign({}, PZ_UI) }; }, reload: function () { dtLoad(); } };   // Т257 т. 7: паузата
   window.__app.t257old = function () { MN.off = true; mnKey(); MN.x = null; delete INFO.mz_day; delete INFO.mz_num; delete INFO.pz_info; var c = P.hrana && P.hrana.querySelector(":scope > .card.ldday"); if (c) c.__h = null; if (P.hrana) lgDaySync(); };   // Т257: само старите тестове на своя акаунт — картата по модела отпреди (Т242)
   window.__app.t250plus = { st: function () { return { mk: Object.assign({}, FIT.mk || {}), fav: Object.keys(FIT.fav || {}), src: Object.assign({}, KIT.srcOf || {}) }; },   // Т250ж+: роботът — знаците и „откъде е“ в паметта
     reload: function () { FIT.mk = {}; FIT.fav = {}; KIT.srcOf = {}; return Promise.all([fitLoad(), kitVerLoad()]); } };   // … и „презареждането“: паметта — празна, четенето — както при зареждане
-  window.__app.t247mv = function () { return { t: MV_T, ease: MV_EASE, acc: ACC_MS }; };   window.__app.accStop = accStop;   // Т247 Е2: таблицата на скоростите (за проверката CSS = JS); краят на движението (тестовете във виртуално време)
+  window.__app.t247mv = function () { return { t: MV_T, ease: MV_EASE, acc: ACC_MS }; };   window.__app.t270c = function () { return { tr: mvTr(["translate", "opacity"], "old"), ms: mvMs(180), vp: { ms: mvOn() ? ACC_MS : 320, ease: mvOn() ? "accEase" : "easeOutCubic" } }; }; /* Т270 (в): т. 13–15 */   window.__app.accStop = accStop;   // Т247 Е2: таблицата на скоростите (за проверката CSS = JS); краят на движението (тестовете във виртуално време)
   window.__app.t236 = function () { return { on: ldNew(), x: LDN.x, bk: LD.bk }; };
   window.__app.t245 = function () { tagTone(); var t = document.getElementById("tagBtn"); return { tlk: !!t && t.classList.contains("tlk"), nfl: !!t && t.classList.contains("nflash") }; };   // Т245: цветът на надписа наново (тестът сменя темата направо)
   window.__app.t242e4 = function () { return { dt: DT.on, labels: DT.labels.slice(), cy: CY.on, cyd: Object.keys(CY.days).sort(), cyw: cyWho(), trw: trWho(), cyr: cyRun(), late: DT.late, cc: CC ? { k: CC.k, sel: CC.sel, lo: CC.lo, hi: CC.hi, n: CC.n, d0: CC.d0 } : null }; };   // Т242 етап 4; Т244: + цикълът, бележката, календарът
