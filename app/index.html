@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.122.25">
+<meta name="version" content="v1.122.26">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -2603,6 +2603,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .qd-food > summary > .d-dts { grid-column: 3 / 5; grid-row: 1; }
   .d-dts > .d-dt { flex: none; }
   .d-dt.d-ab { min-width: 20px; text-align: center; }
+  .d-dt.d-rs { display: inline-flex; align-items: center; justify-content: center; padding: 0 5px; }   /* 19:06: цикълът и причината в историята — иконка в същото хапче като буквите */
+  .d-dt.d-rs .ic { width: 14px; height: 14px; margin: 1px 0; }
   @media (max-width: 359px) { .qd-food > summary > .d-dts { grid-column: 1 / 4; grid-row: 2; } }
   /* Т205 2) (Chris 14:46): „Защо 21 дни?“ / „Какво следва?“ — на реда на „ЛОГ“, вдясно; под „Днес“ — само смяната и тренировката (без тях — редът се скрива) */
   .sec[data-key="logsec"] > h2.lgh { display: flex; align-items: center; }
@@ -15232,9 +15234,10 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       var e = rsEnd(o); if (e > t) e = t; e = dayPlus(e, 1); if (e > lo) lo = e; });
     return lo > t ? t : lo;
   }
-  function rsDayHtml(d) {   // историята: думата на причината до датата (като буквите на смяната)
+  function rsDayHtml(d) {   // историята: до буквите на смяната и „Т“ — капката на цикъла и иконката на причината (Chris 12.12 19:06 „в един ред с икони“)
     if (!RS_ON) return "";
-    return RS_ORD.filter(function (k) { return rsOn(k, d); }).map(function (k) { return '<span class="d-dt d-ab d-rs" title="Причина: ' + RS_N[k] + '" aria-label="Причина: ' + RS_N[k] + '">' + RS_N[k] + "</span>"; }).join("");
+    var cy = CY.on && CY.days[d] ? '<span class="d-dt d-ab d-rs" title="Цикъл" aria-label="Цикъл">' + ic("cycle") + "</span>" : "";
+    return cy + RS_ORD.filter(function (k) { return rsOn(k, d); }).map(function (k) { return '<span class="d-dt d-ab d-rs" title="Причина: ' + RS_N[k] + '" aria-label="Причина: ' + RS_N[k] + '">' + ic(RS_IC[k]) + "</span>"; }).join("");
   }
   function rsBtnHtml() {
     var on = rsToday().length > 0;
