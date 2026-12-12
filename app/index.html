@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.122.21">
+<meta name="version" content="v1.122.22">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -2611,12 +2611,6 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .card.panel.ldday.ldbk > .ch { grid-area: 1 / 1; }
   .card.panel.ldday.ldbk > .ldsum { grid-area: 2 / 1; align-content: start; }
   .card.panel.ldday.ldbk > :not(.ldb) { visibility: hidden; }
-  @keyframes ldflip { from { transform: perspective(900px) rotateY(-90deg); } to { transform: none; } }
-  @keyframes ldflop { from { transform: perspective(900px) rotateY(90deg); } to { transform: none; } }
-  .card.panel.ldday.ldanim { animation: ldflip 0.24s ease-out; }
-  .card.panel.ldday.ldanim:not(.ldbk) { animation-name: ldflop; }
-  @media (prefers-reduced-motion: reduce) { .card.panel.ldday.ldanim { animation: none; } }
-  html.rm .card.panel.ldday.ldanim { animation: none; }   /* „без движение“ в аппа (REDUCE — и тестовете) */
   /* числата на гърба — в колона: десетица под десетица, запетая под запетая (целите — с невидимо „,0“, както в „Мерки“ — .mblk b.v0); мерната единица — в слот,
      широк колкото „ккал“ (кг — вляво в него), за да свършват числата на едно място */
   .ldsum.ldb .ldv.i0::after { content: ",0"; visibility: hidden; }
@@ -2818,9 +2812,6 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   :where(html.t257k) .mz-mac .ln-tb { margin-top: 2px; } :where(html.t257k) .mz-mac .ln-tb th, :where(html.t257k) .mz-mac .ln-tb td { padding: 2px 0; }
   :where(html.t257k) .mz-mac .ln-tb tbody th, :where(html.t257k) .mz-mac .ln-tb tbody td { font-size: var(--vu-f125, 12.5px); }
   :where(html.t257k) .mz-mac tr.mz-tbd td { color: var(--muted); }
-  @media (prefers-reduced-motion: no-preference) { :where(html.t257k) .mz-msg.mz-turn { animation: mzturn 0.24s ease-out; } }
-  @keyframes mzturn { from { transform: perspective(700px) rotateY(-90deg); } to { transform: none; } }
-  html.rm .mz-msg.mz-turn { animation: none; }
   /* „Числата“ — всяка секция в рамка с бледия тон на темата (v19.2) */
   :where(html.t257k) .mz-b > .ln-blk.mz-blk { box-sizing: border-box; min-width: 0; margin: 0; padding: 9px 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--soft); }
   :where(html.t257k) .mz-b > .ln-blk + .ln-blk { border-top: 1px solid var(--border); }
@@ -7693,7 +7684,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (KU.on && edSec() && edLists()) return;   // Т250д (2, само при ключа): … и списъкът в редактора на кухнята
     var sp = document.getElementById("popSpacer"); if (!sp || !sp.parentNode) return;
     var y = window.scrollY, m = document.getElementById("main"), cs = getComputedStyle(document.body);
-    var natH = m.getBoundingClientRect().bottom + y + (parseFloat(cs.paddingBottom) || 0), max = Math.max(0, Math.max(natH, layEnd()) - window.innerHeight);   // без маркера; Т227: още отворен слой — до мястото му (#layRoom)
+    var natH = m.getBoundingClientRect().bottom + y + (parseFloat(cs.paddingBottom) || 0), rsv = ACC_RUN ? ACC_RUN.res || 0 : spacerH(), max = Math.max(0, Math.max(natH + rsv, layEnd()) - window.innerHeight);   // Т270 (д), V-065: + резервът на отворената карта — страницата не слиза под него   // без маркера; Т227: още отворен слой — до мястото му (#layRoom)
     if (y <= max + 0.5) { sp.parentNode.removeChild(sp); return; }   // скролът е в самата страница → махането не мести нищо
     spacerSet(y + window.innerHeight - natH + 1);   // ПРЕДИ махането: резервът държи страницата дълга (браузърът не дърпа скрола)
     sp.parentNode.removeChild(sp);
@@ -7742,7 +7733,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var end = need > Math.max(nat, ih) + 0.5 ? Math.ceil(need) + 1 : 0, cur = R && R.parentNode ? R.__end || 0 : 0;   // + 1 — закръглянето на превъртането (kbGo): без втори маркер
     if (end === cur || (end < cur && !exact)) return;
     if (end < cur) {   // по-малко място: превъртяна ли е страницата в махнатото — държи се (резервът на accRun) и слиза плавно
-      var sp = document.getElementById("popSpacer"), E = Math.max(nat, end, sp ? sp.getBoundingClientRect().bottom + window.scrollY : 0), max = Math.max(0, E - ih), y = window.scrollY, y1 = barY();
+      var sp = document.getElementById("popSpacer"), rsv = ACC_RUN ? ACC_RUN.res || 0 : spacerH(), E = Math.max(nat + rsv, end, sp ? sp.getBoundingClientRect().bottom + window.scrollY : 0), max = Math.max(0, E - ih), y = window.scrollY, y1 = barY();   // Т270 (д), V-065: + резервът
       if (Math.max(y, y1) > max + 0.5) { spacerSet(Math.max(spacerH(), y + ih - nat + 1)); laySet(R, end); accRun([], { y: Math.min(y1, max) }, false); return; }
     }
     laySet(R, end);
@@ -8652,7 +8643,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     } else if (!KIT.ed && KIT.edL) { var L = KIT.edL; KIT.edL = null; layerDone(L);
       if (KU.on && LG.tret) { LG.tret = false; setTimeout(function () { switchTab("hrana"); lgTrayDraw(); var t = document.getElementById("lgTray"); if (t) try { t.scrollIntoView({ block: "center" }); } catch (x) {} }, 0); }   // Т250 (черновата 05.12): обратно в лога, при храненето
     }
-    if (KIT.dgo && !KIT.ed) setTimeout(kitDgo, 0);   // Т270 (б) т. 6: след „Запиши“ / „Виж в кухнята ›“ — ястието през двигателя, след рисуването (и затварянето на редактора)
+    if (KIT.dgo && !KIT.ed) setTimeout(kitDgo, 0);   // Т270 (б) т. 6: след „Запиши“ — ястието през двигателя, след рисуването (и затварянето на редактора)
   }
   function kitTog(a, v) { var i = a.indexOf(v); if (i > -1) a.splice(i, 1); else a.push(v); }
   // ── Т102ж: редът (Филтри · N, ★ Любими, избраните с ×) и балонът „Филтри“. Т198: дървото (kitCatRow, kitTreeHtml, kitTreeClick).
@@ -11641,7 +11632,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   }
   function kitDishFoods(d) { return (d.items || []).map(function (it) { var f = KIT.byId[it.id], w = it.st || kitState(f); return kitFN(it.id) + " " + kitG(it.g) + " г" + (w ? " " + w : ""); }).join(" + "); }
   function kitSavedOpen(k, id) { ["d", "r", "reg", "fit", "bg"].forEach(function (x) { KIT.dopen[x] = x === k; }); if (id) KIT.dgo = id; }   // Т270 (б) т. 6: ястието — не наготово отворено, а през двигателя след рисуването (kitGoDish)
-  // ── Т270 (б) т. 6 (A-012 v2 · V-063 · V-060): след „Запиши“ и „Виж в кухнята ›“ — ЕДНО движение (accRun): ястието се отваря, отвореното преди него в
+  // ── Т270 (б) т. 6 (A-012 v2 · V-063 · V-060): след „Запиши“ — ЕДНО движение (accRun): ястието се отваря, отвореното преди него в
   //   кухнята се затваря, заглавието му — горе (беше: отворено наготово, без движение, старото — отворено, заглавието — в средата). Без движение — наведнъж (hidden).
   function kitGoDish(id) {
     var r = P.kuhnya && P.kuhnya.querySelector('.bk.kd[data-did="' + String(id).replace(/["\\]/g, "") + '"]'), b = r && r.querySelector("[data-bkx]"); if (!b) return;
@@ -11734,9 +11725,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       var on = b.getAttribute("aria-expanded") !== "true", bi = b.parentNode.querySelector(".bki");
       var kb = KIK.on ? b.closest("#kBody") : null, oth = on && kb ? Array.prototype.filter.call(kb.querySelectorAll('[data-bkx][aria-expanded="true"]'), function (x) { return x !== b; }) : [];   // Т266б (Chris 19:46; A-012 — по един отворен на ниво; само при ключа): в „Моите“ — едно отворено ястие / рецепта; отвориш ли второ — предното се затваря
       KIT.dio[v] = on; oth.forEach(function (x) { KIT.dio[x.getAttribute("data-bkx")] = false; });
-      if (mvOn()) { accRun([{ n: b, open: on }].concat(oth.map(function (x) { return { n: x, open: false }; })), on ? { open: b } : { close: b }, false); return true; }   // Т247 Е2 (V-063 v2): през двигателя — едно движение (Т266б — и затварянето на предното), бавното (V-060); заглавието горе, при затваряне стои
-      b.setAttribute("aria-expanded", String(on)); if (bi) bi.hidden = !on;
-      oth.forEach(function (x) { x.setAttribute("aria-expanded", "false"); var y = x.parentNode.querySelector(".bki"); if (y) y.hidden = true; });   // Т266б: без движение — същото с hidden
+      accRun([{ n: b, open: on }].concat(oth.map(function (x) { return { n: x, open: false }; })), on ? { open: b } : { close: b }, !mvOn()); return true;   // Т247 Е2 (V-063 v2): през двигателя — едно движение (Т266б — и затварянето на предното), бавното (V-060); заглавието горе, при затваряне стои
       return true;
     }
     if ((v = b.getAttribute("data-vpo"))) { kitVpOpen(v); return true; }   // т. 18: „Цялата рецепта ›“
@@ -11744,9 +11733,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       var ro = b.getAttribute("aria-expanded") !== "true", rg = b.nextElementSibling;
       var kr = ro ? b.closest(".card.panel.kreg") || b.closest("#kBody") : null, ro2 = kr ? Array.prototype.filter.call(kr.querySelectorAll('[data-rmi][aria-expanded="true"]'), function (x) { return x !== b; }) : [];   // Т270 (б) т. 5 (A-012 v2): храненията — по едно в „Режим“
       REGO[v] = ro; ro2.forEach(function (x) { REGO[x.getAttribute("data-rmi")] = false; });
-      if (mvOn() && rg && rg.classList.contains("rgo")) { accRun([{ n: b, open: ro }].concat(ro2.map(function (x) { return { n: x, open: false }; })), ro ? { open: b } : { close: b }, false); return true; }   // Т247 Е2: през двигателя; Т270 (б): и затварянето на предното — в същото движение
-      b.setAttribute("aria-expanded", String(ro)); if (rg && rg.classList.contains("rgo")) rg.hidden = !ro;
-      ro2.forEach(function (x) { x.setAttribute("aria-expanded", "false"); var y = x.nextElementSibling; if (y && y.classList.contains("rgo")) y.hidden = true; });   // Т270 (б): без движение — същото с hidden
+      accRun([{ n: b, open: ro }].concat(ro2.map(function (x) { return { n: x, open: false }; })), ro ? { open: b } : { close: b }, !mvOn()); return true;   // Т247 Е2: през двигателя; Т270 (б): и затварянето на предното — в същото движение
       return true;
     }
     if (b.hasAttribute("data-vpreg")) { regPgOpen(null); return true; }   // Т234 (Chris 28.11 07:43–08:41) (т. 4): „Виж целия режим ›“
@@ -11857,9 +11844,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       var id = b.getAttribute("data-bkx"), on = b.getAttribute("aria-expanded") !== "true", ul = b.parentNode.querySelector(".bki");
       var bc = on ? b.closest('.card[data-key="dishbank"]') : null, bo = bc ? Array.prototype.filter.call(bc.querySelectorAll('[data-bkx][aria-expanded="true"]'), function (x) { return x !== b; }) : [];   // Т270 (б) т. 7 (A-012 v2): ястията — по едно в банката
       KIT.bkx[id] = on; bo.forEach(function (x) { KIT.bkx[x.getAttribute("data-bkx")] = false; });
-      if (mvOn() && ul) { accRun([{ n: b, open: on }].concat(bo.map(function (x) { return { n: x, open: false }; })), on ? { open: b } : { close: b }, false); return; }   // Т247 Е2: през двигателя; Т270 (б): и предното — в същото движение
-      b.setAttribute("aria-expanded", String(on)); if (ul) ul.hidden = !on;
-      bo.forEach(function (x) { x.setAttribute("aria-expanded", "false"); var y = x.parentNode.querySelector(".bki"); if (y) y.hidden = true; });   // Т270 (б): без движение — същото с hidden
+      accRun([{ n: b, open: on }].concat(bo.map(function (x) { return { n: x, open: false }; })), on ? { open: b } : { close: b }, !mvOn()); return;   // Т247 Е2: през двигателя; Т270 (б): и предното — в същото движение
     });
   })();
 
@@ -13095,7 +13080,6 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (MN.on && P.hrana && P.hrana.querySelector(":scope > .card.ldday.mz")) return mnFlip();   // Т257в: новите карти — А, 0,55 с
     var c0 = P.hrana && P.hrana.querySelector(":scope > .card.ldday");
     if (c0 && ACC_RUN && ACC_RUN.items.some(function (it) { return c0.contains(it.n); })) accStop();   // Т236б, решение А: лицето още се отваря / затваря — краят веднага
-    if (c0) c0.classList.remove("ldanim");
     var y0 = c0 ? c0.getBoundingClientRect().top : null;   // Т236б, решение А: къде е картата на екрана преди обръщането
     var mvh0 = c0 && mvOn() && !REDUCE ? c0.getBoundingClientRect().height : 0, mvg = mvh0 ? c0.cloneNode(true) : null;   // Т247 Е2: старото лице (за преливането) и височината му
     LD.bk = !LD.bk; LD.err = false;
@@ -13103,8 +13087,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     lgDaySync();
     var c = P.hrana && P.hrana.querySelector(":scope > .card.ldday");
     if (c && y0 != null) { var dy = c.getBoundingClientRect().top - y0; if (Math.abs(dy) >= 0.5) window.scrollBy(0, dy); }   // Т236б, решение А: картата — на същото място (браузърът не я изнася нагоре)
-    if (c && mvh0 && c.animate) mvXfade(c, mvg, mvh0);   // Т247 Е2 (V-060 v2): „Денят“ прелива, височината се плъзга — без завъртането и без скок
-    else if (c && !REDUCE) { c.classList.add("ldanim"); c.addEventListener("animationend", function () { c.classList.remove("ldanim"); }, { once: true }); }   // „без движение“ (REDUCE) — без завъртането
+    if (c && mvh0 && c.animate) mvXfade(c, mvg, mvh0);   // Т247 Е2 (V-060 v2): „Денят“ прелива, височината се плъзга — без завъртането и без скок; Т270 (д): старото завъртане — махнато
   }
   function ldApprove() {   // (3) „Одобри“ — САМО треньорът (?c=): coach_approve_food_target(p_client_id) → лицето; целта — наново от базата (ftLoad: историята с новия ред)
     if (!COACH || LD.busy || !ldProp()) return;
@@ -13483,7 +13466,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       if (fitSrc(d)) o.mark = fitMkHtml();   // Т234 т. 9 (DEC-0141; Chris 28.11 09:47): без тенджерата   // Т233 (Chris 27.11 22:3x)   // Т229: знакът на Fit — и до името в балона
     } else if (D.k === "d") {   // ястието — само дроб (т. 18)
       o.frac = true; o.what = "ястие"; o.base = { kc: d.m.kc, p: d.m.p, c: d.m.c, f: d.m.f }; o.desc = kitDishFoods(d) || "";
-      o.link = { t: "Виж в кухнята ›", go: function () { lgKitGo(d); } };
+      o.link = { t: "Виж цялото ястие ›", go: function () { kitVpOpen(d.id); } };   // Т270 (д): като новия лог (Т250б) — старата препратка към кухнята — махната
     } else {   // храненето от режима — само дроб (т. 18); числата — от картата (Т56)
       o.frac = true; o.what = "хранене"; o.base = d.num ? { kc: d.num.k, p: d.num.p, c: d.num.c, f: d.num.f } : null; o.desc = d.foods || "";
       o.link = { t: "Виж целия режим ›", go: function () { regPgOpen(d.gk || null); } };   // Т234 (Chris 28.11 07:43–08:41) (т. 3): страницата „Режимът“ (беше кухнята, Т223); старият — неговият режим
@@ -13516,13 +13499,6 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     }
     fpkOpen(D.bar.closest(".lgbars"), { id: it.id, n: it.nm }, o);
   }
-  function lgKitGo(d) {   // „Виж в кухнята ›“ → „Моите ястия“ / „Моите рецепти“, панелът и ястието — отворени
-    lgClose();
-    if (P.kuhnya) P.kuhnya.innerHTML = "";   // наново — kitDopenRead не чете старите панели
-    kitSavedOpen(d.k === "recipe" ? "r" : "d", d.id); KIT.seg = "dishes";
-    switchTab("kuhnya");
-    setTimeout(kitDgo, 80);   // Т270 (б) т. 6: през двигателя — заглавието горе (беше scrollIntoView — в средата, без движение)
-  }
   function lgRegGo(el, gk) {   // Т223 (Chris 26.11 09:22 „… едно място“): „Виж целия режим ›“ → кухнята, „Моите ястия“, картата „Режим“ — отворена, на картата на храненето
     //   (старият режим — на него, в „Архив“), осветено (go — както всяка препратка; „Виж в кухнята ›“ — до ястието). Беше Т200 — страницата-слой (lgRegPage)
     lgClose(); var c = !gk && el && el.closest(".card[data-key]");
@@ -13540,7 +13516,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     return el === m ? "kd_reg" : el.getAttribute("data-key");
   }
   function kitRegGo(k, keep, instant) {
-    if (P.kuhnya) P.kuhnya.innerHTML = "";   // наново — „Моите ястия“ (както lgKitGo)
+    if (P.kuhnya) P.kuhnya.innerHTML = "";   // наново — „Моите ястия“ (както преди)
     KIT.seg = "dishes";
     go("kuhnya:" + k, keep, instant);
   }
@@ -15288,6 +15264,19 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   var ACC_RUN = null;   // текущото движение: { items: [{n, b, open, from, to}], y0, y1, t0, raf }
   // временният разделител под съдържанието (Т25): докато трае движението, целевият скрол винаги е достижим
   var ACC_SP = null;
+  // Т270 (д): резервът отдолу се свива, щом ЧОВЕКЪТ превърти (пръст, колело, клавиш) — до толкова, колкото държи сегашното място (без скок); никога не расте оттук
+  var RES_UT = 0;
+  function resNeed(y, cH) { var ih = window.innerHeight; return y + ih <= Math.max(ih, cH) + 0.5 ? 0 : Math.ceil(y + ih - cH); }   // резервът за скрол y: страницата е поне висока колкото екрана (min-height) — до там не трябва
+  function resHand() {
+    if (ACC_RUN || !ACC_SP || !ACC_SP.offsetHeight || Date.now() - RES_UT > 600) return;
+    var need = resNeed(window.scrollY, contentH());
+    if (need < ACC_SP.offsetHeight) spacerSet(need);
+  }
+  var RES_T = 0;
+  function resSoon() { RES_UT = Date.now(); clearTimeout(RES_T); RES_T = setTimeout(resHand, 80); }   // и след замаха (скролът идва след събитието)
+  ["touchmove", "wheel"].forEach(function (n) { window.addEventListener(n, resSoon, { capture: true, passive: true }); });
+  window.addEventListener("keydown", function (e) { if (/^(PageUp|PageDown|ArrowUp|ArrowDown|Home|End| )$/.test(e.key || "")) resSoon(); }, { capture: true, passive: true });
+  window.addEventListener("scroll", resHand, { passive: true });
   function spacerH() { return ACC_SP ? ACC_SP.offsetHeight : 0; }
   function spacerSet(h) {
     if (!ACC_SP) { if (!h) return; ACC_SP = document.createElement("div"); ACC_SP.id = "accSpacer"; ACC_SP.setAttribute("aria-hidden", "true"); document.getElementById("main").insertAdjacentElement("afterend", ACC_SP); }
@@ -15304,7 +15293,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   // changes: [{n, open}] · sc: null (без скрол) | {open: n} (заглавието на n горе) | {close: n} (ако заглавието е над екрана → горе) | {y: число}
   //   | {el} (el горе) | {el, head, end} (Т69: head горе, ако el … end се събират над лентата; иначе el горе)
   function accRun(changes, sc, instant) {
-    var prev = ACC_RUN;
+    var prev = ACC_RUN, rs0 = prev ? prev.res || 0 : spacerH();   // Т270 (д): резервът преди движението
     if (prev) {   // ново натискане по време на движение: всичко, което още се движи, продължава от текущото си състояние в новия цикъл
       cancelAnimationFrame(prev.raf); ACC_RUN = null;
       prev.items.forEach(function (it) { if (!changes.some(function (c) { return c.n === it.n; })) changes.push({ n: it.n, open: it.open }); });
@@ -15330,14 +15319,17 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       }
     }
     else if (sc && (sc.open || closeAbove)) { var hd = accHead(sc.open || sc.close); if (hd) y1 = hd.getBoundingClientRect().top + window.scrollY - topOffset(); }
+    // Т270 (д) (V-063: „при затваряне заглавието стои там, а отвореното се сгъва към него“; Chris / CDB-GYM 12.12): затваряне ({close}) — заглавието стои
+    //   (резервът расте с колкото се сгъва и остава), докато човекът сам не превърти (resHand — само се свива, колкото да държи мястото) или не смени раздела.
     // Т270 (г) т. 11 (V-063 v2, A-012 v2; DEC-0290 — Chris 12.12 12:02: „последната карта — резерв отдолу, заглавието винаги горе“): отваряне ({open}) и
     //   препратка ({el}) — заглавието горе ВИНАГИ: колкото и малко да е под него, страницата се удължава с резерв отдолу (#accSpacer) — точно колкото трябва,
     //   и той ОСТАВА след движението (беше: само докато трае, после — границата на съдържанието: последната карта спираше по-ниско). Затваряне ({close}),
     //   {y} — в границите на съдържанието: резервът се маха в същото движение (скролът слиза плавно, без скок). Без скрол (null) — мястото стои (резервът —
     //   колкото то иска). Смяната на раздела — резервът вън (doSwitch).
     y1 = Math.max(0, Math.round(y1));
-    if (sc && !sc.open && !sc.el) y1 = Math.min(y1, max);   // извън възможния скрол → границата още от началото
-    var res = Math.max(0, y1 - max);   // резервът след движението
+    var cH = contentH();   // самото съдържание (крайната подредба), без резерва; по-късо от екрана — min-height държи страницата, резервът се мери от него
+    if (sc && sc.y != null) y1 = Math.min(y1, Math.max(max, Math.floor(cH + rs0 - window.innerHeight)));   // {y} — в границите на съдържанието и резерва, който вече е там
+    var res = resNeed(y1, cH);   // резервът след движението: колкото трябва за y1 (затваряне — заглавието стои: резервът расте с колкото се сгъва; Т270 (д), V-063)
     if (instant || REDUCE) {   // наведнъж: крайната подредба вече е приложена; скролът — в същия кадър
       items.forEach(function (it) { it.n.__target = null; });
       spacerSet(res); window.scrollTo(0, y1);   // Т270 (г): резервът — колкото трябва (0 — няма)
@@ -15500,14 +15492,13 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     });
     layer.style.clipPath = d ? 'path("' + d + '")' : "";
   }
-  function navDur(steps) { return Math.min(340, 220 + 30 * Math.max(0, steps - 1)); }
   function navSlide(tab) {
     var el = document.getElementById("navSlide"), nav = document.getElementById("tabs"), b = nav && nav.querySelector('button[data-tab="' + tab + '"]');
     var i = nav ? Array.prototype.indexOf.call(nav.querySelectorAll("button[data-tab]"), b) : -1;   // Т94: по бутоните в лентата (кухнята — само понякога)
     if (!el || !b || i < 0 || !b.offsetWidth) return;
     var nr = nav.getBoundingClientRect(), br = b.getBoundingClientRect(), x = br.left - nr.left, w = br.width;
     if (!navSlidePlaced) el.style.transition = "none";
-    else { var ms = (mvOn() ? MV_T.mid : navDur(navCur < 0 ? 1 : Math.abs(i - navCur))) + "ms"; el.style.transitionDuration = ms + ", " + ms; }   // Т247 Е2 (V-060 v2): под ключа — средно, всяко разстояние
+    else { var ms = MV_T.mid + "ms"; el.style.transitionDuration = ms + ", " + ms; }   // Т270 (д): средно — винаги (старото време по броя стъпки — махнато)   // Т247 Е2 (V-060 v2): под ключа — средно, всяко разстояние
     el.style.transform = "translateX(" + x + "px)"; el.style.width = w + "px";
     if (!navSlidePlaced) { void el.offsetWidth; el.style.transition = ""; el.style.transitionDuration = ""; navSlidePlaced = true; navClip(); }
     navCur = i;
@@ -15654,7 +15645,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   window.__app.t254 = function () { return { on: RCK.on, key: rcKey() }; };   // Т254: ключът — общият списък „Рецепти“ (само своят акаунт на Chris)
   window.__app.t254shr = function (a) { shrSet(a); };   // Т254: „От абонатите“ — само тестът (в базата функцията я няма)
   window.__app.t250 = function () { return { on: KU.on, key: kuKey() }; };   // Т250: ключът на кухнята и лога по черновата
-  window.__app.t266 = function () { return { on: KIK.on, run: ACC_RUN ? ACC_RUN.items.map(function (it) { return (it.open ? "+" : "-") + (it.n.getAttribute("data-bkx") || it.n.getAttribute("data-rmi") || it.n.getAttribute("data-fo") || it.n.getAttribute("data-ktw") || it.n.getAttribute("data-tk") || it.n.getAttribute("data-hist") || it.n.getAttribute("data-key") || "?"); }).join(",") : "" }; };   // Т270 (б): + храненията на „Режим“ (data-rmi) и папките на „Филтри“ (data-fo)   // Т266 / Т266б: ключът; движението в момента (едно, с всичките промени)   // Т266: ключът на акордеона „какво и колко“
+  window.__app.t266 = function () { return { on: KIK.on, y: ACC_RUN ? [ACC_RUN.y0, ACC_RUN.y1, ACC_RUN.res] : null, run: ACC_RUN ? ACC_RUN.items.map(function (it) { return (it.open ? "+" : "-") + (it.n.getAttribute("data-bkx") || it.n.getAttribute("data-rmi") || it.n.getAttribute("data-fo") || it.n.getAttribute("data-ktw") || it.n.getAttribute("data-tk") || it.n.getAttribute("data-hist") || it.n.getAttribute("data-key") || "?"); }).join(",") : "" }; };   // Т270 (б): + храненията на „Режим“ (data-rmi) и папките на „Филтри“ (data-fo)   // Т266 / Т266б: ключът; движението в момента (едно, с всичките промени)   // Т266: ключът на акордеона „какво и колко“
   window.__app.t265 = function () { return { on: SQM.on, can: sqmCan(), p: SQM.p ? SQM.p.v : null, c: SQM.c ? SQM.c.q + "|" + SQM.c.ctx : null, n: SQM.n }; };   // Т265: „търсено, а липсва“
   window.__app.t257 = function () { var X = MN.x; return { on: MN.on, fitBad: MN.fitBad || null, fib: X ? X.L.map(function (o) { return [o.d, o.fib, !!o.fu]; }) : null, key: document.documentElement.classList.contains("t257k"), n: MN.n, sel: MN.sel, mside: MN.mside, eq: MN.eq, st: X ? X.st : null, fc: X ? X.fc : null, fcK: X ? X.fcK : null, lvl: X ? X.lvl : null, wl: X && X.W ? X.W.lv : null, bst: X ? !!X.bst : null, k7: K7.on, w9: X ? X.w9 || null : null, since: X ? X.since : null, startM: X ? X.startM : null, dir: X ? X.dir : null, stale: X ? X.stale : null, R: MN_R }; };   // Т257: ключът и посланието
   window.__app.t257pz = { st: function () { return { days: Object.keys(PZ.days).sort(), list: PZ.list.slice(), run: pzRun(), ui: Object.assign({}, PZ_UI) }; }, reload: function () { dtLoad(); } };   // Т257 т. 7: паузата
