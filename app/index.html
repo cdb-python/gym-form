@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.122.23">
+<meta name="version" content="v1.122.24">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -13765,7 +13765,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (k === "pz") { var pon = !!PZ.days[t], pr = pon ? pzRun() : null, n = pr ? (pr.na ? 1 : 0) + (pr.meds ? 1 : 0) : 0;
       return { on: pon, i: "pause", l: n ? String(n) : "", f: pr ? "Пауза от " + lmDm(pr.s) + (pr.na ? " · без апетит" : "") + (pr.meds ? " · на лекарства" : "") : "Пауза" }; }
     if (k === "rs") { var rl = rsToday();   // черновата 12.12: „Причина“ — иконата „?“ + кратко („Болест от 10.12“, „Парти“); Chris 15:53 — една причина, без „+N“ (активният период, иначе днешният дневен знак)
-      return { on: rl.length > 0, i: rl.length ? RS_IC[rl[0]] : "question", l: "", f: rl.length ? "Причина: " + rsLbl(rl[0]) : "Причина" }; }   // 17:50 (Chris): само иконка — без причина „?“, с причина — нейната иконка (светеща), без надпис; подробностите — в балона
+      return { on: rl.length > 0, i: rl.length ? RS_IC[rl[0]] : "question", l: rl.length ? rsLbl(rl[0]) : "", f: rl.length ? "Причина: " + rsLbl(rl[0]) : "Причина" }; }   // 18:40 (Chris): без причина — „?“; с причина — нейната иконка + кратко („Парти“, „Болест от 10.12“); при тесен ред — само иконката (lmFit)
     var tr = TRD[t] || null; return { on: !!tr, i: "training", l: tr || "", f: trTxt(tr) };
   }
   var RS_IC = { party: "rs_party", vac: "rs_vac", ill: "rs_ill", noap: "rs_noap", pz: "pause" };   // 17:44 (Chris): „направи с отделни икони за свито“
@@ -13779,7 +13779,10 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function lmFit() {   // тесен телефон: не се ли събира редът — първо цикълът и паузата (натиснати) — само иконка; смяната и часът — винаги с кратката форма
     Array.prototype.forEach.call(document.querySelectorAll(".lmrow"), function (row) {
       Array.prototype.forEach.call(row.querySelectorAll(".lmc.nl"), function (e) { if (e.querySelector("b")) e.classList.remove("nl"); });
-      if (row.getClientRects().length && lmOver(row)) Array.prototype.forEach.call(row.querySelectorAll("#cyBtn.on, #pzBtn.on, #rsBtn.on"), function (e) { if (e.querySelector("b")) e.classList.add("nl"); });
+      if (!row.getClientRects().length) return;
+      [["#rsBtn.on"], ["#cyBtn.on", "#pzBtn.on"]].forEach(function (q) {   // 18:40 (Chris): по място — първо причината става само иконка; цикълът и паузата — едва ако пак не се събира
+        if (lmOver(row)) Array.prototype.forEach.call(row.querySelectorAll(q.join(", ")), function (e) { if (e.querySelector("b")) e.classList.add("nl"); });
+      });
     });
   }
   function lmOver(row) {   // редът е подравнен вдясно — преливането отива наляво (scrollWidth не го вижда): сборът от ширините + 6 px между тях > ширината на реда
