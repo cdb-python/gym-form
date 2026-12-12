@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.122.26">
+<meta name="version" content="v1.123.0">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -15155,12 +15155,16 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (!RS) RS = { days: { party: {}, noap: {} }, list: [], ask: {} };
     return RS;
   }
+  // Т273д (Chris 12.12 19:08–19:16): огледалото — ?c= (coach_get_reasons(p_client_id), като coach_get_day_types) и „като клиента“ (get_reasons по токена, като
+  //   get_day_types) — причините както при човека, САМО ЗА ЧЕТЕНЕ: чипът (бледо, .ro), балонът с редовете (без запис — .rsro, всичко изключено), историята.
+  //   f — жена (по формата; старите без форма — по името, 0051) → сутрешният въпрос „още ли си болна?“; иначе — „болен“.
+  var RS_F = false;
   function rsLoad() {   // при отварянето (и наново след грешка при запис)
-    if (COACH || VIEW_AS || !token) return;
-    var q; try { q = sb.rpc("get_reasons", { p_token: token }); } catch (x) { return; }
+    if (!COACH && !token) return;
+    var q; try { q = COACH ? sb.rpc("coach_get_reasons", { p_client_id: COACH_CID }) : sb.rpc("get_reasons", { p_token: token }); } catch (x) { return; }
     safe(Promise.resolve(q)).then(function (r) {
       var d = r && !r.error ? r.data : null, was = RS_ON;
-      RS_ON = !!d && typeof d === "object" && d.on === true;
+      RS_ON = !!d && typeof d === "object" && d.on === true; RS_F = RS_ON && d.f === true;
       if (RS_ON) {
         var t = todayStr(), N = { days: { party: {}, noap: {} }, list: [], ask: {} };
         (Array.isArray(d.list) ? d.list : []).forEach(function (x) {
@@ -15350,7 +15354,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function rsSync() { rsRender(); rsPopSync(); calcRefresh(); }   // чипът · балонът · историята (и заключването)
   // ── заключването при пауза: САМО записването на храна. Полето — само за четене (без клавиатура); натискане → балонът под натиснатото
   function rsLockSync() {
-    var f = document.getElementById("f_text"), on = RS_ON && !!rsPz(); if (!f) return;
+    var f = document.getElementById("f_text"), on = RS_ON && CAN_WRITE && !!rsPz(); if (!f) return;
     if (on && !f.readOnly) { f.readOnly = true; f.setAttribute("data-rslk", "1"); }
     else if (!on && f.getAttribute("data-rslk")) { f.readOnly = false; f.removeAttribute("data-rslk"); }
   }
@@ -15363,7 +15367,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (!t.closest('.card.panel[data-key="log"] > .body') || t.closest("#logToday")) return null;
     return t.closest("button, input, textarea, select, [role=tab], [data-lbar], .srch, .lgtray");   // полето, часът, „Запиши“, табовете и всичко в тях
   }
-  function rsLockEl(t) { return RS_ON && rsPz() ? rsFoodEl(t, true) : null; }   // паузата — заключено
+  function rsLockEl(t) { return RS_ON && CAN_WRITE && rsPz() ? rsFoodEl(t, true) : null; }   // Т273д: огледалото — без балона (полетата там и без това са изключени)   // паузата — заключено
   function rsAskDue() {   // 15:56: Ваканция / Болест, почнала преди днес, още не питана днес → { k, x } | null
     if (!RS_ON || !CAN_WRITE) return null;
     var A = rsPerAct(), t = todayStr();
@@ -15375,10 +15379,10 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var same = !!IPOP && IPOP.btn === x;
     infoClose(false, false, !same);
     if (same) return;
-    var Q = RS_Q[A.k], pop = document.createElement("div");
+    var Q = RS_Q[A.k], pop = document.createElement("div"), Q1 = A.k === "ill" && RS_F ? "още ли си болна?" : Q[1];   // Т273д: по пола (f — 0051); ваканцията — без промяна
     pop.className = "ipop lay rsask"; pop.id = "infoPop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", RS_N[A.k]); pop.tabIndex = -1;
     pop.innerHTML = '<div class="iph"><b>' + RS_N[A.k] + '</b><button type="button" class="ipx" aria-label="Затвори">' + ic("close") + "</button></div>"
-      + '<div class="ipbody"><p>Активна е ' + Q[0] + " от " + esc(lmDm(A.x.s)) + " — " + Q[1] + "</p>"
+      + '<div class="ipbody"><p>Активна е ' + Q[0] + " от " + esc(lmDm(A.x.s)) + " — " + Q1 + "</p>"
       + '<div class="pext rsyn"><button type="button" class="btn" data-rsa="y">Да</button><button type="button" class="btn" data-rsa="n">Не</button></div></div>';
     document.body.appendChild(pop);
     IPOP = { btn: x, pop: pop, over: layUnder(x) };
@@ -16018,7 +16022,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   window.__app.t254 = function () { return { on: RCK.on, key: rcKey() }; };   // Т254: ключът — общият списък „Рецепти“ (само своят акаунт на Chris)
   window.__app.t254shr = function (a) { shrSet(a); };   // Т254: „От абонатите“ — само тестът (в базата функцията я няма)
   window.__app.t250 = function () { return { on: KU.on, key: kuKey() }; };   // Т250: ключът на кухнята и лога по черновата
-  window.__app.t273 = function () { return { t: todayStr(), on: RS_ON, rs: RS ? JSON.parse(JSON.stringify(RS)) : null, info: { cy_info: INFO.cy_info, ld_tabs: INFO.ld_tabs, rs_info: INFO.rs_info } }; };   // Т273: денят, ключът, паметта, ⓘ
+  window.__app.t273 = function () { return { t: todayStr(), on: RS_ON, f: RS_F, rs: RS ? JSON.parse(JSON.stringify(RS)) : null, info: { cy_info: INFO.cy_info, ld_tabs: INFO.ld_tabs, rs_info: INFO.rs_info } }; };   // Т273: денят, ключът, паметта, ⓘ
   window.__app.t266 = function () { return { on: KIK.on, y: ACC_RUN ? [ACC_RUN.y0, ACC_RUN.y1, ACC_RUN.res] : null, run: ACC_RUN ? ACC_RUN.items.map(function (it) { return (it.open ? "+" : "-") + (it.n.getAttribute("data-bkx") || it.n.getAttribute("data-rmi") || it.n.getAttribute("data-fo") || it.n.getAttribute("data-ktw") || it.n.getAttribute("data-tk") || it.n.getAttribute("data-hist") || it.n.getAttribute("data-key") || "?"); }).join(",") : "" }; };   // Т270 (б): + храненията на „Режим“ (data-rmi) и папките на „Филтри“ (data-fo)   // Т266 / Т266б: ключът; движението в момента (едно, с всичките промени)   // Т266: ключът на акордеона „какво и колко“
   window.__app.t265 = function () { return { on: SQM.on, can: sqmCan(), p: SQM.p ? SQM.p.v : null, c: SQM.c ? SQM.c.q + "|" + SQM.c.ctx : null, n: SQM.n }; };   // Т265: „търсено, а липсва“
   window.__app.t257 = function () { var X = MN.x; return { on: MN.on, fitBad: MN.fitBad || null, fib: X ? X.L.map(function (o) { return [o.d, o.fib, !!o.fu]; }) : null, key: document.documentElement.classList.contains("t257k"), n: MN.n, sel: MN.sel, mside: MN.mside, eq: MN.eq, st: X ? X.st : null, fc: X ? X.fc : null, fcK: X ? X.fcK : null, lvl: X ? X.lvl : null, wl: X && X.W ? X.W.lv : null, bst: X ? !!X.bst : null, k7: K7.on, w9: X ? X.w9 || null : null, since: X ? X.since : null, startM: X ? X.startM : null, dir: X ? X.dir : null, stale: X ? X.stale : null, R: MN_R }; };   // Т257: ключът и посланието
