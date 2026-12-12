@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.122.22">
+<meta name="version" content="v1.122.23">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -596,9 +596,34 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   /* Т262 (Chris 10.12 09:30–10:16; черновата „Отметките над лога“, вариант В): малки кръгли чипове с иконки — 28 px, ≥ 32 широки, иконата 16 px, полето ≥ 32 px;
      ненатиснат — обрисован, само иконата; натиснат — запълнен (цветът на „on“) + кратката форма (12,5 px, 800, tabular). Редът — винаги един: смяната вляво, вдясно — останалите, 6 px. */
   .lmrow { flex-wrap: nowrap !important; justify-content: flex-end !important; align-items: center; gap: 6px; row-gap: 0 !important; --rows: 1 !important; }
-  .lmrow > #dtBox, .lmrow > #cyBox, .lmrow > #pzBox, .lmrow > #trBox { margin-left: 0 !important; }
+  .lmrow > #dtBox, .lmrow > #cyBox, .lmrow > #pzBox, .lmrow > #rsBox, .lmrow > #trBox { margin-left: 0 !important; }
   .lmrow > #dtBox:not(:empty) { margin-right: auto; }
-  .lmrow > :is(#dtBox, #cyBox, #pzBox, #trBox):empty { display: none; }
+  .lmrow > :is(#dtBox, #cyBox, #pzBox, #rsBox, #trBox):empty { display: none; }
+  /* черновата 12.12 (Chris 15:19–15:31): „Причина“ (?) — на мястото на „Пауза“, същият чип (V-100); балонът — като „Цикъл“: редовете — името + чиповете (.dtchip) */
+  .lmrow #rsBox { flex: none; display: flex; align-items: center; }
+  .lm .ic.icn { display: none; }   /* 17:44: свитият чип „Причина“ — иконата на причината вместо „?“ */
+  .lm.nl .ic.icn { display: inline-block; }
+  .lm.nl .ic.icw { display: none; }
+  .rspop .rsr { flex-wrap: nowrap; align-items: center; margin: 6px 0 0; }
+  .rspop .rsr.rsg { margin-top: 12px; }   /* групите: повече храна · по-малко храна · пауза */
+  .rspop .rsn { flex: 1 1 auto; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rspop .rsr .dtchip { padding: 0 10px; }
+  .rspop.rsro .rsc { opacity: 0.6; }
+  .ipop.cypop .mask { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 6px 8px; margin-top: 8px; font-size: var(--vu-f14, 13.5px); font-weight: var(--vu-w6, 700); }   /* 16:16: „Днес ли свършва цикълът?“ */
+  .ipop.cypop .mask button { width: auto; margin: 0; padding: 6px 16px; font-family: inherit; font-size: var(--vu-f14, 14.5px); font-weight: var(--vu-w6, 700); border-radius: var(--vu-r8, 9px); cursor: pointer; }
+  .ipop.cypop .mask .myes { color: #fff; background: var(--btn); border: 1px solid var(--btn); }
+  .ipop.cypop .mask .mno { color: var(--accent-dark); background: #fff; border: 1px solid var(--accent); }
+  :where(body.skin2.dark) .ipop.cypop .mask .mno { background: var(--card); }
+  .ipop.rspop .mask { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 6px 8px; margin-top: 8px; font-size: var(--vu-f14, 13.5px); font-weight: var(--vu-w6, 700); line-height: 1.55; }   /* 16:06: „Да махна ли …?“ — видът на питането в балона на Fit (Т229) */
+  .ipop.rspop .mask button { width: auto; margin: 0; padding: 6px 16px; font-family: inherit; font-size: var(--vu-f14, 14.5px); font-weight: var(--vu-w6, 700); border-radius: var(--vu-r8, 9px); cursor: pointer; }
+  .ipop.rspop .mask .myes { color: #fff; background: var(--btn); border: 1px solid var(--btn); }
+  .ipop.rspop .mask .mno { color: var(--accent-dark); background: #fff; border: 1px solid var(--accent); }
+  :where(body.skin2.dark) .ipop.rspop .mask .mno { background: var(--card); }
+  .ipop.rsask .rsyn { display: flex; gap: 8px; }   /* 15:56: „още ли си …?“ — [Да] [Не] по равно */
+  .ipop.rsask .rsyn .btn { flex: 1 1 0; }
+  .rspop .rsr .dtchip:disabled { opacity: 0.45; cursor: default; }   /* 15:53: един ден — една причина: заетото — сиво */
+  .rspop .rsr.rsoff .rsn { color: var(--muted); }
+  .rspop .rsno { margin: 2px 0 0; color: var(--muted); font-size: var(--vu-f125, 13px); line-height: 1.35; text-align: right; }
   .lmrow .lm.dtb.lmc { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; height: 28px; min-width: 32px; margin: 0; padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; font-family: inherit; line-height: 1; text-decoration: none; white-space: nowrap; }
   .lmrow .lm.dtb.lmc:not(.on) { background: var(--card); color: var(--accent-dark); }   /* ненатиснат — обрисован; натиснатият — фонът и буквите на „on“ (както досега, по темите) */
   .lmrow .lm.dtb.lmc::before { content: ""; position: absolute; inset: -3px -1px; }   /* чувствителното поле — поне 32 px */
@@ -1113,6 +1138,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .tp .tphand { stroke: var(--accent); stroke-width: 2; }
   .tp .tpknob, .tp .tpdot { fill: var(--accent); }
   .tp .tpf { display: flex; align-items: center; justify-content: flex-end; gap: 2px; margin-top: 10px; }
+  .tp .tpf.ask { flex-wrap: wrap; gap: 6px 2px; }   /* 17:33: кошчето — питането в календара */
+  .tp .tpf .tpq { flex: 1 1 100%; text-align: right; font-weight: var(--vu-w6, 700); }
   .tp .tpk { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; margin: 0 auto 0 -8px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--accent-dark); cursor: pointer; }
   .tp .tpk svg.ic { width: 24px; height: 24px; }
   .tp .tpb { height: 40px; margin: 0; padding: 0 10px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--accent-dark); font-family: inherit; font-size: var(--vu-f155, 15px); font-weight: var(--vu-w6, 700); white-space: nowrap; cursor: pointer; }
@@ -3664,6 +3691,11 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     clock: '<circle cx="12" cy="12" r="8.2"></circle><path d="M12 7.6V12l3 1.8"></path>',
     cycle: '<path d="M12 3.4C9 7.5 5.8 10.7 5.8 14.6a6.2 6.2 0 0 0 12.4 0c0-3.9-3.2-7.1-6.2-11.2Z"></path><circle cx="12" cy="14.6" r="1.4"></circle>',   // Т262: tools/app/icons/ui/cycle.svg (79e8e38f)
     pause: '<circle cx="12" cy="12" r="8.2"></circle><path d="M10 9v6M14 9v6"></path>',   // Т262: tools/app/icons/ui/pause.svg (746c983d)
+    rs_party: '<path d="M5.4 4.6h13.2L12 12.2Z"></path><path d="M12 12.2v7"></path><path d="M8.6 19.4h6.8"></path>',   // 17:53 (Chris): Парти — чашата за мартини (върната)
+    rs_vac: '<rect x="4" y="7.6" width="16" height="11.2" rx="2"></rect><path d="M9.2 7.6V5.8c0-.6.4-1 1-1h3.6c.6 0 1 .4 1 1v1.8"></path><path d="M8.2 7.6v11.2M15.8 7.6v11.2"></path>',   // Ваканция (куфар)
+    rs_ill: '<path d="M14 4.6v9.9a3.8 3.8 0 1 1-4 0V4.6a2 2 0 0 1 4 0Z"></path><path d="M12 10v6.2"></path>',   // Болест (термометър)
+    rs_noap: '<path d="M6.8 3.6v4.6a2.2 2.2 0 0 0 4.4 0V3.6M9 3.6v16.8"></path><path d="M17.2 20.4V3.6c-1.9 1.3-2.8 3.6-2.8 6.6v3h2.8"></path><path d="M20 4L4 20"></path>',   // 17:54 (Chris): Без апетит — вилица и нож, една черта в обратната посока (/); Т273: иконите rs_* и question — от черновата (в icons/ui/ ги няма)
+    question: '<circle cx="12" cy="12" r="8.2"></circle><path d="M9.7 9.6a2.4 2.4 0 1 1 3.4 2.2c-.7.3-1.1.9-1.1 1.6v.5"></path><path d="M12 16.4v.1"></path>',   // черновата 12.12 („Причина“, Chris 15:31 „въпросителен знак“): комплектът — кръгът на часовника и паузата (r 8,2), линията 1; точката — като на ⓘ
     bed: '<path d="M3 7.5v9M3 12.8h18v3.7M21 12.8v-2.1a2.7 2.7 0 0 0-2.7-2.7h-6v4.8"></path><circle cx="7.6" cy="9.9" r="1.7"></circle>',   // Т262: tools/app/icons/ui/bed.svg (f993b301; след нощна)
     close: '<path d="M6.2 6.2l11.6 11.6M17.8 6.2 6.2 17.8"></path>',
     daily: '<circle cx="13.4" cy="4.3" r="1.8"></circle><path d="M12.6 7.6l-1.4 5.8"></path><path d="M11.2 13.4l-1.6 3.4-2 3.6"></path><path d="M11.2 13.4l2.2 3.2 1.6 4"></path><path d="M12.4 8.6l2.4 2.4 2.4.6"></path><path d="M12.2 8.8l-2.4 1.4-1.2 2.8"></path>',
@@ -3852,6 +3884,12 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     // Т232 (Chris 27.11 21:43) (PLAN Т232 А (3)): ⓘ на „Денят“ при „знаещи“ (log_mode 'measure') — одобрен от Chris (27.11.2026 22:4x, въпросник „Да, така“), дословно
     ld_meas: { t: "Денят", b: ["Сега мерим колко храна ти трябва: записваш всичко, което ядеш и пиеш, и теглото всяка сутрин. След анализа тук ще видиш целта си за деня."] },
     ld_tabs: { t: "Четири начина да запишеш", b: ["„Текст“ — пишеш с думи каквото си хапнал, сметката е приблизителна. „Храни“ — търсиш храна в базата и пишеш грамовете, числата са точни. „Ястия“ — сглобеното от теб в кухнята, и твоите рецепти. „Режим“ — менюто от треньора. Всичко отива в един и същ дневник."] },
+    rs_info: { t: "Причина", b: [   // черновата 12.12 (Chris 18:01): ⓘ на „Причина“ — всички опции; предложение — чака одобрението му
+      "Тук отбелязваш защо денят ти е различен от обичайното. Аппът брои всичко както винаги, а причината обяснява числата — откъде е повечето или по-малкото.",
+      "Парти и Без апетит са за един ден — днес или вчера. Може и двата дни, но в един ден — само едното от двете.",
+      "Ваканция и Болест са за повече дни: „Начало“ — с датата от календара, назад до началото на сегашната норма; „Край“ — когато свърши. Докато трае, при първия запис за деня излиза въпрос дали още е така.",
+      "Пауза — когато спираш да пишеш храна. Започва от ден без записана храна; докато трае, храна не се записва, а всичко друго работи. Свършва с „Край на паузата“.",
+      "Един ден носи една причина: докато тече период, другите чакат неговия „Край“. Само болестта може да прекъсне ваканция."] },
     kd_rec: { t: "Готово, порции и мярка", b: ["Готово е теглото на цялата рецепта, претеглена след готвенето — при готвене водата излиза или се попива. Порциите казват на колко части излиза, а мярката — как се казва една част: палачинка, парче, резен. Тогава в лога пишеш „2 палачинки“. Ако не попълниш нищо, рецептата се записва в грамове по сбора на продуктите."] },
     // ── Т257 / Т257в / Т257ж: ⓘ на „Норма“ и „Числата“ и на „Пауза“ — за всички (чакат одобрението на Chris — approve.py)
     pz_info: { t: "Пауза", b: [   // Т257 т. 7 (DEC-0273): чернова — одобрява Chris при прегледа
@@ -5940,7 +5978,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var n = logDays(), ft = ftOn(), full = logFull();   // Т132: целта — вместо брояча; Т199 Е3: пълният лог — целта е в „Денят“, тук — ⓘ на табовете
     var cntH = logCntHtml(n);   // Т208 (Chris 24.11 11:46): при свободен лог „N / ∞“ стои в заглавието „Днес“ вдясно и при целта (пълният лог — целта е в „Денят“)
     var chip = full ? (logFree() || logMeasure() || logPost() ? cntH : "") : ft ? ftHeadHtml() : cntH;   // Т257к В1 (H-008): след анализа — „N / ∞“ и в пълния лог   // Т232 (Chris 27.11 21:43): „знаещи“ — „N / 21“ (после „∞“) вдясно
-    var inner = '<div class="lmrow"><span id="dtBox">' + dtBtnHtml() + '</span><span id="cyBox">' + cyBtnHtml() + "</span>" + (MN.on ? '<span id="pzBox">' + pzBtnHtml() + "</span>" : "") /* Т257 т. 7: „Пауза“ — до „Цикъл“ (само под ключа) */ + '<span id="trBox">' + trBtnHtml() + '</span></div>'   // Т242 етап 4: + „Цикъл“   // Т205: „Защо 21 дни?“ / „Какво следва?“ (#logMore) — в заглавието „Лог“ (logSecHtml); Т109: „График“ вляво; Т199 Е3: + „Тренировка“
+    var inner = '<div class="lmrow"><span id="dtBox">' + dtBtnHtml() + '</span><span id="cyBox">' + cyBtnHtml() + "</span>" + (RS_ON ? '<span id="rsBox">' + rsBtnHtml() + "</span>" : MN.on ? '<span id="pzBox">' + pzBtnHtml() + "</span>" : "") /* Т273: при ключа „Причина“ (?) — на мястото на „Пауза“ (Т257 т. 7); без него — както преди */ + '<span id="trBox">' + trBtnHtml() + '</span></div>'   // Т242 етап 4: + „Цикъл“   // Т205: „Защо 21 дни?“ / „Какво следва?“ (#logMore) — в заглавието „Лог“ (logSecHtml); Т109: „График“ вляво; Т199 Е3: + „Тренировка“
       + (full ? lgTabsHtml() + '<div class="lface"><div class="lfc' + lgOff("free") + '" data-lface="free">' : "")   // Т199 Е3: „Текст“ — както досега
       + '<div class="lf lw" id="logWrite"><label for="f_text" style="position:absolute;left:-9999px">Какво и колко хапна или пи</label>'
       + '<textarea id="f_text" rows="2" placeholder="какво и колко хапна или пи"></textarea>'
@@ -5983,7 +6021,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && document.querySelector("#logToday .lrow.soon")) refreshLogView(); });   // Т267: заспалият таймер — при връщане
   function refreshLogView() {
     dtRender(); cyRender(); trRender();   // Т109: нов ден → пак „График“; Т199 Е3: и „Тренировка“; Т242 етап 4: и „Цикъл“
-    if (MN.on) pzRender();   // Т257 т. 7: и „Пауза“
+    if (RS_ON) rsRender(); else if (MN.on) pzRender();   // Т273: при ключа „Причина“; без него — „Пауза“ (Т257 т. 7), както преди
     ftHeadSync();   // Т132: заглавието с целта (теглото / 21-вият ден)
     if (logMeasure() && logFull()) lgDaySync();   // Т232 (Chris 27.11 21:43): „Денят“ при „знаещи“ — изяденото днес (сборът на днешните записи) на място
     var n = logDays(), key = n >= LOG_TARGET || logFree() ? "done" : "info", today = foodToday();   // Т128: днешният списък и сборът — денят на храната; Т208: свободен лог — „Какво следва?“
@@ -8182,6 +8220,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (btn.getAttribute("data-info") === "trday") return trOpen(btn);   // Т199 Е3: „Тренировки“
     if (btn.getAttribute("data-info") === "cyday") return cyOpen(btn);   // Т242 етап 4: „Цикъл“
     if (btn.getAttribute("data-info") === "pzday") return pzOpen(btn);   // Т257 т. 7: „Пауза“ (само под ключа)
+    if (btn.getAttribute("data-info") === "rsday") return rsOpen(btn);   // черновата 12.12: „Причина“
     var key = btn.getAttribute("data-info"), f = INFO[key], same = IPOP && IPOP.btn === btn;
     var par = !same && f && IPOP && !IPOP.par && IPOP.pop.contains(btn) ? IPOP : null;   // Т231 (Chris 27.11 20:2x): ⓘ в отворен балон („Тренировки“, „График“) — балонът на ⓘ застава върху него; затваряне → обратно в него
     if (btn.id === "brandBtn") nflSeen("victus");   // Т144д
@@ -13725,18 +13764,22 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (k === "cy") { var on = !!CY.days[t], r = on ? cyRun() : null; return { on: on, i: "cycle", l: r ? lmDm(r.s) : "", f: r ? "Цикъл от " + lmDm(r.s) : "Цикъл" }; }
     if (k === "pz") { var pon = !!PZ.days[t], pr = pon ? pzRun() : null, n = pr ? (pr.na ? 1 : 0) + (pr.meds ? 1 : 0) : 0;
       return { on: pon, i: "pause", l: n ? String(n) : "", f: pr ? "Пауза от " + lmDm(pr.s) + (pr.na ? " · без апетит" : "") + (pr.meds ? " · на лекарства" : "") : "Пауза" }; }
+    if (k === "rs") { var rl = rsToday();   // черновата 12.12: „Причина“ — иконата „?“ + кратко („Болест от 10.12“, „Парти“); Chris 15:53 — една причина, без „+N“ (активният период, иначе днешният дневен знак)
+      return { on: rl.length > 0, i: rl.length ? RS_IC[rl[0]] : "question", l: "", f: rl.length ? "Причина: " + rsLbl(rl[0]) : "Причина" }; }   // 17:50 (Chris): само иконка — без причина „?“, с причина — нейната иконка (светеща), без надпис; подробностите — в балона
     var tr = TRD[t] || null; return { on: !!tr, i: "training", l: tr || "", f: trTxt(tr) };
   }
-  function lmIn(k) { var o = lmO(k); return ic(o.i) + (o.on && o.l ? "<b>" + esc(o.l) + "</b>" : ""); }
+  var RS_IC = { party: "rs_party", vac: "rs_vac", ill: "rs_ill", noap: "rs_noap", pz: "pause" };   // 17:44 (Chris): „направи с отделни икони за свито“
+  function lmIc(o) { return o.i2 ? ic(o.i, "icw") + ic(o.i2, "icn") : ic(o.i); }   // с надписа — „?“; свит — иконата на причината
+  function lmIn(k) { var o = lmO(k); return lmIc(o) + (o.on && o.l ? "<b>" + esc(o.l) + "</b>" : ""); }
   function lmA(k) { var o = lmO(k); return ' title="' + esc(o.f) + '" aria-label="' + esc(o.f) + '"'; }
   function lmCls(k) { var o = lmO(k); return " lmc" + (o.on && !o.l ? " nl" : ""); }
   function lmSet(b, k) {   // на място (балонът остава закачен за същия бутон)
-    var o = lmO(k); b.classList.toggle("on", o.on); b.classList.toggle("nl", o.on && !o.l); b.innerHTML = ic(o.i) + (o.on && o.l ? "<b>" + esc(o.l) + "</b>" : ""); b.title = o.f; b.setAttribute("aria-label", o.f); lmFitSoon();
+    var o = lmO(k); b.classList.toggle("on", o.on); b.classList.toggle("nl", o.on && !o.l); b.innerHTML = lmIc(o) + (o.on && o.l ? "<b>" + esc(o.l) + "</b>" : ""); b.title = o.f; b.setAttribute("aria-label", o.f); lmFitSoon();
   }
   function lmFit() {   // тесен телефон: не се ли събира редът — първо цикълът и паузата (натиснати) — само иконка; смяната и часът — винаги с кратката форма
     Array.prototype.forEach.call(document.querySelectorAll(".lmrow"), function (row) {
       Array.prototype.forEach.call(row.querySelectorAll(".lmc.nl"), function (e) { if (e.querySelector("b")) e.classList.remove("nl"); });
-      if (row.getClientRects().length && lmOver(row)) Array.prototype.forEach.call(row.querySelectorAll("#cyBtn.on, #pzBtn.on"), function (e) { if (e.querySelector("b")) e.classList.add("nl"); });
+      if (row.getClientRects().length && lmOver(row)) Array.prototype.forEach.call(row.querySelectorAll("#cyBtn.on, #pzBtn.on, #rsBtn.on"), function (e) { if (e.querySelector("b")) e.classList.add("nl"); });
     });
   }
   function lmOver(row) {   // редът е подравнен вдясно — преливането отива наляво (scrollWidth не го вижда): сборът от ширините + 6 px между тях > ширината на реда
@@ -14636,7 +14679,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       function (list) { return daysWord(list.length) + " · " + entriesWord(list.reduce(function (a, g) { return a + g.rows.length; }, 0)); },
       function (g) {
         var s = daySum(g.rows);   // Т56: ден с числа → сборът в заглавието; без числа → броят записи както досега (не „0 ккал“)
-        var dt = DT.on ? DT.days[g.day] : null, tt = trOn() ? TRD[g.day] : null, dts = (dt || tt) ? '<span class="d-dts">' + (dt ? '<span class="d-dt d-ab" title="' + esc(dt) + '" aria-label="' + esc(dt) + '">' + esc(dtAbbr(dt)) + "</span>" : "") + (tt ? '<span class="d-dt d-ab d-trc" title="Тренировка" aria-label="Тренировка">Т</span>' : "") + "</span>" : ""; dt = dt || tt;   // Т107: типът до датата; Т205 (Chris 23.11 14:39): смяната — буквите (Д, Н, сН, П), тренировката — „Т“, без час; пълното име — title / aria-label
+        var dt = DT.on ? DT.days[g.day] : null, tt = trOn() ? TRD[g.day] : null, rr = rsDayHtml(g.day), dts = (dt || tt || rr) ? '<span class="d-dts">' + (dt ? '<span class="d-dt d-ab" title="' + esc(dt) + '" aria-label="' + esc(dt) + '">' + esc(dtAbbr(dt)) + "</span>" : "") + (tt ? '<span class="d-dt d-ab d-trc" title="Тренировка" aria-label="Тренировка">Т</span>' : "") + rr + "</span>" : ""; dt = dt || tt || rr;   // черновата 12.12: + причината на деня (rsDayHtml)   // Т107: типът до датата; Т205 (Chris 23.11 14:39): смяната — буквите (Д, Н, сН, П), тренировката — „Т“, без час; пълното име — title / aria-label
         return qday(g.day, (s.n ? "qd-food" : "qd-cnt") + (dt ? " hdt" : ""), s.n ? dts + sumCells(s) : dt ? dts + '<span class="d-cnt">' + esc(entriesWord(g.rows.length)) + "</span>" : dayCount(entriesWord(g.rows.length)), '<div class="lrows">' + trMerge(g.day, g.rows) + "</div>", 'data-day="' + g.day + '" data-key="hd_food_' + g.day + '"');   // Т199 Е3: + тренировката
       }, null, function (list) { return CALC ? monthAvgHtml(list) : ""; }, lfOn() ? F.from : null);   // Т106: средното под месеца — само при сметката; Т180: разделителят
     return multiAcc(histCard("h_food", "history", "История на храненето", foodNavSub(), inner, null, "hist_food"));   // Т112
@@ -14775,7 +14818,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var t = todayStr(), ks = Object.keys(CY.days).sort(); if (!ks.length) return null;
     var e = ks[ks.length - 1], s = e;
     while (CY.days[dayPlus(s, -1)]) s = dayPlus(s, -1);
-    return s >= dayPlus(t, -10) && s <= t ? { s: s, e: e } : null;
+    return (!RS_ON || CY.days[t]) && s >= dayPlus(t, -10) && s <= t ? { s: s, e: e } : null;   // Т273: при ключа   // 16:28: само течащият (днес е в цикъла); свършилият — история, редът е пак „Начало“ (като причините)
   }
   function cyBtnHtml() {
     if (!CY.on) return "";
@@ -14792,12 +14835,15 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function cyChips() {   // „Начало“ · „Край“ — с датата, щом я има; краят — щом е днес или по-рано (бъдещият — още не е отбелязан: затваря се сам)
     var r = cyRun(), t = todayStr(), ed = r && r.e <= t ? r.e : null;
     function chip(k, lab, d, dis) { return '<button type="button" class="dtchip' + (d ? " on" : "") + '" data-cy="' + k + '" aria-pressed="' + !!d + '" aria-haspopup="dialog" aria-expanded="false"' + (dis ? " disabled" : "") + ">" + lab + (d ? " · " + esc(ldnDm(d)) : "") + "</button>"; }
-    return chip("s", "Начало", r ? r.s : null, false) + chip("e", "Край", ed, !r);
+    if (!RS_ON) return chip("s", "Начало", r ? r.s : null, false) + chip("e", "Край", ed, !r);   // Т273: без ключа — както преди
+    return chip("s", "Начало", r ? r.s : null, false) + (r ? chip("e", "Край", null, false) : "");   // 16:28: като причините — „Край“ само докато тече
   }
-  function cyPopHtml() { return '<div class="dtc">' + cyChips() + "</div>" + (CY.err ? '<div class="ok show err dte">Неуспешно. Опитай пак.</div>' : ""); }
+  var CY_ENDQ = false;   // 16:16: „Край“ на цикъла — като причините: едно натискане + „Днес ли свършва цикълът?“
+  function cyPopHtml() { return '<div class="dtc">' + cyChips() + "</div>" + (CY_ENDQ ? '<div class="mask cyq" role="alertdialog"><span>Днес ли свършва цикълът?</span><button type="button" class="myes" data-cyendq="y">Да</button><button type="button" class="mno" data-cyendq="n">Отказ</button></div>' : "") + (CY.err ? '<div class="ok show err dte">Неуспешно. Опитай пак.</div>' : ""); }
   function cyPopSync() {
     var p = IPOP && IPOP.pop.classList.contains("cypop") ? IPOP.pop : null; if (!p) return;
     var c = p.querySelector(".dtc"), h = cyChips(); if (c && c.innerHTML !== h) c.innerHTML = h;
+    var mq = p.querySelector(".cyq"); if (mq && !CY_ENDQ) mq.remove(); if (!mq && CY_ENDQ && c) c.insertAdjacentHTML("afterend", '<div class="mask cyq" role="alertdialog"><span>Днес ли свършва цикълът?</span><button type="button" class="myes" data-cyendq="y">Да</button><button type="button" class="mno" data-cyendq="n">Отказ</button></div>');   // 16:28: питането — веднага след „Край“
     var e = p.querySelector(".dte");
     if (CY.err && !e) p.insertAdjacentHTML("beforeend", '<div class="ok show err dte">Неуспешно. Опитай пак.</div>');
     else if (!CY.err && e) e.parentNode.removeChild(e);
@@ -14808,6 +14854,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (same || !CY.on || !cyWho()) return;
     CY.err = false;
     var pop = document.createElement("div");
+    CY_ENDQ = false;   // 16:22: потвърждението — само след натискане на „Край“, никога при отваряне
     pop.className = "ipop dtpop cypop lay"; pop.id = "infoPop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "Цикъл"); pop.setAttribute("data-info", "cyday"); pop.tabIndex = -1;
     pop.innerHTML = '<div class="iph"><b class="ipht">Цикъл' + infoBtn("cy_info") + '</b><button type="button" class="ipx" aria-label="Затвори">' + ic("close") + "</button></div>" + cyPopHtml();
     document.body.appendChild(pop);
@@ -14817,9 +14864,12 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     popFit(pop);
     ipPush();
     pop.querySelector(".ipx").addEventListener("click", function () { infoClose(true); });
-    pop.addEventListener("click", function (e) {   // „Начало“ / „Край“ → календарът
+    pop.addEventListener("click", function (e) {   // „Начало“ → календарът; „Край“ (16:16) — едно натискане + „Днес ли свършва цикълът?“
+      var q = e.target.closest && e.target.closest("[data-cyendq]");
+      if (q) { CY_ENDQ = false; var rr = cyRun(); if (q.getAttribute("data-cyendq") === "y" && rr) { if (rr.s >= todayStr()) cySave(null, null); else cySave(rr.s, dayPlus(todayStr(), -1)); } else cyPopSync(); return; }   // 16:28: [Да] — днес вече не е: чипът гасне (почнал днес — няма го)
       var b = e.target.closest && e.target.closest(".dtchip[data-cy]");
       if (!b || b.disabled || CY.busy) return;
+      if (RS_ON && b.getAttribute("data-cy") === "e") { CY_ENDQ = true; cyPopSync(); return; }   // Т273: при ключа
       ccOpen(b, b.getAttribute("data-cy"));
     });
     try { pop.focus({ preventScroll: true }); } catch (x) {}
@@ -14830,11 +14880,15 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   var CC = null;   // { btn, pop, k: "s" | "e", sel, lo, hi, d0 (понеделникът горе вляво), n (седмиците), drag, over, L }
   var CC_W = 280, CC_H = 26, CC_R = 40;   // лицето: 7 колони × 40; редът с дните от седмицата — 26; седмица — 40
   var CC_KIND = "cy";   // Т257 т. 7: чий е календарът — „Цикъл“ (cy) или „Пауза“ (pz)
+  var CC_RK = "";   // черновата 12.12: „Причина“ (rs) — коя: vac · ill · pz
   function ccRange(k) {   // → [lo, hi] — кои дни може да се изберат
-    if (CC_KIND === "pz") { var t2 = todayStr(), r2 = pzRun(); return k === "e" && r2 ? [r2.s, t2] : [dayPlus(t2, -20), t2]; }   // паузата: начало — до 20 дни назад; край — от началото до днес (set_pause)
+    if (CC_KIND === "rs") return rsRange(CC_RK, k);   // черновата 12.12: „Причина“ — Ваканция · Болест · Пауза
+    if (CC_KIND === "pz") { var t2 = todayStr(), r2 = pzRun(); return k === "e" && r2 ? [r2.s, t2] : [dayPlus(t2, -20), t2]; }   // паузата (без ключа на Т273 — както преди): начало — до 20 дни назад; край — от началото до днес (set_pause)
     var t = todayStr(), r = cyRun();
     if (k === "e" && r) { var h = dayPlus(r.s, 10); return [r.s, h < t ? h : t]; }
-    return [dayPlus(t, -10), t];
+    if (!RS_ON) return [dayPlus(t, -10), t];   // Т273: без ключа — както преди
+    var cl = normLo(), c6 = dayPlus(t, -6); if (c6 > cl) cl = c6;
+    return [cl, t];   // 16:47 (Chris): цикълът — до 6 дни назад (по-рано би се затворил веднага), и не преди началото на нормата
   }
   function ccWd(d) { return (new Date(d + "T12:00:00Z").getUTCDay() + 6) % 7; }   // 0 — понеделник
   function ccSvg() {
@@ -14842,6 +14896,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     ["П", "В", "С", "Ч", "П", "С", "Н"].forEach(function (w, j) { s += '<text class="in" x="' + (j * 40 + 20) + '" y="' + (CC_H / 2 + 4) + '">' + w + "</text>"; });
     for (var i = 0; i < CC.n * 7; i++) {
       var d = dayPlus(CC.d0, i), x = (i % 7) * 40 + 20, y = CC_H + Math.floor(i / 7) * CC_R + CC_R / 2 + 2, ok = d >= CC.lo && d <= CC.hi, on = d === CC.sel;
+      if (RS_ON && !ok && !on) continue;   // 16:48 (Chris): само възможните дни — невъзможните не се показват (Т273: при ключа)
       if (on) s += '<circle class="tpknob" cx="' + x + '" cy="' + y + '" r="17"></circle>';
       s += '<text x="' + x + '" y="' + y + '"' + (on ? ' class="sel"' : ok ? "" : ' class="in"') + ' data-d="' + d + '">' + (+d.slice(8, 10)) + "</text>";
     }
@@ -14861,10 +14916,11 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     layPlace(CC.pop, { ref: b, over: CC.over, y: b.getBoundingClientRect().bottom });
   }
   function ccResize() { ccPlace(); if (CC) ccRender(); }
-  function ccOpen(btn, k, kind) {
+  function ccOpen(btn, k, kind, rk) {
     ccClose();
-    CC_KIND = kind === "pz" ? "pz" : "cy";
-    var r = CC_KIND === "pz" ? pzRun() : cyRun(), t = todayStr(), lr = ccRange(k), sel = k === "s" ? (r ? r.s : t) : (r && r.e <= t ? r.e : t), del = k === "s" ? !!r : !!r && r.e <= t;
+    CC_KIND = kind === "pz" ? "pz" : kind === "rs" ? "rs" : "cy"; CC_RK = rk || "";   // черновата 12.12: + „Причина“ (rs; rk — коя)
+    var r = CC_KIND === "pz" ? pzRun() : CC_KIND === "rs" ? rsCur(CC_RK) : cyRun(), t = todayStr(), lr = ccRange(k), sel = k === "s" ? (r ? r.s : t) : (r && r.e <= t ? r.e : t), del = k === "s" ? !!r : !!r && r.e <= t;
+    if (CC_KIND === "rs") { sel = k === "s" ? (r ? r.s : t) : (r && r.e ? r.e : t); del = k === "s" ? !!r : !!(r && r.e); }   // краят на ваканцията — и напред
     if (sel < lr[0] || sel > lr[1]) sel = lr[1];
     var w0 = ccWd(lr[0]), n = Math.ceil((w0 + Math.round((Date.parse(lr[1]) - Date.parse(lr[0])) / 864e5) + 1) / 7);
     var pop = document.createElement("div");
@@ -14872,7 +14928,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     pop.innerHTML = '<div class="tph"></div><svg class="tpdial" viewBox="0 0 280 160" aria-hidden="true" focusable="false"></svg>'
       + '<div class="tpf">' + (del ? '<button type="button" class="tpk tpdel" aria-label="Махни">' + ic("trash") + "</button>" : "") + '<button type="button" class="tpb tpno">Отказ</button><button type="button" class="tpb tpnow">Днес</button><button type="button" class="tpb tpok">Готово</button></div>';
     document.body.appendChild(pop);
-    CC = { btn: btn, pop: pop, k: k, sel: sel, lo: lr[0], hi: lr[1], d0: dayPlus(lr[0], -w0), n: n, drag: false, over: layUnder(btn), kind: CC_KIND };
+    CC = { btn: btn, pop: pop, k: k, sel: sel, lo: lr[0], hi: lr[1], d0: dayPlus(lr[0], -w0), n: n, drag: false, over: layUnder(btn), kind: CC_KIND, rk: CC_RK };
+    CC.dq = del && r ? "Да махна ли " + (CC_KIND === "rs" ? RS_DQ[CC_RK] : CC_KIND === "pz" ? "паузата" : "цикъла") + " от " + lmDm(r.s) + "?" : "";   // 17:33 (Chris): кошчето — махане през потвърждение, тук в календара
     var CQ = CC; CC.L = layerOpen({ k: "tpcal", st: { tpcal: 1 }, el: pop, close: function () { if (CC === CQ) ccClose(true); } });
     btn.setAttribute("aria-expanded", "true");
     ccPlace(); ccRender(); window.addEventListener("resize", ccResize);
@@ -14907,7 +14964,10 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       if (b.classList.contains("tpno")) ccClose(true);
       else if (b.classList.contains("tpnow")) { CC.sel = todayStr(); ccRender(); }
       else if (b.classList.contains("tpok")) ccDone(false);
-      else if (b.classList.contains("tpdel")) ccDone(true);
+      else if (b.classList.contains("tpdel") && !RS_ON) ccDone(true);   // Т273: без ключа — както преди (направо)
+      else if (b.classList.contains("tpdel")) { var f = pop.querySelector(".tpf"); CC.foot = f.innerHTML; f.classList.add("ask"); f.innerHTML = '<span class="tpq">' + esc(CC.dq) + '</span><button type="button" class="tpb tpdy">Да</button><button type="button" class="tpb tpdn">Не</button>'; }   // 17:33: първо питането
+      else if (b.classList.contains("tpdy")) ccDone(true);
+      else if (b.classList.contains("tpdn")) { var f2 = pop.querySelector(".tpf"); f2.classList.remove("ask"); f2.innerHTML = CC.foot; }
     });
     var dl = pop.querySelector(".tpdial");
     dl.addEventListener("pointerdown", function (e) { if (!CC) return; e.preventDefault(); CC.drag = true; try { dl.setPointerCapture(e.pointerId); } catch (x) {} ccPick(e); });
@@ -14923,6 +14983,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   }
   function ccDone(del) {   // „Готово“ / „Махни“ → set_cycle
     if (CC && CC.kind === "pz") return pzDone(del);   // Т257 т. 7: паузата — set_pause
+    if (CC && CC.kind === "rs") return rsDone(del);   // черновата 12.12: „Причина“
     if (!CC || CY.busy) return;
     var k = CC.k, sel = CC.sel, r = cyRun(), t = todayStr(), s, e;
     ccClose(true);
@@ -15054,6 +15115,312 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       if (logFull()) lgDaySync();   // статусът „Пауза“ на „Денят“
     });
   }
+  // ════════ черновата 12.12.2026 (Chris 15:19–15:31; tools/app/PLAN.md „За задачата: изчистването на отвореното“ т. 1): „ПРИЧИНА“ (?) ════════
+  //   Третият чип над лога — на мястото на „Пауза“ (Т257 т. 7). Балонът — като „Цикъл“ (механизмът на ⓘ, календарът ccOpen …, "rs"): петте причини (за деня — една, 15:53) —
+  //   повече храна: Парти (ден: днес / вчера) · Ваканция (период: начало и край с календара; краят — и веднага, и напред); по-малко храна: Без апетит (ден) ·
+  //   Болест (период); Пауза (начало с календара — днес или назад; край — само „Край на паузата“: връщам се от днес). Докато трае паузата — заключено е САМО
+  //   записването на храна, по никакъв начин (полето и табовете на лога, „Изядох“ — режимът в „Храна“ и в кухнята, ✎ на записа): опит → балон „Имаш активирана
+  //   пауза от ДД.ММ. Когато се върнеш, натисни „Край на паузата“.“ + [Край на паузата] и ×. Теглото, мерките, разговорът, цикълът, тренировката — работят.
+  //   Чипът — иконата + кратко („Болест от 10.12“, „Парти“); историята на лога — думата на причината до датата (като смените).
+  //   Chris 15:52–15:53 („да, оправи“ — беше „Пауза от 29.11 +4“): ЕДИН ДЕН — ЕДНА ПРИЧИНА. (1) Периодите (Ваканция · Болест · Пауза) — един или нищо: докато
+  //   един тече, другите два — сиви, с „първо „Край“ на <име>“. (2) Докато тече период — дневните (Парти · Без апетит) са сиви; периодът обяснява деня
+  //   (ден в период губи дневния си знак). (3) Дневните — Парти или Без апетит в един ден; другият вид за деня го заменя; „Днес“ и „Вчера“ на един вид — може.
+  //   (4) Чипът — без „+N“: активният период, иначе днешният дневен знак. Началото на период — след края на предишния.
+  //   Chris 15:56 (заменя моето „сами след 7 дни“): Ваканция и Болест стоят до „Край“; всеки следващ ден — при първия опит да запишеш храна — балон
+  //   „Активна е болест от ДД.ММ — още ли си болен?“ / „Активна е ваканция от ДД.ММ — още ли си на ваканция?“ [Да] [Не]: Да — продължава; Не — периодът
+  //   свършва вчера; и в двата случая записът тръгва (натиснатото продължава). Пита веднъж на ден (× — пита пак при следващия опит).
+  //   Chris 16:02–16:06 („направи и ще го видим“): „Край“ на Ваканция и Болест — ЕДНО натискане, без календар („днес вече не съм“ — свършва вчера, като „Не“);
+  //   редът се връща на „Начало“, другите се отключват веднага, периодът остава в историята. „Начало“ — с календара; на активен период календарът има
+  //   „Махни“ (грешка — „не бях“): пита „Да махна ли болестта от ДД.ММ?“ [Да] [Не] (питането на 🗑 — като в балона на Fit) и трие периода изцяло.
+  //   „Край на паузата“ — както е (от днес).
+  //   Само в черновата: паметта е тук (без базата; презареждане → примерът): Болест от преди 2 дни (без край) и Парти преди 4 дни (не се застъпват).
+  var RS_K = [["party", "Парти", "d"], ["vac", "Ваканция", "p"], ["noap", "Без апетит", "d"], ["ill", "Болест", "p"], ["pz", "Пауза", "z"]];   // d — ден · p — период · z — паузата
+  var RS_N = { party: "Парти", vac: "Ваканция", noap: "Без апетит", ill: "Болест", pz: "Пауза" };
+  var RS_ORD = ["pz", "ill", "vac", "noap", "party"];   // редът в чипа и в историята
+  var RS_Q = { ill: ["болест", "още ли си болен?"], vac: ["ваканция", "още ли си на ваканция?"] };   // 15:56 — дословно
+  var RS_DQ = { vac: "ваканцията", ill: "болестта", pz: "паузата" };   // 16:06: „Да махна ли болестта от ДД.ММ?“
+  var RS_UI = { del: "", endq: "" };   // 16:16: endq — потвърждението „Днес ли свършва …?“   // 16:06: питането „Да махна ли …?“ — за кой период (в балона, под реда му)
+  // Т273 (Chris 12.12 18:05; ключът — в базата: get_reasons → on, само акаунтът на Chris): данните — get_reasons(p_token) → {on, list: [{id, k, s, e, asked}]};
+  //   записът — set_reason(p_token, p_id, p_kind, p_from, p_to) → {id} · del_reason(p_token, p_id) · ask_reason(p_token, p_id, p_day). Правилата (един ден — една
+  //   причина, началото / краят, въпросът на деня) — тук, в аппа; базата пази само входа. on ≠ true, функцията я няма, грешка → RS_ON = false: аппът — както преди
+  //   (старият чип „Пауза“, старият цикъл). Огледалото (?c=, „като клиента“) — не в тази стъпка. Грешка при запис → наново от базата (тихо).
+  var RS_ON = false;
+  var RS = null;   // { days: { party: { "ГГГГ-ММ-ДД": id }, noap: {…} }, list: [{ id, k: "vac" | "ill" | "pz", s, e | null }], ask: { "ГГГГ-ММ-ДД": true } }
+  function rsSt() {
+    if (!RS) RS = { days: { party: {}, noap: {} }, list: [], ask: {} };
+    return RS;
+  }
+  function rsLoad() {   // при отварянето (и наново след грешка при запис)
+    if (COACH || VIEW_AS || !token) return;
+    var q; try { q = sb.rpc("get_reasons", { p_token: token }); } catch (x) { return; }
+    safe(Promise.resolve(q)).then(function (r) {
+      var d = r && !r.error ? r.data : null, was = RS_ON;
+      RS_ON = !!d && typeof d === "object" && d.on === true;
+      if (RS_ON) {
+        var t = todayStr(), N = { days: { party: {}, noap: {} }, list: [], ask: {} };
+        (Array.isArray(d.list) ? d.list : []).forEach(function (x) {
+          if (!x || typeof x !== "object" || !/^(party|noap|vac|ill|pz)$/.test(String(x.k)) || !/^\d{4}-\d{2}-\d{2}/.test(String(x.s || ""))) return;
+          var s = String(x.s).slice(0, 10), e = x.e ? String(x.e).slice(0, 10) : null;
+          if (x.k === "party" || x.k === "noap") N.days[x.k][s] = x.id; else N.list.push({ id: x.id, k: x.k, s: s, e: e, asked: x.asked ? String(x.asked).slice(0, 10) : null });
+          if (x.asked && String(x.asked).slice(0, 10) === t) N.ask[t] = true;
+        });
+        N.list.sort(function (p, o) { return p.s < o.s ? -1 : p.s > o.s ? 1 : 0; });
+        RS = N;
+      } else RS = null;
+      if (RS_ON || was) rsMount();
+    });
+  }
+  // ⓘ — предложението (чака одобрението на Chris): при ключа — cy_info (първият абзац) и ld_tabs (+ редът за „?“); без ключа — както са
+  var RS_INFO = { cy: "Тук се отбелязват началото и краят на цикъла: първият ден — с „Начало“ и датата от календара (до 6 дни назад), последният — с „Край“, когато свърши. Ако „Край“ не бъде отбелязан, цикълът се затваря сам след 7 дни. В тези дни тялото задържа малко повече вода и теглото може да се покачи, без това да идва от храната.", ld: "Чиповете над лога: гирата — денят на тренировката и часът; цикълът — началото и краят; „?“ — причината (щом е отбелязана, на мястото на „?“ свети нейната иконка): Парти или Ваканция, когато ядеш повече; Без апетит или Болест, когато ядеш по-малко; Пауза, когато спираш да пишеш храна — докато трае, храна не се записва. Аппът брои всичко, а причината обяснява числата.", cy0: null, ld0: null };
+  function rsInfo() {
+    if (RS_INFO.cy0 == null) { RS_INFO.cy0 = INFO.cy_info.b[0]; RS_INFO.ld0 = INFO.ld_tabs.b.slice(); }
+    INFO.cy_info.b[0] = RS_ON ? RS_INFO.cy : RS_INFO.cy0;
+    INFO.ld_tabs.b = RS_ON ? RS_INFO.ld0.concat([RS_INFO.ld]) : RS_INFO.ld0.slice();
+  }
+  function rsMount() {   // чиповете над лога: при ключа „Причина“ на мястото на „Пауза“; без него — както преди
+    var row = document.querySelector(".lmrow"); if (!row) return;
+    var pz = row.querySelector("#pzBox"), rb = row.querySelector("#rsBox"), tr = row.querySelector("#trBox");
+    if (RS_ON) { if (pz) pz.parentNode.removeChild(pz); if (!rb) { rb = document.createElement("span"); rb.id = "rsBox"; row.insertBefore(rb, tr); } rb.innerHTML = rsBtnHtml(); }
+    else { if (rb) rb.parentNode.removeChild(rb); if (MN.on && !pz) { pz = document.createElement("span"); pz.id = "pzBox"; pz.innerHTML = pzBtnHtml(); row.insertBefore(pz, tr); } }
+    rsInfo(); rsLockSync(); lmFitSoon(); calcRefresh(); if (IPOP && IPOP.pop.classList.contains("cypop")) cyPopSync();
+  }
+  function rsW(fn, args) {   // запис в базата; грешка — наново от базата (тихо)
+    var q; try { q = wr(fn, Object.assign({ p_token: token }, args)); } catch (x) { rsLoad(); return Promise.resolve(null); }
+    return safe(Promise.resolve(q)).then(function (r) { if (!r || r.error || r.data === false || r.data == null) { rsLoad(); return null; } return r.data; }, function () { rsLoad(); return null; });
+  }
+  function rsPut(x) {   // период: нов (без id) → id от базата; поправка → същият id
+    return rsW("set_reason", { p_id: x.id || null, p_kind: x.k, p_from: x.s, p_to: x.e || null }).then(function (d) { if (d && d.id != null && !x.id) x.id = d.id; });
+  }
+  function rsDel(id) { if (id != null) rsW("del_reason", { p_id: id }); }
+  function rsWho() { return !!CAN_WRITE && RS_ON; }
+  function rsEnd(x) { return x.e || "9999-12-31"; }   // без край — тече (15:56: Ваканция и Болест — до „Край“ или „Не“ на въпроса)
+  function rsCur(k) {   // сегашният период от вида — само течащият (16:06: свършилият — в историята, редът е пак „Начало“)
+    var t = todayStr(), L = rsSt().list.filter(function (x) { return x.k === k; }), x = L.length ? L[L.length - 1] : null;
+    return x && !x.closed && (!x.e || x.e >= t) ? x : null;   // 16:25: затворен с „Край“ → не е активен (днес остава в историята)
+  }
+  function rsOn(k, d) { var S = rsSt(); if (S.days[k]) return !!S.days[k][d]; return S.list.some(function (x) { return x.k === k && x.s <= d && d <= rsEnd(x); }); }
+  function rsToday() { var t = todayStr(); return RS_ORD.filter(function (k) { return rsOn(k, t); }); }
+  function rsLbl(k) { var x = k === "party" || k === "noap" ? null : rsCur(k); return RS_N[k] + (x ? " от " + lmDm(x.s) : ""); }
+  function rsPz() { var x = rsCur("pz"); return x && x.s <= todayStr() ? x : null; }   // паузата тече днес
+  function rsPerAct() {   // 15:53 т. 1: периодът, който тече днес (един или нищо) → { k, x } | null
+    var t = todayStr(), r = null;
+    ["pz", "ill", "vac"].forEach(function (k) { var x = rsCur(k); if (!r && x && x.s <= t && t <= rsEnd(x)) r = { k: k, x: x }; });
+    return r;
+  }
+  function rsPerOn(d) { return rsSt().list.some(function (x) { return x.s <= d && d <= rsEnd(x); }); }   // денят е в период
+  function rsClr() {   // 15:53 т. 2: ден в период — без дневен знак (периодът обяснява деня)
+    var S = rsSt(); ["party", "noap"].forEach(function (k) { Object.keys(S.days[k]).forEach(function (d) { if (rsPerOn(d)) { rsDel(S.days[k][d]); delete S.days[k][d]; } }); });
+  }
+  function normLo() {   // 16:36 (Chris): задната дата — назад до деня, от който важи сегашната норма; в 21-те дни — до началото на лога; не преди това
+    var t = todayStr(), f = ftFor(t), lo = f && f.from ? f.from : "";
+    if (lfOn() && String(F.from) > lo) lo = String(F.from);
+    if (!lo && F && F.entries && F.entries.length) lo = F.entries.map(function (e) { return String(e.entry_date || "").slice(0, 10); }).filter(Boolean).sort()[0] || "";
+    if (!lo) lo = dayPlus(t, -20);
+    return lo > t ? t : lo;
+  }
+  function pzFoodLo() {   // 16:45 (Chris): паузата — само през дни без храна: от деня след последния ден с храна (има ли днес — от днес; записаното остава)
+    var t = todayStr(), last = "";
+    ((F && F.entries) || []).forEach(function (e) { var d = String(e.entry_date || "").slice(0, 10); if (d && d <= t && d > last) last = d; });
+    return !last ? "" : last === t ? t : dayPlus(last, 1);
+  }
+  function rsLo(x, rk) {   // началото на период — от началото на нормата (normLo), след края на другите (не се застъпват); x — този, който се поправя
+    var t = todayStr(), lo = normLo();
+    rsSt().list.forEach(function (o) { if (o === x || o.s > t) return; if (rk === "ill" && o.k === "vac" && rsEnd(o) >= t) { if (o.s > lo) lo = o.s; return; }   // 16:56: болест в течаща ваканция — до началото ѝ (ваканцията се реже)
+      var e = rsEnd(o); if (e > t) e = t; e = dayPlus(e, 1); if (e > lo) lo = e; });
+    return lo > t ? t : lo;
+  }
+  function rsDayHtml(d) {   // историята: думата на причината до датата (като буквите на смяната)
+    if (!RS_ON) return "";
+    return RS_ORD.filter(function (k) { return rsOn(k, d); }).map(function (k) { return '<span class="d-dt d-ab d-rs" title="Причина: ' + RS_N[k] + '" aria-label="Причина: ' + RS_N[k] + '">' + RS_N[k] + "</span>"; }).join("");
+  }
+  function rsBtnHtml() {
+    var on = rsToday().length > 0;
+    lmFitSoon(); setTimeout(rsLockSync, 0);
+    return '<button type="button" class="lm dtb rsb' + lmCls("rs") + (on ? " on" : "") + (rsWho() ? "" : " ro") + '" id="rsBtn"' + lmA("rs") + ' data-info="rsday" aria-haspopup="dialog" aria-expanded="false" aria-controls="infoPop">' + lmIn("rs") + "</button>";
+  }
+  function rsRender() {
+    var box = document.getElementById("rsBox"); if (!box) return;
+    var b = document.getElementById("rsBtn"); if (!b) box.innerHTML = rsBtnHtml(); else lmSet(b, "rs");
+    rsLockSync();
+  }
+  function rsRows() {   // редовете: името + чиповете (.dtchip — както „Цикъл“); групите — повече храна · по-малко храна · пауза
+    var t = todayStr(), y = dayPlus(t, -1), ro = !rsWho(), A = rsPerAct();
+    function chip(rk, a, lab, on, dis) { return '<button type="button" class="dtchip' + (on ? " on" : "") + '" data-rk="' + rk + '" data-ra="' + a + '"' + (a === "e" || a === "x" ? "" : ' aria-pressed="' + !!on + '"') + (a === "s" ? ' aria-haspopup="dialog" aria-expanded="false"' : "") + (dis || ro ? ' disabled=""' : "") + ">" + lab + "</button>"; }   // „Край“ — действие (16:06), не отметка
+    return RS_K.map(function (K, i) {
+      var rk = K[0], x = K[2] === "d" ? null : rsCur(rk), h, off, no = "";
+      if (K[2] === "d") {   // 15:53 т. 2: докато тече период — сиви; денят в период (и вчерашният) — също
+        off = !!A;
+        h = chip(rk, "t", "Днес", rsOn(rk, t), off || rsPerOn(t)) + chip(rk, "y", "Вчера", rsOn(rk, y), off || rsPerOn(y));
+      } else {   // 15:53 т. 1: периодите — един или нищо
+        off = !!A && A.k !== rk && !(rk === "ill" && A.k === "vac");   // 16:56: болестта — и по време на ваканция
+        if (off) no = A.k === "pz" ? "първо „Край на паузата“" : "първо „Край“ на " + RS_N[A.k];
+        h = chip(rk, "s", x ? "от " + lmDm(x.s) : "Начало", !!x, off) + (x ? K[2] === "p" ? chip(rk, "e", x.e === t ? "до днес" : "Край", x.e === t, off || x.e === t) : chip(rk, "x", "Край на паузата", false, off) : "");   // 16:06: „Край“ — едно натискане; без период — само „Начало“
+        // 17:27 (Chris): след „Край“ — само „Начало“; датите на затворения не се показват (изглеждаше, че още тече)
+      }
+      var dq = x && RS_UI.del === rk ? '<div class="mask rsdq" role="alertdialog" aria-label="Да махна ли ' + RS_DQ[rk] + " от " + lmDm(x.s) + '?"><span>Да махна ли ' + RS_DQ[rk] + " от " + lmDm(x.s) + '?</span><button type="button" class="myes" data-rsdel="y">Да</button><button type="button" class="mno" data-rsdel="n">Не</button></div>' : "";   // 16:06: „Махни“ — питането
+      var eq = x && RS_UI.endq === rk ? '<div class="mask rsdq" role="alertdialog"><span>Днес ли свършва ' + RS_DQ[rk] + '?</span><button type="button" class="myes" data-rsendq="y">Да</button><button type="button" class="mno" data-rsendq="n">Отказ</button></div>' : "";   // 16:16: „Край“ — с потвърждение
+      var Lh = !x && K[2] !== "d" && RS_UI.hdel === rk ? rsLast(rk) : null, hq = Lh ? '<div class="mask rsdq" role="alertdialog"><span>Да махна ли ' + RS_DQ[rk] + " " + rsSpan(Lh) + '?</span><button type="button" class="myes" data-rshdel="y">Да</button><button type="button" class="mno" data-rshdel="n">Не</button></div>' : "";
+      return '<div class="dtc rsr' + (i === 2 || i === 4 ? " rsg" : "") + (off ? " rsoff" : "") + '"><span class="rsn">' + K[1] + "</span>" + h + "</div>" + dq + eq + hq + (no ? '<p class="rsno">' + no + "</p>" : "");
+    }).join("");
+  }
+  function rsLast(k) {   // 16:56: последният затворен период от вида, още в сегашната норма → може да се махне (грешка)
+    var t = todayStr(), lo = normLo(), r = null;
+    rsSt().list.forEach(function (o) { if (o.k === k && o.e && o.e < t && o.e >= lo && (!r || o.s > r.s)) r = o; });
+    return r;
+  }
+  function rsSpan(o) { return o.s === o.e ? lmDm(o.s) : lmDm(o.s) + "–" + lmDm(o.e); }
+  function rsPopSync() {   // 15:56: бележката „сами след 7 дни“ — махната
+    var p = IPOP && IPOP.pop.classList.contains("rspop") ? IPOP.pop : null; if (!p) return;
+    var c = p.querySelector(".rsc"), h = rsRows(); if (c && c.innerHTML !== h) c.innerHTML = h;
+  }
+  function rsOpen(btn) {   // = cyOpen / pzOpen
+    var same = !!IPOP && (IPOP.btn === btn || (!!IPOP.par && IPOP.par.btn === btn));
+    infoClose(false, false, !same);
+    if (same) return;
+    RS_UI.del = "";
+    var pop = document.createElement("div");
+    RS_UI.endq = ""; RS_UI.del = ""; RS_UI.hdel = "";   // 16:22: питанията — само след натискане, никога при отваряне
+    pop.className = "ipop dtpop rspop lay" + (rsWho() ? "" : " rsro"); pop.id = "infoPop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "Причина"); pop.setAttribute("data-info", "rsday"); pop.tabIndex = -1;
+    pop.innerHTML = '<div class="iph"><b class="ipht">Причина' + infoBtn("rs_info") + '</b><button type="button" class="ipx" aria-label="Затвори">' + ic("close") + "</button></div>"
+      + '<div class="rsc">' + rsRows() + "</div>";
+    document.body.appendChild(pop);
+    IPOP = { btn: btn, pop: pop, sync: rsPopSync };
+    btn.setAttribute("aria-expanded", "true");
+    infoPlace(); window.addEventListener("resize", infoPlace);
+    popFit(pop);
+    ipPush();
+    pop.querySelector(".ipx").addEventListener("click", function () { infoClose(true); });
+    pop.addEventListener("click", function (e) {   // „Начало“ → календарът; „Край“ / „Край на паузата“ — веднага (от днес); „Днес“ / „Вчера“ — веднага; „Махни“ → [Да] [Не]
+      var qh = e.target.closest && e.target.closest("[data-rshdel]");
+      if (qh) { var hk = RS_UI.hdel, hx = rsLast(hk); RS_UI.hdel = ""; if (qh.getAttribute("data-rshdel") === "y" && hx) { rsSt().list.splice(rsSt().list.indexOf(hx), 1); rsDel(hx.id); rsSync(); } else rsPopSync(); return; }   // 16:56: затвореният — махнат изцяло
+      var qe = e.target.closest && e.target.closest("[data-rsendq]");
+      if (qe) { var ek = RS_UI.endq; RS_UI.endq = ""; if (qe.getAttribute("data-rsendq") === "y") rsEndToday(ek); else rsPopSync(); return; }   // 16:16: [Да] — днес е последният ден · [Отказ] — нищо
+      var q = e.target.closest && e.target.closest("[data-rsdel]");
+      if (q) { var dk = RS_UI.del, dx = rsCur(dk); RS_UI.del = ""; if (q.getAttribute("data-rsdel") === "y" && dx) { rsSt().list.splice(rsSt().list.indexOf(dx), 1); rsDel(dx.id); rsSync(); } else rsPopSync(); return; }   // „Да“ — все едно не е било
+      var b = e.target.closest && e.target.closest(".dtchip[data-rk]"); if (!b || b.disabled || !rsWho()) return;
+      var rk = b.getAttribute("data-rk"), a = b.getAttribute("data-ra"), t = todayStr();
+      RS_UI.del = ""; RS_UI.hdel = "";
+      if (a === "h") { RS_UI.hdel = rk; rsPopSync(); return; }
+      if (a === "s") ccOpen(b, a, "rs", rk);
+      else if (a === "e" || a === "x") { RS_UI.endq = rk; rsPopSync(); }   // 16:16: първо „Днес ли свършва …?“
+      else if (a === "t" || a === "y") rsDay(rk, a === "t" ? t : dayPlus(t, -1));
+    });
+    try { pop.focus({ preventScroll: true }); } catch (x) {}
+  }
+  function rsRange(rk, k) {   // календарът — само „Начало“: от началото на нормата (16:36), след края на предишния период (15:53); паузата — и след последния ден с храна (16:45); без бъдещи
+    var t = todayStr(), lo = rsLo(rsCur(rk), rk), fl = rk === "pz" ? pzFoodLo() : "";
+    if (fl > lo) lo = fl;
+    return [lo > t ? t : lo, t];
+  }
+  function rsDone(del) {   // „Готово“ / „Махни“ от календара на „Начало“
+    if (!CC) return;
+    var sel = CC.sel, rk = CC.rk, x = rsCur(rk), S = rsSt();
+    ccClose(true);
+    if (del) { if (x) { S.list.splice(S.list.indexOf(x), 1); rsDel(x.id); rsSync(); } return; }   // 17:33: питането е било в календара → махнато изцяло
+    if (x) x.s = sel; else { x = { k: rk, s: sel, e: null }; S.list.push(x); }   // поправка на началото · нов период
+    rsPut(x);   // Т273: в базата (новият — с id от нея)
+    var V = rk === "ill" ? rsCur("vac") : null;   // 16:56: разболял се на ваканция — болестта е първа: ваканцията свършва предния ден (от първия ден — няма я)
+    if (V && sel <= rsEnd(V)) { if (sel <= V.s) { S.list.splice(S.list.indexOf(V), 1); rsDel(V.id); } else { V.e = dayPlus(sel, -1); rsPut(V); } }
+    rsClr(); rsSync();   // 15:53: дните на периода — без дневен знак
+  }
+  function rsDay(k, d) {   // 15:53 т. 3: Парти или Без апетит — не двете в един ден: другият вид за деня се заменя; „Днес“ и „Вчера“ на един вид — може
+    var S = rsSt(), D = S.days[k], o = S.days[k === "party" ? "noap" : "party"];
+    if (D[d]) { rsDel(D[d]); delete D[d]; }
+    else {
+      D[d] = "new"; if (o[d]) { rsDel(o[d]); delete o[d]; }
+      rsW("set_reason", { p_id: null, p_kind: k, p_from: d, p_to: d }).then(function (r) { if (r && r.id != null && D[d] === "new") D[d] = r.id; });   // Т273: дневните — s = e
+    }
+    rsSync();
+  }
+  function rsEndNow(k) {   // „Край“ (16:06) · „Край на паузата“ · „Не“ на въпроса — „днес вече не съм“: свършва вчера (почнал днес — няма го); остава в историята
+    var x = rsCur(k), S = rsSt(), y = dayPlus(todayStr(), -1); if (!x) return;
+    if (x.s > y) { S.list.splice(S.list.indexOf(x), 1); rsDel(x.id); } else { x.e = y; rsPut(x); }   // Т273: в базата
+    rsSync();
+  }
+  function rsEndToday(k) {   // 16:16 „Днес ли свършва …?“ [Да]: болест / ваканция — днес е последният ден; пауза — от днес пак се пише храна (последният ден е вчера)
+    rsEndNow(k);   // 16:28: [Да] — днес вече не е: чипът гасне, днешните Парти / Без апетит и другите периоди се отключват (почнал днес — няма го)
+  }
+  function rsPzEnd() { rsEndNow("pz"); }   // „Край на паузата“ — от днес
+  function rsSync() { rsRender(); rsPopSync(); calcRefresh(); }   // чипът · балонът · историята (и заключването)
+  // ── заключването при пауза: САМО записването на храна. Полето — само за четене (без клавиатура); натискане → балонът под натиснатото
+  function rsLockSync() {
+    var f = document.getElementById("f_text"), on = RS_ON && !!rsPz(); if (!f) return;
+    if (on && !f.readOnly) { f.readOnly = true; f.setAttribute("data-rslk", "1"); }
+    else if (!on && f.getAttribute("data-rslk")) { f.readOnly = false; f.removeAttribute("data-rslk"); }
+  }
+  function rsFoodEl(t, fix) {   // натиснатото записва ли храна? → то (котвата на балона) | null; fix — и ✎ на запис
+    if (!t || !t.closest) return null;
+    if (t.closest(".lmrow, .ibtn, .ipop, .tp, .vpage")) return null;   // чиповете над лога, ⓘ, балоните, часовникът и календарът — работят
+    var x = t.closest(".eatbtn"); if (x) return x;   // „Изядох“ — режимът (в „Храна“ и в кухнята)
+    if (!P.hrana || !P.hrana.contains(t)) return null;
+    x = t.closest(".lrow .lfx"); if (x) return fix ? x : null;   // ✎ на запис (днес и вчера)
+    if (!t.closest('.card.panel[data-key="log"] > .body') || t.closest("#logToday")) return null;
+    return t.closest("button, input, textarea, select, [role=tab], [data-lbar], .srch, .lgtray");   // полето, часът, „Запиши“, табовете и всичко в тях
+  }
+  function rsLockEl(t) { return RS_ON && rsPz() ? rsFoodEl(t, true) : null; }   // паузата — заключено
+  function rsAskDue() {   // 15:56: Ваканция / Болест, почнала преди днес, още не питана днес → { k, x } | null
+    if (!RS_ON || !CAN_WRITE) return null;
+    var A = rsPerAct(), t = todayStr();
+    return A && RS_Q[A.k] && A.x.s < t && !rsSt().ask[t] ? A : null;
+  }
+  function rsAskEl(t) { return rsAskDue() ? rsFoodEl(t, false) : null; }
+  function rsAskOpen(x) {   // „Активна е болест от ДД.ММ — още ли си болен?“ [Да] [Не] — механизмът на ⓘ, под натиснатото
+    var A = rsAskDue(); if (!A) return;
+    var same = !!IPOP && IPOP.btn === x;
+    infoClose(false, false, !same);
+    if (same) return;
+    var Q = RS_Q[A.k], pop = document.createElement("div");
+    pop.className = "ipop lay rsask"; pop.id = "infoPop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", RS_N[A.k]); pop.tabIndex = -1;
+    pop.innerHTML = '<div class="iph"><b>' + RS_N[A.k] + '</b><button type="button" class="ipx" aria-label="Затвори">' + ic("close") + "</button></div>"
+      + '<div class="ipbody"><p>Активна е ' + Q[0] + " от " + esc(lmDm(A.x.s)) + " — " + Q[1] + "</p>"
+      + '<div class="pext rsyn"><button type="button" class="btn" data-rsa="y">Да</button><button type="button" class="btn" data-rsa="n">Не</button></div></div>';
+    document.body.appendChild(pop);
+    IPOP = { btn: x, pop: pop, over: layUnder(x) };
+    infoPlace(); window.addEventListener("resize", infoPlace);
+    layCover(pop, IPOP.over);
+    popFit(pop);
+    ipPush();
+    pop.querySelector(".ipx").addEventListener("click", function () { infoClose(true); });   // без отговор — пита пак при следващия опит
+    pop.querySelector(".rsyn").addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-rsa]"); if (!b) return;
+      var t = todayStr(), no = b.getAttribute("data-rsa") === "n";
+      rsSt().ask[t] = true; if (A.x.id != null) rsW("ask_reason", { p_id: A.x.id, p_day: t });   // веднъж на ден (Т273: и в базата — asked)
+      infoClose(true);   // полето — с фокуса си: записът тръгва
+      if (no) rsEndNow(A.k);   // „Не“ — свършва вчера (= „Край“, 16:06)
+      if (x.isConnected && !/^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName)) x.click();   // натиснатото продължава (табът, „Изядох“ …)
+    });
+    try { pop.focus({ preventScroll: true }); } catch (x2) {}
+  }
+  function rsGateEl(t) { return rsLockEl(t) || rsAskEl(t); }
+  function rsLockOpen(x) {   // балонът — механизмът на ⓘ (под реда на натиснатото; ×, извън, Esc, „назад“)
+    var r = rsPz(); if (!r) return;
+    var same = !!IPOP && IPOP.btn === x;
+    infoClose(false, false, !same);
+    if (same) return;
+    var pop = document.createElement("div");
+    pop.className = "ipop lay rslk"; pop.id = "infoPop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "Пауза"); pop.tabIndex = -1;
+    pop.innerHTML = '<div class="iph"><b>Пауза</b><button type="button" class="ipx" aria-label="Затвори">' + ic("close") + "</button></div>"
+      + '<div class="ipbody"><p>Имаш активирана пауза от ' + esc(lmDm(r.s)) + ". Когато се върнеш, натисни „Край на паузата“.</p>"
+      + '<div class="pext"><button type="button" class="btn" data-rsend="1">Край на паузата</button></div></div>';
+    document.body.appendChild(pop);
+    IPOP = { btn: x, pop: pop, over: layUnder(x) };
+    infoPlace(); window.addEventListener("resize", infoPlace);
+    layCover(pop, IPOP.over);
+    popFit(pop);
+    ipPush();
+    pop.querySelector(".ipx").addEventListener("click", function () { infoClose(true); });
+    pop.querySelector("[data-rsend]").addEventListener("click", function () { infoClose(true); setTimeout(function () { var b = document.getElementById("rsBtn"); if (!b) return; b.click(); RS_UI.endq = "pz"; rsPopSync(); }, 0); });   // 17:57 (Chris): не маха направо — отваря балона на чипа „Причина“ с питането „Днес ли свършва паузата?“ [Да] [Отказ]
+    try { pop.focus({ preventScroll: true }); } catch (x2) {}
+  }
+  window.addEventListener("click", function (e) {   // преди всичко друго (window, улавяне): паузата — спряно; Ваканция / Болест — въпросът на деня
+    var x = rsLockEl(e.target), a = x ? null : rsAskEl(e.target); if (!x && !a) return;
+    e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    if (x) rsLockOpen(x); else rsAskOpen(a);
+  }, true);
+  ["pointerdown", "mousedown"].forEach(function (ty) {   // без фокус (клавиатура) и без „натиснато“ в аппа
+    window.addEventListener(ty, function (e) { if (!rsGateEl(e.target)) return; e.stopPropagation(); if (ty === "mousedown") e.preventDefault(); }, true);
+  });
+  window.addEventListener("focusin", function (e) { var x = rsGateEl(e.target); if (x && /^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName)) try { x.blur(); } catch (x2) {} }, true);
   document.addEventListener("click", function (e) {   // календарът: докосване извън → без промяна (както часовникът); по своя бутон — само затваря
     if (!CC || CC.pop.contains(e.target)) return;
     var b = CC.btn; ccClose(false);
@@ -15645,6 +16012,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   window.__app.t254 = function () { return { on: RCK.on, key: rcKey() }; };   // Т254: ключът — общият списък „Рецепти“ (само своят акаунт на Chris)
   window.__app.t254shr = function (a) { shrSet(a); };   // Т254: „От абонатите“ — само тестът (в базата функцията я няма)
   window.__app.t250 = function () { return { on: KU.on, key: kuKey() }; };   // Т250: ключът на кухнята и лога по черновата
+  window.__app.t273 = function () { return { t: todayStr(), on: RS_ON, rs: RS ? JSON.parse(JSON.stringify(RS)) : null, info: { cy_info: INFO.cy_info, ld_tabs: INFO.ld_tabs, rs_info: INFO.rs_info } }; };   // Т273: денят, ключът, паметта, ⓘ
   window.__app.t266 = function () { return { on: KIK.on, y: ACC_RUN ? [ACC_RUN.y0, ACC_RUN.y1, ACC_RUN.res] : null, run: ACC_RUN ? ACC_RUN.items.map(function (it) { return (it.open ? "+" : "-") + (it.n.getAttribute("data-bkx") || it.n.getAttribute("data-rmi") || it.n.getAttribute("data-fo") || it.n.getAttribute("data-ktw") || it.n.getAttribute("data-tk") || it.n.getAttribute("data-hist") || it.n.getAttribute("data-key") || "?"); }).join(",") : "" }; };   // Т270 (б): + храненията на „Режим“ (data-rmi) и папките на „Филтри“ (data-fo)   // Т266 / Т266б: ключът; движението в момента (едно, с всичките промени)   // Т266: ключът на акордеона „какво и колко“
   window.__app.t265 = function () { return { on: SQM.on, can: sqmCan(), p: SQM.p ? SQM.p.v : null, c: SQM.c ? SQM.c.q + "|" + SQM.c.ctx : null, n: SQM.n }; };   // Т265: „търсено, а липсва“
   window.__app.t257 = function () { var X = MN.x; return { on: MN.on, fitBad: MN.fitBad || null, fib: X ? X.L.map(function (o) { return [o.d, o.fib, !!o.fu]; }) : null, key: document.documentElement.classList.contains("t257k"), n: MN.n, sel: MN.sel, mside: MN.mside, eq: MN.eq, st: X ? X.st : null, fc: X ? X.fc : null, fcK: X ? X.fcK : null, lvl: X ? X.lvl : null, wl: X && X.W ? X.W.lv : null, bst: X ? !!X.bst : null, k7: K7.on, w9: X ? X.w9 || null : null, since: X ? X.since : null, startM: X ? X.startM : null, dir: X ? X.dir : null, stale: X ? X.stale : null, R: MN_R }; };   // Т257: ключът и посланието
@@ -15894,6 +16262,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     ftLoad();   // Т132
     if (COACH) mcAsk();   // Т242 етап 3: треньорът пита модела и без цел — предложението за първата цел (картите на клиента — пак само при цел, mcOk)
     dtLoad();   // Т107
+    rsLoad();   // Т273: причините (ключът — в базата)
     if (COACH) swMessages();   // Т88: известията на треньора (coach/sw.js)
     updateBadge(); updateDots();
     pushMissing();   // Т76: „липсват N“ → базата
