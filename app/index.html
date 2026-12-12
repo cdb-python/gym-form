@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.122.18">
+<meta name="version" content="v1.122.19">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -3134,10 +3134,13 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   html.t247k :is(.ipop.fitpop, .fitpg, .rgo) .fitt tr + tr td { border-top: 0; }
   /* Т262 т. 9 (Chris 10:20 „това е проблемно“ · 10:30 „да добави я към задачата“): в тъмна тема фонът и линиите на .fitt бяха смесени с #fff — светъл фон под
      светлия текст (страницата „Рецепта“, балоните Fit / БГ, „Цялата рецепта“). Както таблиците в картите и изследванията в тъмно (.card .body table, table.labt):
-     фонът — картата, рамката и линиите — тъмните; заглавният ред (--soft) и зебрата (--zebra) — както са. Светлата — непипната; „Режим“ (.rgtb, .rgmt) — както е. */
-  body.skin2.dark :is(.ipop.fitpop, .fitpg) table.fitt:not(.rgtb):not(.rgmt) { background: var(--d-card); border-color: var(--d-frame); }
-  body.skin2.dark :is(.ipop.fitpop, .fitpg) table.fitt:not(.rgtb):not(.rgmt) :is(th, td) { border-bottom-color: var(--d-line); }
-  body.skin2.dark :is(.ipop.fitpop, .fitpg) table.fitt:not(.rgtb):not(.rgmt) th { color: var(--d-th); }   /* заглавният ред — буквите като в другите таблици в тъмно (.card .body th, labt th); беше --muted (3,4:1) */
+     фонът — картата, рамката и линиите — тъмните; заглавният ред (--soft) и зебрата (--zebra) — както са. Светлата — непипната; „Режим“ (.rgtb, .rgmt) — както е.
+     поправка на счупено (Chris 12.12 13:07, андроид, тъмна лилава: страницата „Режимът“ — светъл лилав фон и бледи букви в „продукт · г“, „П · В · М · ккал · дял“ и „Общо“):
+     изключението на „Режим“ (:not(.rgtb):not(.rgmt)) пазеше таблиците в картата на кухнята (там тъмното идва от .card .body table), но страницата „Режимът“
+     (.fitpg.rgpg — вън от картите) оставаше с общия светъл фон на .fitt (Т247 Е3: color-mix(--ts 45 %, #fff)) → изключението — махнато: и „Режимът“ — като рецептите */
+  body.skin2.dark :is(.ipop.fitpop, .fitpg) table.fitt { background: var(--d-card); border-color: var(--d-frame); }
+  body.skin2.dark :is(.ipop.fitpop, .fitpg) table.fitt :is(th, td) { border-bottom-color: var(--d-line); }
+  body.skin2.dark :is(.ipop.fitpop, .fitpg) table.fitt th { color: var(--d-th); }   /* заглавният ред — буквите като в другите таблици в тъмно (.card .body th, labt th); беше --muted (3,4:1) */
   html.t247k :is(.ipop.fitpop, .fitpg, .rgo) .fitt :is(td, th):first-child { padding-left: 10px; } html.t247k :is(.ipop.fitpop, .fitpg, .rgo) .fitt :is(td, th):last-child { padding-right: 10px; }
   .rgo table.fitt th, .rgo table.fitt td { border: 0; background: none; }
   .rgo table.fitt td:first-child, .rgo table.fitt th:first-child { width: auto; }
