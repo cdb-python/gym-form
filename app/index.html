@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.123.0">
+<meta name="version" content="v1.123.1">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -2626,6 +2626,24 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   .iq .igd > p { margin: 0; }
   .iq .igd > p + p { margin-top: 4px; }
   .iq .igd > .igd-q { font-weight: var(--vu-w6, 700); }
+  /* Т274: „Ти и целта ти“ — подзаглавията (иконка + тънка черта между тях); балонът на конфликта; „Пътят ти към целта“ */
+  .fxb > .igsub { display: flex; align-items: center; gap: 2px; margin: 16px 0 2px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--accent-dark); font-weight: var(--vu-w6, 700); font-size: var(--vu-f155, 15.5px); }
+  .fxb > .igsub:first-child { margin-top: 2px; padding-top: 0; border-top: 0; }
+  .fxb > .igsub .igi svg { width: 20px; height: 20px; vertical-align: -4px; }
+  .iq .igd:has(.igd-c) { border-left-color: var(--accent); }
+  /* Т274б: редът под желаното тегло (2 реда — запазени) и карето под целите (мястото — iv2Fit); червено — конфликтът, жълто — старите пазачи */
+  .iv2sec .iq > .isv, .iv2sec .iq > .isv:empty { display: block; min-height: calc(12.5px * 1.4); line-height: 1.4; }   /* Т274б: „записано ✓“ / „не е записано“ — мястото е запазено (не мести страницата) */
+  .iq .igd.iv2w { margin-top: 6px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font-size: var(--vu-f125, 13px); line-height: 1.45; min-height: calc(2 * 1.45em); }   /* 13 px — и най-дългият текст на 2 реда при 375 */
+  .iq .igd.iv2w > .igd-bad { color: #9a3b3b; font-weight: var(--vu-w6, 700); }
+  .iq .igd.iv2w > .igd-warn2 { color: var(--warn); font-weight: var(--vu-w6, 700); }
+  .iq .igd.iv2n { box-sizing: border-box; margin-top: 10px; padding: 12px 14px; border: 0; border-radius: 14px; background: var(--soft); }
+  .iq .igd.iv2n:empty { background: none; }
+  .iq .igd.iv2n:has(.igd-bad) { background: #fdecec; color: #9a3b3b; }
+  .iq .igd.iv2n b { display: block; margin-bottom: 2px; }
+  :where(body.skin2.dark) .iq .igd.iv2w > .igd-bad, :where(body.skin2.dark) .iq .igd.iv2n:has(.igd-bad) { color: #f08a8a; }
+  :where(body.skin2.dark) .iq .igd.iv2n:has(.igd-bad) { background: rgba(240, 138, 138, 0.12); }
+  .iq .igd > .igd-c { font-weight: var(--vu-w6, 700); }
+  .iq .igd > .igd-p b { display: block; margin-bottom: 2px; }
   /* Т206 (Chris 15:55: „премахваш паразитната от останалите хронологии и акордеони където има“): без двойната черта под заглавката — във ВСИЧКИ
      истории и акордеони: първото вътре не носи горна черта (заглавката вече има долна) */
   .card.panel > .body > .acc > :first-child, .card.panel > .body > :first-child { border-top-color: transparent; }
@@ -3713,6 +3731,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     bgdishes: '<path d="M5 10.6h14v6.8a2.2 2.2 0 0 1-2.2 2.2H7.2A2.2 2.2 0 0 1 5 17.4Z"></path><path d="M3 12.8h2M19 12.8h2"></path><path d="M5.4 8.4c1.8-1.3 4-2 6.6-2s4.8.7 6.6 2"></path><path d="M12 4.4v2"></path>',
     soupbowl: '<path d="M3.4 11.4h17.2"></path><path d="M4.6 11.4a7.4 7.4 0 0 0 14.8 0"></path><path d="M9.2 20.4h5.6"></path><path d="M8.6 8.6c-.9-.8-.9-1.6 0-2.4s.9-1.6 0-2.4"></path><path d="M12 8.6c-.9-.8-.9-1.6 0-2.4s.9-1.6 0-2.4"></path><path d="M15.4 8.6c-.9-.8-.9-1.6 0-2.4s.9-1.6 0-2.4"></path>',   // черновата 05.12 (Chris 22:13–22:15): „Рецепти“ — купа с пара, от листа с иконите (JtPAa1NLp98NjEXny8swEy, кухнята)
     mybox: '<path d="M12 3.2l7.6 4.3v9L12 20.8l-7.6-4.3v-9Z"></path><path d="M4.4 7.5 12 11.8l7.6-4.3"></path><path d="M12 11.8v9"></path>',   // „Моите“ — кутия, от листа
+    ivme: '<circle cx="12" cy="8.5" r="3.6"></circle><path d="M5 20c.8-3.8 3.6-5.8 7-5.8s6.2 2 7 5.8"></path>',   // Т274: „За теб“ (черновата infografiki/forma_celta)
+    ivbody: '<path d="M8 3v18M8 6h3M8 10h4M8 14h3M8 18h4"></path><path d="M16 5v14M14 7l2-2 2 2M14 17l2 2 2-2"></path>',   // Т274: „Тялото ти днес“ (черновата)
     goal: '<circle cx="12" cy="12" r="8.6"></circle><circle cx="12" cy="12" r="5.2"></circle><circle cx="12" cy="12" r="1.8"></circle>',
     habits: '<path d="M4.5 9.5h11v5a5.5 5.5 0 0 1-5.5 5.5A5.5 5.5 0 0 1 4.5 14.5Z"></path><path d="M15.5 11h1.2a2.6 2.6 0 0 1 0 5.2h-1.4"></path><path d="M8 3.5c-.9 1 .9 2 0 3M11.5 3.5c-.9 1 .9 2 0 3"></path>',
     health: '<path d="M5 3.5h2M14 3.5h2"></path><path d="M6 3.5v5a4.5 4.5 0 0 0 9 0v-5"></path><path d="M10.5 13v2.5a4.5 4.5 0 0 0 9 0V13"></path><circle cx="19.5" cy="11" r="2"></circle>',
@@ -6861,6 +6881,69 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   INTAKE_Q.forEach(function (g) { if (g[0] === "Тренировки") g[1].forEach(function (q) { TRAIN_K[q[0]] = 1; }); });
   // смесените въпроси — с други думи, докато тренировките са скрити: [въпросът във формата, краткото име в историята, подсказката (ако се сменя)]
   var TRAIN_ALT = { smeni_ritym: ["Кога ставаш и кога спиш на всеки тип ден?", "Сън по смени", "Накратко по тип ден — будене и сън."], prekysvaniya: ["Колко често прекъсваш режима?", "Прекъсвания на режима"] };
+  // ════════ Т274 (Chris 13.12 13:45–14:28, DEC-0294; ключът intake_v2 — първо само Chris): „Форма за данни“ — „Ти и целта ти“ и новата цел ════════
+  //   При ключа: „Каква е целта“ + „Основни данни“ → ЕДНА секция „Ти и целта ти“ (без вложени акордеони; три подзаглавия: За теб · Тялото ти днес · Целта);
+  //   цикълът, менопаузата, бременността, hormonalna → най-долу в „Здраве“ (REVEAL zheniBlok — както са). „Какво търсиш“ (zhelan_izhod — пакетът на
+  //   тренировките, Т72) и всички други секции — без промяна. СЪЩИТЕ ключове → броенето (intakeTally, „попълнено X от Y“, „липсват N“, pushMissing),
+  //   автозаписът, „Промени в отговорите“, видяното при треньора (по ключовете на секцията) — същите; danni:ig_N — от сегашната подредба (intakeMissing).
+  //   Целите (cel): 5 — „Форма и изчистване“ (старите „Форма и тонус“ / „Изчистване (рекомпозиция)“ се показват така), „Сила и издръжливост“ (нова);
+  //   под избраната — „Пътят ти към целта“ (ПРЕДЛОЖЕНИЕ — чака Chris). Под желаното тегло — винаги „С N кг под / над сегашното (T кг).“ / „Колкото сегашното“.
+  //   Конфликтът цел ↔ желано тегло (IGD_EQ — 2,5 %) БЛОКИРА: целта не се записва (изборът се връща, балон под целите); желаното тегло не се записва
+  //   („не е записано“, балон под него), докато не се поправи или целта не стане съвместима (тогава — и двете). „Тегло сега“ — винаги; при конфликт —
+  //   балонът под целта. Старите пазачи (ИТМ < 18,5, разлика > 15 %) — остават; редовете ok/w + „Кое е по-важно …?“ — заменени.
+  //   intake_v2(p_token) / coach_intake_v2(p_client_id) → true; false / няма я / грешка → формата както преди. Огледалото — новото, само за четене.
+  var IV2 = false, IV2C = { cel: "" , w: "" };   // IV2C — балоните: целта (изборът, върнат) · желаното тегло (чака)
+  var IV2_CEL = ["Сваляне на килограми", "Форма и изчистване", "Качване на мускулна маса", "Сила и издръжливост", "Здраве и енергия"];
+  var IV2_OLDCEL = { "Форма и тонус": "Форма и изчистване", "Изчистване (рекомпозиция)": "Форма и изчистване" };
+  var IV2_PATH = {   // одобрено — Chris 13.12 15:08 „текстовете са добре“ (черновата infografiki/forma_celta; approvals: info-iv2-path)
+    "Сваляне на килограми": "Храната се води към по-ниско тегло. Първите 3–4 седмици след анализа — по-голям дефицит, за да видиш резултат рано; после по-лек, за да го задържиш. Белтъкът остава висок.",
+    "Форма и изчистване": "Теглото остава около сегашното. Храната е около поддръжката или с лек дефицит, белтъкът — висок; напредъкът се гледа по талията и силата, не само по кантара.",
+    "Качване на мускулна маса": "Малко повече храна от поддръжката, заедно със силова тренировка. Теглото се качва бавно, за да е мускул, а не мазнини.",
+    "Сила и издръжливост": "Храна за тренировките: около поддръжката, повече въглехидрати около тренировката, белтъкът — висок. Не се реже силно, за да не падат силата и издръжливостта.",
+    "Здраве и енергия": "Без натиск върху кантара: качество на храната, ритъм, белтък и фибри. Ако желаното тегло е по-ниско от сегашното — сваляме бавно."
+  };
+  var IV2_SUB = { ime: ["За теб", "ivme"], visochina: ["Тялото ти днес", "ivbody"], zhelano_teglo: ["Целта", "goal"] };   // подзаглавията в „Ти и целта ти“
+  var INTAKE_Q0 = INTAKE_Q.slice(), CEL_O0 = INTAKE_F.cel.o.slice();
+  var INTAKE_Q2 = (function () {
+    var by = {}, all = {};
+    INTAKE_Q0.forEach(function (g) { by[g[0]] = g; g[1].forEach(function (q) { all[q[0]] = q; }); });
+    function pick(ks) { return ks.map(function (k) { return all[k]; }); }
+    return [by["Какво търсиш"],
+      ["Ти и целта ти", pick(["ime", "pol", "godina_razhdane", "visochina", "teglo", "taliya", "hansh", "teglo_trend", "teglo_promyana", "zhelano_teglo", "cel", "motivaciya"]), "goal"],
+      by["Ежедневие и активност"], by["Навици"],
+      ["Здраве", by["Здраве"][1].concat(pick(["cikyl", "menopauza", "bremennost", "hormonalna"])), by["Здраве"][2]],
+      by["Хранене"], by["Тренировки"], by["Сън и възстановяване"]];
+  })();
+  function iv2KeysOf(Q) { return Q.reduce(function (a, g) { return a.concat(g[1].map(function (q) { return q[0]; })); }, []); }
+  if (iv2KeysOf(INTAKE_Q2).slice().sort().join() !== iv2KeysOf(INTAKE_Q0).slice().sort().join()) INTAKE_Q2 = INTAKE_Q0.slice();   // пазачът: същите ключове или нищо
+  function celV2(v) { return IV2 && IV2_OLDCEL[v] ? IV2_OLDCEL[v] : v; }
+  function iv2Apply(on) {
+    IV2 = !!on; INTAKE_Q.length = 0; (IV2 ? INTAKE_Q2 : INTAKE_Q0).forEach(function (g) { INTAKE_Q.push(g); });
+    INTAKE_F.cel.o = (IV2 ? IV2_CEL : CEL_O0).slice(); IV2C = { cel: "", w: "" };
+  }
+  function iv2Load() {   // при отварянето: клиентът и „като клиента“ — по токена; треньорът (?c=) — по client_id
+    if (!COACH && !token) return;
+    var q; try { q = COACH ? sb.rpc("coach_intake_v2", { p_client_id: COACH_CID }) : sb.rpc("intake_v2", { p_token: token }); } catch (x) { return; }
+    safe(Promise.resolve(q)).then(function (r) {
+      var on = !!r && !r.error && r.data === true; if (on === IV2) return;
+      iv2Apply(on);
+      if (P.danni && P.danni.innerHTML) renderDanni();
+      if (START) renderNachalo(); else refreshNow();   // „Допълни формата · липсват N“ — danni:ig_N по новата подредба
+      pushMissing();
+    });
+  }
+  function iv2N(x) { return String(Math.round(x * 10) / 10).replace(".", ","); }
+  function iv2Conflict(c, w, t) {   // целта × желаното тегло спрямо сегашното (2,5 %) → текстът на конфликта | ""
+    if (!(w > 0) || !(t > 0)) return "";
+    var d = (w - t) / t, kg = Math.abs(w - t), thr = iv2N(t * IGD_EQ);
+    if (c === "Сваляне на килограми" && d > -IGD_EQ) return "Целта е сваляне, а желаното тегло (" + iv2N(w) + " кг) не е под сегашното (" + iv2N(t) + " кг) с поне " + thr + " кг. Поправи желаното тегло или избери друга цел.";
+    if (c === "Качване на мускулна маса" && d < -IGD_EQ) return "Целта е качване на мускулна маса, а желаното тегло е с " + iv2N(kg) + " кг под сегашното. Поправи желаното тегло или избери „Сваляне на килограми“.";
+    if ((c === "Форма и изчистване" || c === "Сила и издръжливост") && Math.abs(d) > IGD_EQ)
+      return "„" + c + "“ е около сегашното тегло, а желаното е с " + iv2N(kg) + " кг " + (d < 0 ? "под" : "над") + " него. Поправи желаното тегло или избери „" + (d < 0 ? "Сваляне на килограми" : "Качване на мускулна маса") + "“.";
+    return "";
+  }
+  function iv2Now(d) { var lw = lastWeight(); return igdNum(d.teglo, 25, 350) || (lw ? igdNum(lw.w, 25, 350) : null); }   // сегашното — „Тегло сега“, иначе последното от „Мерки“ (както igdLines)
+  function iv2Sub(g, k) { var x = IV2 && g[0] === "Ти и целта ти" ? IV2_SUB[k] : null; return x ? '<div class="igsub"><span class="igi" aria-hidden="true">' + ic(x[1]) + "</span>" + esc(x[0]) + "</div>" : ""; }
   function qHint(k) { var f = INTAKE_F[k] || {}; return !TRAIN_ON && TRAIN_ALT[k] && TRAIN_ALT[k][2] || f.h; }
   function ivTrainOff(k) { return !TRAIN_ON && !!TRAIN_K[k]; }
   function qLabel(k) { return !TRAIN_ON && TRAIN_ALT[k] ? TRAIN_ALT[k][0] : QLABEL[k]; }
@@ -6986,7 +7069,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       + "</div>";
   }
   function fieldHtml(k, label) {
-    var f = INTAKE_F[k] || { t: "text" }, v = IN.data[k], id = "if_" + k, dis = IN.ro ? " disabled" : "", h;
+    var f = INTAKE_F[k] || { t: "text" }, v = k === "cel" ? celV2(IN.data[k]) : IN.data[k], id = "if_" + k, dis = IN.ro ? " disabled" : "", h;   // Т274: старата цел — с новото име
     var choice = f.t === "radio" || f.t === "check" || f.t === "areas";
     h = '<div class="iq" data-key="iq_' + k + '" data-k="' + k + '"' + (ivVisible(k) ? "" : " hidden") + ">"
       + (ivMiss(k) ? IMISS : "")   // Т69: „липсва“ вдясно горе; заглавието го обтича
@@ -7030,6 +7113,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function igdNum(v, lo, hi) { var t = String(v == null ? "" : v).trim().replace(",", "."); if (!/^\d+(\.\d+)?$/.test(t)) return null; var n = Number(t); return n >= lo && n <= hi ? n : null; }
   function igdLines(k, d) {
     d = d || IN.data;
+    if (IV2) return iv2Lines(k, d);
     var des = igdNum(d.zhelano_teglo, 25, 350); if (des == null) return [];
     var lw = lastWeight(), now = igdNum(d.teglo, 25, 350) || (lw ? igdNum(lw.w, 25, 350) : null), h = igdNum(d.visochina, 100, 250), out = [];
     if (k === "zhelano_teglo") {
@@ -7041,11 +7125,63 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     }
     return out;
   }
-  function igdInner(k, d) { return igdLines(k, d).map(function (x) { return '<p class="igd-' + x[0] + '">' + esc(x[1]) + "</p>"; }).join(""); }
-  function igdBoxHtml(k) { if (k !== "zhelano_teglo" && k !== "cel") return ""; var h = igdInner(k); return '<div class="igd" data-igd="' + k + '"' + (h ? "" : " hidden") + ">" + h + "</div>"; }
+  // Т274б (Chris 14:47–15:08, черновата): БЕЗ БАЛОНИ, нищо не мести страницата. Под желаното тегло — ЕДИН ред (най-много 2 реда, мястото — запазено):
+  //   по приоритет: конфликтът с целта (ЧЕРВЕНО, кратко) → ИТМ при желаното под 18,5 (ЖЪЛТО) → разлика над 15 % (ЖЪЛТО) → обикновената разлика. Под целите —
+  //   ЕДНО каре: „Пътят ти към целта“; избор в конфликт → ЧЕРВЕНО „Не пасва с желаното тегло“ + дългият текст (изборът — върнат). Мястото на карето —
+  //   колкото най-дългия му текст при тази ширина (iv2Fit — при отваряне на секцията, в accRun, и при смяна на ширината).
+  function iv2Cel() { var r = document.querySelector('#intakeForm .iq[data-k="cel"]'); return r ? ivRead(r) : celV2(IN.data.cel); }   // приетата цел (избраната във формата)
+  function iv2Short(c, des, now) {   // кратко — в реда под теглото
+    var df = des - now, thr = iv2N(now * IGD_EQ), base = Math.abs(df) < 0.05 ? "Колкото сегашното (" + iv2N(now) + " кг)." : "С " + iv2N(Math.abs(df)) + " кг " + (df < 0 ? "под" : "над") + " сегашното (" + iv2N(now) + " кг).";
+    if (!iv2Conflict(c, des, now)) return "";
+    return base + (c === "Сваляне на килограми" ? " За сваляне — поне " + thr + " кг под него." : c === "Качване на мускулна маса" ? " За качване — не повече от " + thr + " кг под него." : " За „" + c + "“ — до " + thr + " кг разлика.");
+  }
+  function iv2Lines(k, d) {
+    var out = [], S0 = IN.data;
+    if (k === "zhelano_teglo") {
+      var des = igdNum(d.zhelano_teglo, 25, 350), now = iv2Now(d), h = igdNum(d.visochina, 100, 250);
+      if (des == null || !now) return out;
+      var df = des - now, base = Math.abs(df) < 0.05 ? "Колкото сегашното (" + iv2N(now) + " кг)." : "С " + iv2N(Math.abs(df)) + " кг " + (df < 0 ? "под" : "над") + " сегашното (" + iv2N(now) + " кг).";
+      var cf = iv2Short(iv2Cel(), des, now), bmi = h ? des / (h / 100) / (h / 100) : 0, big = Math.abs(df) / now;
+      if (cf) out.push(["bad", cf]);
+      else if (bmi > 0 && bmi < 18.5) out.push(["warn2", base + " ИТМ при желаното — " + iv2N(bmi) + ", под 18,5."]);
+      else if (big > 0.15) out.push(["warn2", base.replace(/\.$/, "") + " — " + Math.round(big * 100) + " %, голяма промяна, отнема време."]);
+      else out.push(["h", base]);
+    } else if (k === "cel") {
+      var c = celV2(S0.cel);
+      if (IV2C.cel) out.push(["bad", IV2C.cel]); else if (c && IV2_PATH[c]) out.push(["p", IV2_PATH[c]]);
+    }
+    return out;
+  }
+  function iv2Html(k, x) {   // редът / карето
+    if (k === "cel") return '<p class="igd-' + x[0] + '"' + (x[0] === "bad" ? ' role="alert"' : "") + "><b>" + (x[0] === "bad" ? "Не пасва с желаното тегло" : "Пътят ти към целта") + "</b>" + esc(x[1]) + "</p>";
+    return '<p class="igd-' + x[0] + '">' + esc(x[1]) + "</p>";
+  }
+  var IV2FW = 0;
+  function iv2Fit(force) {   // карето под целите — мястото на най-дългия му текст при тази ширина (смяната не мести страницата)
+    if (!IV2) return;
+    var bx = document.querySelector('#intakeForm .igd[data-igd="cel"]'); if (!bx || !bx.getClientRects().length) return;
+    var w = Math.round(bx.getBoundingClientRect().width); if (!force && w === IV2FW && bx.style.minHeight) return; IV2FW = w;
+    var keep = bx.innerHTML, mx = 0, L = IV2_CEL.map(function (c) { return ["p", IV2_PATH[c]]; }).concat([
+      ["bad", iv2Conflict("Форма и изчистване", 87.5, 100)], ["bad", iv2Conflict("Сила и издръжливост", 112.5, 100)], ["bad", iv2Conflict("Качване на мускулна маса", 87.5, 100)], ["bad", iv2Conflict("Сваляне на килограми", 112.5, 100)]]);
+    bx.style.minHeight = "";
+    L.forEach(function (x) { bx.innerHTML = iv2Html("cel", x); mx = Math.max(mx, bx.getBoundingClientRect().height); });
+    bx.innerHTML = keep; bx.style.minHeight = Math.ceil(mx) + "px";
+    var wr = document.querySelector('#intakeForm .igd[data-igd="zhelano_teglo"]');   // и редът под теглото: 2 реда (CSS); на тесен екран — колкото най-дългия му текст (нищо не мърда)
+    if (wr && wr.getClientRects().length) {
+      var wk = wr.innerHTML, wm = 0, B = "С 25,5 кг под сегашното (175,5 кг)", W2 = [B + ". За качване — не повече от 4,4 кг под него.", B.replace("под", "над") + ". За „Форма и изчистване“ — до 4,4 кг разлика.", B.replace("под", "над") + ". За „Сила и издръжливост“ — до 4,4 кг разлика.",
+        B.replace("под", "над") + ". За сваляне — поне 4,4 кг под него.", B + ". ИТМ при желаното — 17,7, под 18,5.", B + " — 15 %, голяма промяна, отнема време."];
+      wr.style.minHeight = "";
+      W2.forEach(function (x) { wr.innerHTML = '<p class="igd-bad">' + esc(x) + "</p>"; wm = Math.max(wm, wr.getBoundingClientRect().height); });
+      wr.innerHTML = wk; wr.style.minHeight = Math.ceil(wm) + "px";
+    }
+  }
+  window.addEventListener("resize", function () { if (IV2) iv2Fit(); });
+  function igdInner(k, d) { if (IV2) return igdLines(k, d).map(function (x) { return iv2Html(k, x); }).join(""); return igdLines(k, d).map(function (x) { return '<p class="igd-' + x[0] + '"' + (x[0] === "c" ? ' role="alert"' : "") + ">" + (x[0] === "p" ? "<b>Пътят ти към целта</b> " : "") + esc(x[1]) + "</p>"; }).join(""); }
+  function igdBoxHtml(k) { if (k !== "zhelano_teglo" && k !== "cel") return ""; var h = igdInner(k); if (IV2) return '<div class="igd ' + (k === "cel" ? "iv2n" : "iv2w") + '" data-igd="' + k + '" aria-live="polite">' + h + "</div>"; return '<div class="igd" data-igd="' + k + '"' + (h ? "" : " hidden") + ">" + h + "</div>"; }   // Т274б: при ключа — винаги на мястото си (без hidden)
   function igdSync(d) {   // на място: след всяка смяна във формата (ivReveal) — и при теглото от „Мерки“ (формата се рисува наново)
     var form = document.getElementById("intakeForm"); if (!form) return;
-    Array.prototype.forEach.call(form.querySelectorAll(".igd[data-igd]"), function (b) { var h = igdInner(b.getAttribute("data-igd"), d); if (b.innerHTML !== h) b.innerHTML = h; b.hidden = !h; });
+    Array.prototype.forEach.call(form.querySelectorAll(".igd[data-igd]"), function (b) { var h = igdInner(b.getAttribute("data-igd"), d); if (b.innerHTML !== h) b.innerHTML = h; b.hidden = !h && !IV2; });   // Т274б: при ключа — мястото остава
+    if (IV2) iv2Fit();
   }
   // Т69 (Chris 19:15): знакът „липсва“ на реда — като брояча на групата; изчезва, щом отговорът е записан (или въпросът се скрие)
   var IMISS = '<span class="imiss">липсва</span>';
@@ -7067,8 +7203,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       if (!igShown(g)) return;   // Т72: без празна карта и без „✓“; gi остава индексът в INTAKE_Q → „danni:ig_N“ сочи същия раздел
       var c = igCnt(g[1].map(function (q) { return q[0]; }));
       var isl = seenLine(null, wAt(inWroteAt(g[1].map(function (q) { return q[0]; }))));   // Т147: при треньора — кога е писал в раздела
-      html += '<details class="fx' + (isl ? " hasr" : "") + '" data-key="ig_' + gi + '"><summary>' + (isl ? '<span class="seenrow">' + isl + "</span>" : "") + igTitle(g[0], g[2]) + '<span class="cnt' + (c.ok ? " igok" : "") + '" id="igc_' + gi + '"' + igCntAttrs(c) + ">" + esc(c.txt) + "</span></summary>"
-        + '<div class="fxb">' + g[1].map(function (q) { return fieldHtml(q[0], qLabel(q[0])); }).join("") + "</div></details>";
+      html += '<details class="fx' + (isl ? " hasr" : "") + (IV2 && g[0] === "Ти и целта ти" ? " iv2sec" : "") + '" data-key="ig_' + gi + '"><summary>' + (isl ? '<span class="seenrow">' + isl + "</span>" : "") + igTitle(g[0], g[2]) + '<span class="cnt' + (c.ok ? " igok" : "") + '" id="igc_' + gi + '"' + igCntAttrs(c) + ">" + esc(c.txt) + "</span></summary>"
+        + '<div class="fxb">' + g[1].map(function (q) { return iv2Sub(g, q[0]) + fieldHtml(q[0], qLabel(q[0])); }).join("") + "</div></details>";   // Т274: + подзаглавията (при ключа)
     });
     return html + "</div>";
   }
@@ -7099,7 +7235,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function ivStatus(row, st) {
     var s = row.querySelector(":scope > .isv");
     s.className = "isv" + (st ? " " + st : "");
-    s.textContent = st === "ok" ? "записано ✓" : st === "err" ? "не се записа — опитай пак" : st === "pend" ? "записва се…" : "";
+    s.textContent = st === "ok" ? "записано ✓" : st === "err" ? "не се записа — опитай пак" : st === "pend" ? "записва се…" : st === "no" ? "не е записано" : "";   // Т274: „не е записано“ — желаното тегло в конфликт с целта
   }
   function ivSame(row) { var k = row.getAttribute("data-k"); return JSON.stringify(ivRead(row)) === JSON.stringify(ivNorm(IN.data[k])); }
   function ivQueue(row, now) {
@@ -7113,6 +7249,12 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var k = row.getAttribute("data-k"), st = IS[k] || (IS[k] = {}), v = ivRead(row);
     clearTimeout(st.t); st.t = null;
     if (st.busy) { st.again = true; return; }
+    if (IV2 && k === "zhelano_teglo") {   // Т274: конфликт с целта (приетата — избраната във формата) → не се записва, балонът под теглото
+      var cel2 = iv2Cel(), dd2 = Object.assign({}, IN.data); dd2.teglo = iv2Typed("teglo", dd2.teglo);
+      var cw = v == null ? "" : iv2Conflict(cel2, igdNum(v, 25, 350), iv2Now(dd2));
+      IV2C.w = cw; igdSync(iv2D());
+      if (cw) { ivStatus(row, "no"); return; }
+    }
     if (ivSame(row) && !st.err) { ivStatus(row, st.saved ? "ok" : ""); return; }
     st.busy = true;
     wr("save_intake_field", { p_token: token, p_key: k, p_value: v }).then(function (res) {
@@ -7127,6 +7269,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       if (st.again) { st.again = false; ivPush(row); }
     });
   }
+  function iv2Typed(k, dflt) { var el = document.querySelector('#intakeForm .iq[data-k="' + k + '"] input'); return el ? ivNorm(el.value) : dflt; }   // Т274: написаното (и незаписаното)
+  function iv2D() { var d = Object.assign({}, IN.data); d.zhelano_teglo = iv2Typed("zhelano_teglo", d.zhelano_teglo); d.teglo = iv2Typed("teglo", d.teglo); return d; }
   function ivReveal(d) {
     var form = document.getElementById("intakeForm"); if (!form) return;
     Array.prototype.forEach.call(form.querySelectorAll(".iq[data-k]"), function (r) {   // Т69
@@ -7176,12 +7320,22 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       }
       if (t.hasAttribute("data-area")) { var sub = row.querySelector('[data-sub="' + t.getAttribute("data-area") + '"]'); if (sub) mvFlip(row.closest("details.fx") || row, function () { sub.hidden = !t.checked; if (t.checked) agSoon(sub); }); }   // Т247 Е2: разгъване (средно)
       if (nk === "lek_klas") { var dl = Object.assign({}, IN.data); dl.lek_klas = ivRead(row); ivReveal(dl); }   // Т90: „липсва“ при лекарствата — веднага
+      if (IV2 && nk === "cel" && t.type === "radio") {   // Т274: целта спрямо написаното тегло (и незаписаното)
+        var dc = iv2D(), cc2 = iv2Conflict(t.value, igdNum(dc.zhelano_teglo, 25, 350), iv2Now(dc));
+        if (cc2) {   // не се записва: изборът — на предишния, балонът под целите
+          var pv = celV2(IN.data.cel); Array.prototype.forEach.call(row.querySelectorAll("input[type=radio]"), function (x) { x.checked = x.value === pv; });
+          IV2C.cel = cc2; igdSync(iv2D()); return;
+        }
+        IV2C.cel = "";
+        if (IV2C.w) { var wr2 = form.querySelector('.iq[data-k="zhelano_teglo"]'); if (wr2) setTimeout(function () { ivPush(wr2); }, 0); }   // чакащото тегло — сега пасва → записва се
+      }
       if (t.type === "radio" && !t.hasAttribute("data-ar")) { var d = Object.assign({}, IN.data); d[row.getAttribute("data-k")] = ivRead(row); mvFlip(row.closest("details.fx") || row.parentElement, function () { ivReveal(d); }); }   // Т247 Е2: зависимите — разгъване (средно)   // зависимите въпроси се показват веднага
       ivQueue(row, true);
     });
     form.addEventListener("input", function (e) {
       var t = e.target, row = t.closest(".iq[data-k]");
       if (!row || t.type === "radio" || t.type === "checkbox") return;
+      if (IV2 && /^(zhelano_teglo|teglo)$/.test(row.getAttribute("data-k"))) { IV2C.cel = ""; igdSync(iv2D()); }   // Т274: „С N кг под / над …“ — веднага; върнатият избор на цел — вече не (под целта — конфликтът на записаното, ако има)
       ivQueue(row, false);
     });
     form.addEventListener("focusout", function (e) {
@@ -15684,6 +15838,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     });
     // крайната подредба — приложена и измерена в същия ход (не се рисува)
     items.forEach(function (it) { boxSet(it.b, null); setOpen(it.n, it.open); });
+    if (IV2) iv2Fit();   // Т274б: „Ти и целта ти“ се отваря → мястото на карето под целите — преди мерането
     items.forEach(function (it) { it.to = it.open ? boxOf(it.b) : ACC_ZERO; });
     var H1 = accFlow(), max = maxScroll(), y1 = y0;
     if (sc && sc.y != null) y1 = sc.y;
@@ -16022,6 +16177,10 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   window.__app.t254 = function () { return { on: RCK.on, key: rcKey() }; };   // Т254: ключът — общият списък „Рецепти“ (само своят акаунт на Chris)
   window.__app.t254shr = function (a) { shrSet(a); };   // Т254: „От абонатите“ — само тестът (в базата функцията я няма)
   window.__app.t250 = function () { return { on: KU.on, key: kuKey() }; };   // Т250: ключът на кухнята и лога по черновата
+  window.__app.t274 = function () {   // Т274: ключът; броенето по двете подредби за едни и същи данни (за проверката „същите числа“)
+    function miss(Q, d) { var n = 0, first = -1; Q.forEach(function (g, gi) { var t = intakeTally(g[1].map(function (q) { return q[0]; }), d); n += t.miss; if (t.miss && first < 0) first = gi; }); return { n: n, group: first }; }
+    return { on: IV2, titles: INTAKE_Q.map(function (g) { return g[0]; }), cmp: function (d) { d = d || IN.data; var a = intakeTally(iv2KeysOf(INTAKE_Q0), d), b = intakeTally(iv2KeysOf(INTAKE_Q2), d); return { old: [a.got, a.total, miss(INTAKE_Q0, d).n], v2: [b.got, b.total, miss(INTAKE_Q2, d).n] }; }, data: JSON.parse(JSON.stringify(IN.data)), apply: function (on) { iv2Apply(on); if (P.danni && P.danni.innerHTML) renderDanni(); if (START) renderNachalo(); else refreshNow(); } };
+  };
   window.__app.t273 = function () { return { t: todayStr(), on: RS_ON, f: RS_F, rs: RS ? JSON.parse(JSON.stringify(RS)) : null, info: { cy_info: INFO.cy_info, ld_tabs: INFO.ld_tabs, rs_info: INFO.rs_info } }; };   // Т273: денят, ключът, паметта, ⓘ
   window.__app.t266 = function () { return { on: KIK.on, y: ACC_RUN ? [ACC_RUN.y0, ACC_RUN.y1, ACC_RUN.res] : null, run: ACC_RUN ? ACC_RUN.items.map(function (it) { return (it.open ? "+" : "-") + (it.n.getAttribute("data-bkx") || it.n.getAttribute("data-rmi") || it.n.getAttribute("data-fo") || it.n.getAttribute("data-ktw") || it.n.getAttribute("data-tk") || it.n.getAttribute("data-hist") || it.n.getAttribute("data-key") || "?"); }).join(",") : "" }; };   // Т270 (б): + храненията на „Режим“ (data-rmi) и папките на „Филтри“ (data-fo)   // Т266 / Т266б: ключът; движението в момента (едно, с всичките промени)   // Т266: ключът на акордеона „какво и колко“
   window.__app.t265 = function () { return { on: SQM.on, can: sqmCan(), p: SQM.p ? SQM.p.v : null, c: SQM.c ? SQM.c.q + "|" + SQM.c.ctx : null, n: SQM.n }; };   // Т265: „търсено, а липсва“
@@ -16273,6 +16432,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (COACH) mcAsk();   // Т242 етап 3: треньорът пита модела и без цел — предложението за първата цел (картите на клиента — пак само при цел, mcOk)
     dtLoad();   // Т107
     rsLoad();   // Т273: причините (ключът — в базата)
+    iv2Load();   // Т274: „Форма за данни“ — „Ти и целта ти“ (ключът intake_v2)
     if (COACH) swMessages();   // Т88: известията на треньора (coach/sw.js)
     updateBadge(); updateDots();
     pushMissing();   // Т76: „липсват N“ → базата
