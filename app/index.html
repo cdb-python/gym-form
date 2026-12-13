@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.124.0">
+<meta name="version" content="v1.124.1">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -3651,7 +3651,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   html.nk2 .card.panel.ldday.mz .mz-stc .ic.nk2-ic { width: 13px; height: 13px; vertical-align: -2px; margin-right: 4px; stroke-width: 1.8; }
   /* гърбът: 7 · 14 · 21 — три плоски бутона (черновата 19:44: като навсякъде в аппа — избраното със сивата заливка на избора) */
   html.nk2 .card.panel.ldday.mz .nk2-seg { display: inline-flex; gap: 3px; margin: -3px 3px; vertical-align: middle; }
-  html.nk2 .card.panel.ldday.mz .nk2-sb { min-width: 24px; height: 20px; padding: 0 5px; border: 1px solid var(--mzrim, var(--border)); border-radius: 6px; background: var(--card); color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; box-shadow: none; cursor: pointer; }
+  html.nk2 .card.panel.ldday.mz .nk2-sb { min-width: 24px; height: 20px; padding: 0 5px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; box-shadow: none; cursor: pointer; }
   html.nk2 .card.panel.ldday.mz .nk2-sb.nk2-on { background: var(--g-sel, #dcdcdc); border-color: var(--g-sel, #dcdcdc); color: var(--ink); }
   /* стълбовете в цвят; линиите на нормата и средното — 1 px */
   html.nk2 .card.panel.ldday.mz .mz-bar.nk2-gn { background: var(--nk2-ok); }
@@ -3659,7 +3659,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   html.nk2 .card.panel.ldday.mz .mz-bx .mz-tl, html.nk2 .card.panel.ldday.mz .mz-bx .mz-al { border-top-width: 1px; }
   /* „Сметката“ и „Как ядеш“ — табличката (черновата 18:26–18:33): видими черти, втората колона — по дясната стена */
   html.nk2 .card.panel.ldday.mz .mz-cl2.nk2-tb { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0; margin-top: 6px; }
-  html.nk2 .card.panel.ldday.mz .mz-cl2.nk2-tb > span { padding: 6px 0; font-size: 14px; line-height: 1.35; border-top: 1px solid var(--mzrim, var(--line)); font-weight: 400; color: var(--ink); text-align: left; white-space: normal; }
+  html.nk2 .card.panel.ldday.mz .mz-cl2.nk2-tb > span { padding: 6px 0; font-size: 14px; line-height: 1.35; border-top: 1px solid var(--line);   /* 21:27 (Chris; A-031): чертите — в цвета на темата, като „Нормата и изяденото“ (.ln-tb) */ font-weight: 400; color: var(--ink); text-align: left; white-space: normal; }
   html.nk2 .card.panel.ldday.mz .mz-cl2.nk2-tb > span:nth-child(odd) { font-weight: 700; padding-right: 10px; white-space: nowrap; }
   html.nk2 .card.panel.ldday.mz .mz-cl2.nk2-tb > span:nth-child(even) { text-align: right; min-width: 0; overflow-wrap: anywhere; }
   html.nk2 .card.panel.ldday.mz .mz-cl2.nk2-tb > span:nth-child(-n+2) { border-top: 0; }
@@ -3693,7 +3693,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   html.nk2 .card.panel.ldday.mz .nk2-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
   html.nk2 .card.panel.ldday.mz .nk2-kg { background: var(--nk2-ok); }
   html.nk2 .card.panel.ldday.mz .nk2-ko { background: var(--nk2-ov); }
-  html.nk2 .card.panel.ldday.mz .nk2-kn { background: var(--nk2-no); box-shadow: inset 0 0 0 1px var(--mzrim, var(--border)); }
+  html.nk2 .card.panel.ldday.mz .nk2-kn { background: var(--nk2-no); box-shadow: inset 0 0 0 1px var(--border); }   /* 21:27: в цвета на темата */
   /* „Пътят“ — мустаците и надписите долу */
   html.nk2 .mzp-svg .mzp-wh { fill: none; stroke: var(--lnp); stroke-width: 1; opacity: .7; }
   html.nk2 .mzp-svg text.mzp-evl tspan.mzp-k { fill: var(--ink); font-weight: 800; }
