@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.126.2">
+<meta name="version" content="v1.126.3">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -12940,7 +12940,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     function rw(k, v) { return "<span>" + esc(k) + "</span><span>" + esc(v) + "</span>"; }
     var g = nk2Goal(X), h = rw("Целта", (g || "—") + (X.des != null ? " · желано " + ldnF1(X.des).replace(",0", "") + " кг" : ""));
     if (s) { var pc = mcN(s.pct) ? Number(s.pct) : 0, kc = mcN(s.kcal) ? " → " + fmtInt(s.kcal) + " ккал" : "",
-        sf = M.state && /^\d{4}-\d{2}-\d{2}/.test(String(M.state.start_from || "")) ? String(M.state.start_from).slice(0, 10) : "";   // DEC-0299 (Chris 15.12 00:49): датата на самия старт — и на ден 21, и на нов старт (N-114 v6)
+        sf = /^\d{4}-\d{2}-\d{2}/.test(String(s.from || "")) ? String(s.from).slice(0, 10)   // 0067: датата — от самия старт (и при клиента — get_cycle е без state)
+          : M.state && /^\d{4}-\d{2}-\d{2}/.test(String(M.state.start_from || "")) ? String(M.state.start_from).slice(0, 10) : "";   // DEC-0299 (Chris 15.12 00:49): датата на самия старт — и на ден 21, и на нов старт (N-114 v6)
       h += rw("Стартът" + (sf ? " (" + mnDm(sf) + ")" : " (ден 21)"),(Math.abs(pc) >= 0.05 ? nk2Pc(pc) + " % " + (pc > 0 ? "под" : "над") + " „стои при“" + kc : s.orient === true ? "по „стои при“, без дефицит" : "по „стои при“ — без дефицит" + kc) + (s.floor === true ? " · на пода" : "") + (s.orient === true ? " · ориентир" : "")); }
     if (X.rk2 === "pause") h += rw("Фазата", "пауза — броенето чака");
     else if (p) h += rw("Фазата", p.kind === "силен старт" ? "силен старт" + (mcN(p.day) ? " · ден " + p.day + " от " + (mcN(p.of) ? p.of : 28) : "") + (/^\d{4}-\d{2}-\d{2}/.test(String(p.relax_on || "")) ? " · отпускане ≈ " + mnDm(String(p.relax_on).slice(0, 10)) : "")
