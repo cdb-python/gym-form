@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.126.3">
+<meta name="version" content="v1.126.4">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -13135,7 +13135,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var w14 = WD.filter(function (o) { return mcN(o.kg) && !o.ill; }).length;
     function tw(t) { try { var cx = (nk2Scale.cv || (nk2Scale.cv = document.createElement("canvas"))).getContext("2d"); cx.font = "500 " + FS.td + "px " + (MN.pff || "sans-serif"); return cx.measureText(t).width; } catch (x) { return t.length * FS.td * 0.56; } }   // кръг 4: не се побира ли в лентата — втората част под нея
     var xn0 = prev ? LB + (XT - LB) * 0.36 : LB, nDn = !!prev || tw(fmtInt(cur[1]) + " ккал · ден " + day) > XT - xn0 - 8;
-    var yR = 18 + BH / 2, yN = yR + PT, yW = yN + PT + (nDn ? 14 : 0), g = "";
+    var lDn = !!(Lg && !Lg.stop && Lg.s0 > Lg.log0);   // 15.12 (Chris 00:55 — Силвия; черновата 01:18 „пътя е добре сега!“): при прекъсване „от ДД.ММ“ — под зелената лента
+    var yR = 18 + BH / 2, yN = yR + PT + (lDn ? 14 : 0), yW = yN + PT + (nDn ? 14 : 0), g = "";
     function box(c, x0, x1, y) { return '<rect class="' + c + '" x="' + x0.toFixed(1) + '" y="' + (y - BH / 2).toFixed(1) + '" width="' + Math.max(2, x1 - x0).toFixed(1) + '" height="' + BH + '" rx="4"></rect>'; }
     function tx(c, t, x, y, a) { return "<text" + (c ? ' class="' + c + '"' : "") + ' x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '"' + (a ? ' text-anchor="' + a + '"' : "") + ">" + esc(t) + "</text>"; }
     function mid(y) { return y + FS.td * 0.36; }
@@ -13143,7 +13144,10 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (!Lg) g += box("mzp-lold", LB, XT, yR);
     else if (Lg.stop) g += box("mzp-lold", LB, XT, yR) + tx("mzp-o", Lg.days + " от " + Lg.Y + " дни", (LB + XT) / 2, mid(yR), "middle");
     else if (Lg.s0 > Lg.log0) { var xm = LB + (XT - LB) * 0.43;
-      g += box("mzp-lold", LB, XT, yR) + box("mzp-rlog", xm, XT, yR) + tx("mzp-g", Lg.days + " от " + Lg.Y + " дни", (LB + xm) / 2, mid(yR), "middle") + tx("mzp-g", "от " + mnDm(Lg.s0) + " · " + Lg.rc + " от " + Lg.nc, (xm + XT) / 2, mid(yR), "middle"); }
+      var lO = Lg.days + " от " + Lg.Y, lN = Lg.rc + " от " + Lg.nc + " дни";   // 15.12 (черновата): кратко в сивото · „дни“ в зеленото · „от ДД.ММ“ под него
+      if (tw(lN) > XT - xm - 8) lN = Lg.rc + " от " + Lg.nc;
+      g += box("mzp-lold", LB, XT, yR) + box("mzp-rlog", xm, XT, yR) + (tw(lO) <= xm - LB - 8 ? tx("mzp-o", lO, (LB + xm) / 2, mid(yR), "middle") : "")
+        + tx("mzp-g", lN, (xm + XT) / 2, mid(yR), "middle") + tx("mzp-sm", "от " + mnDm(Lg.s0), (xm + XT) / 2, yR + BH / 2 + SM + 1, "middle"); }
     else g += box("mzp-rlog", LB, XT, yR) + tx("mzp-g", Lg.days + " от " + Lg.Y + " дни", (LB + XT) / 2, mid(yR), "middle");
     g += tx("mzp-lb", "Нормата", 1, yN + FS.th * 0.36);
     var xn = prev ? LB + (XT - LB) * 0.36 : LB;
