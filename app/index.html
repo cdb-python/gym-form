@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.126.5">
+<meta name="version" content="v1.126.6">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -12813,7 +12813,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function mnFaceTop(X) {   // Т257в: живото и лентата (числото на нормата — в заглавката)
     var live = MC.live || {}, hid = K7.on && X.st && MN_HOLDN[X.st.id] ? X.st.id : "", few = !!hid && !!X.W && X.W.lv === "none";
     var see = (X.lvl === "ok" || X.lvl === "pre" || (!!hid && !few)) && mcN(X.tr.pct) && mcN(X.tr.wk);
-    return '<div class="ln-blk">' + (mcN(live.kc) ? ldnHr(see ? (NK2 ? "Ядеш средно · 21 дни" : "Теглото ти " + mcVerb(X.tr)) : NK2 ? "Ядеш средно · 21 дни" : "Средно ядеш", "≈ " + fmtInt(mcR50(live.kc)), "ккал", "ln-live") : "")
+    return '<div class="ln-blk">' + (mcN(live.kc) ? ldnHr(see ? (NK2 ? "Ядеш средно · 21 дни" : "Теглото ти " + mcVerb(X.tr)) : NK2 ? "Ядеш средно · 21 дни" : "Средно ядеш", NK2 ? fmtInt(Math.round(Number(live.kc))) : "≈ " + fmtInt(mcR50(live.kc)), "ккал", "ln-live") + (NK2 ? '<div class="ln-cap">от записаното в лога</div>' : "")   /* 15.12 (Chris 02:03, 02:08): точното, както отзад; „от записаното в лога“ — ситно, винаги (височината — една) */ : "")
       + '<div class="mz-rib">' + (see ? mnBar(X) : mnOffBar(few ? Object.assign({}, X, { lvl: "none" }) : X)) + (hid ? '<div class="mz-holdn">' + MN_HOLDN[hid] + "</div>" : "") + "</div></div>";
   }
   function mnHead(X, back) {
@@ -12942,7 +12942,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (s) { var pc = mcN(s.pct) ? Number(s.pct) : 0, kc = mcN(s.kcal) ? " → " + fmtInt(s.kcal) + " ккал" : "",
         sf = /^\d{4}-\d{2}-\d{2}/.test(String(s.from || "")) ? String(s.from).slice(0, 10)   // 0067: датата — от самия старт (и при клиента — get_cycle е без state)
           : M.state && /^\d{4}-\d{2}-\d{2}/.test(String(M.state.start_from || "")) ? String(M.state.start_from).slice(0, 10) : "";   // DEC-0299 (Chris 15.12 00:49): датата на самия старт — и на ден 21, и на нов старт (N-114 v6)
-      h += rw("Стартът" + (sf ? " (" + mnDm(sf) + ")" : " (ден 21)"),(Math.abs(pc) >= 0.05 ? nk2Pc(pc) + " % " + (pc > 0 ? "под" : "над") + " „стои при“" + kc : s.orient === true ? "по „стои при“, без дефицит" : "по „стои при“ — без дефицит" + kc) + (s.floor === true ? " · на пода" : "") + (s.orient === true ? " · ориентир" : "")); }
+      h += rw("Стартът" + (sf ? " (" + mnDm(sf) + ")" : " (ден 21)"),(Math.abs(pc) >= 0.05 ? nk2Pc(pc) + " % " + (pc > 0 ? "под" : "над") + " „стои при“" + (mcN(s.m) ? " " + fmtInt(s.m) : "") + kc : s.orient === true ? "по „стои при“, без дефицит" : "по „стои при“" + (mcN(s.m) ? " " + fmtInt(s.m) : "") + " — без дефицит" + kc)   /* 15.12 (Chris 02:03, А): числото на „стои при“ — до процента */ + (s.floor === true ? " · на пода" : "") + (s.orient === true ? " · ориентир" : "")); }
     if (X.rk2 === "pause") h += rw("Фазата", "пауза — броенето чака");
     else if (p) h += rw("Фазата", p.kind === "силен старт" ? "силен старт" + (mcN(p.day) ? " · ден " + p.day + " от " + (mcN(p.of) ? p.of : 28) : "") + (/^\d{4}-\d{2}-\d{2}/.test(String(p.relax_on || "")) ? " · отпускане ≈ " + mnDm(String(p.relax_on).slice(0, 10)) : "")
       : p.kind === "дълготраен" ? "дълготраен дефицит" + (/^\d{4}-\d{2}-\d{2}/.test(String(p.relaxed_on || "")) ? " · от " + mnDm(String(p.relaxed_on).slice(0, 10)) : "") : "без дефицит");   // кръг 2: без „поддръжка“
@@ -13470,7 +13470,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       var z = mcN(tr.pct) ? mnZone(X) : null;   // Т257и (#10)
       if (X.w9 && X.w9.word === "малко данни") z = { w: "малко данни", k: "mid", few: true };
       var WD9 = X.w9 && Array.isArray(X.w9.days) && X.w9.days.length ? X.w9.days : null, WW9 = WD9 ? WD9.filter(function (o) { return !o.ill && mcN(o.kg); }).map(function (o) { return Number(o.kg); }) : W;   // Т259в (3): дните на прозореца на прочита   // Т259а: малко тегла — без посока и на гърба (като лицето)
-      h += '<div class="ln-blk mz-blk">' + ldnHr("Теглото", "≈ " + ldnF1(Number(tr.kg)), "кг") + (mcN(live.kc) ? '<div class="ln-cap">' + (NK2 ? "Ядеш средно ≈ " + fmtInt(mcR50(live.kc)) + " ккал · за 21 дни" : "при ≈ " + fmtInt(mcR50(live.kc)) + " ккал средно за 21 дни") + "</div>" : "")
+      h += '<div class="ln-blk mz-blk">' + ldnHr("Теглото", "≈ " + ldnF1(Number(tr.kg)), "кг") + (mcN(live.kc) ? '<div class="ln-cap">' + (NK2 ? "Ядеш средно " + fmtInt(Math.round(Number(live.kc))) + " ккал · за 21 дни" : "при ≈ " + fmtInt(mcR50(live.kc)) + " ккал средно за 21 дни") + "</div>" : "")
         + (z && z.few ? '<div class="ln-vd ln-mid"><span class="ln-chip">малко данни</span><span>' + X.W.n + " тегления от " + (mcN(X.w9.period) ? X.w9.period : 21) + "</span></div>"
           : z && mcN(tr.wk) ? '<div class="ln-vd"><span class="ln-chip' + (z.k === "mid" ? "" : " ln-" + z.k) + '">' + (NK2 ? nk2Zw(X) : z.w + (K7.on && (X.w9 && X.w9.lvl ? X.w9.lvl : X.lvl) === "pre" ? " · предварително" : "")) + "</span><span><b>" + mcSg2(Number(tr.wk)) + " кг</b> на седмица" + (X.w9 ? (NK2 ? ' <span class="nk2-sec">· ' + esc(mnWcap(X)) + "</span>" : " · " + esc(mnWcap(X))) : "") + "</span></div>" : "")   // Т259а: и подписът на прозореца
         + (NK2 && nk2Wt(M, X) ? nk2Wt(M, X) : mcWsvg(M) + '<div class="ln-wlg"><span>' + (WD9 ? esc(mnDm(WD9[0].d)) : D.length ? esc(mnDm(D[0].d)) : "") + "</span><span>линията — трендът</span><span>днес " + ldnF1(Number(tr.kg)) + " кг</span></div>"
