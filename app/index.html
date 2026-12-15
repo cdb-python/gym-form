@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.126.6">
+<meta name="version" content="v1.126.7">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -12794,7 +12794,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function mnMac() { return ""; }   // Т257в: макросите на нормата — вън от кутията (на гърба на голямата карта, „Нормата и изяденото“)
   function mnOffBar(X) {   // сивата лента — същото място, без точката; хапчето казва защо
     return '<div class="ln-scw mz-off"><div class="ln-sce"><span>дефицит</span><span class="ln-scm">стои</span><span>излишък</span></div><div class="ln-sc mz-off" role="img" aria-label="без посока"><i class="ln-mt"></i></div></div>'
-      + '<div class="ln-vd ln-mid"><span class="ln-chip">' + (X.lvl === "none" ? "малко данни" : "без оценка") + "</span><span>" + (X.lvl === "none" ? X.W.n + " тегления от " + (X.w9 && mcN(X.w9.period) ? X.w9.period : 21) : esc(X.st.n.toLowerCase())) + "</span></div>";
+      + '<div class="ln-vd ln-mid"><span class="ln-chip">' + (X.lvl === "none" ? "малко данни" : "без оценка") + "</span><span>" + (X.lvl === "none" ? (NK2 ? nk2W14t(X) : X.W.n + " тегления от " + (X.w9 && mcN(X.w9.period) ? X.w9.period : 21)) : esc(X.st.n.toLowerCase())) + "</span></div>";
   }
   function mnSpeed(X) {   // Т257и (#10): като mcSpeed — хапчето и страната му — от mnZone (състоянието в модела, щом го има)
     var tr = X.tr; if (!tr || !mcN(tr.pct) || !mcN(tr.wk)) return "";
@@ -12859,6 +12859,11 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     });
   }
   function nk2W(M) { var w = M && M.weight; return w && typeof w === "object" ? w : null; }
+  function nk2W14(X) {   // 15.12 (Chris 02:34 „оправи“): тегленията за решението — едно броене за „Пътят“ и лицето (базата: последните 14 дни на прозореца, без паузата)
+    var w = nk2W(X.M2 || {}), WD = w && Array.isArray(w.days) && w.days.length ? w.days.slice(-14) : X.L.slice(-14).map(function (o) { return { kg: o.w, ill: o.ill }; });
+    return WD.filter(function (o) { return mcN(o.kg) && !o.ill; }).length;
+  }
+  function nk2W14t(X) { var n = nk2W14(X); return n + " тегла за 14 дни" + (n < 10 ? " · нужни 10" : ""); }
   function nk2Rk(M) {   // кръг 2 (Chris 21:23–21:25): кутията — САМО днешната причина, от „Причина“ веднага: болест · ваканция · пауза — докато периодът включва днес;
     //   парти · без апетит — само ако са за днешната дата (за вчера — днес обичаен ден; водата, лентата на дните и иконките — от прочита, както са);
     //   старата „Пауза“ и цикълът — ако днес е отбелязан; иначе „малко данни“ (думата на прочита)
@@ -13013,7 +13018,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
   function nk2Path(X, g, box, tx, Lg, cur, day) {   // „Пътят“ (черновата pwBlock): теглата за 14 дни (нужни 10); „решение“ и „отпускане“ (силният старт) — с мустаци, надписите долу на един ред
     var W = MZP.W, LB = MZP.LB, XT = MZP.XT, yW = 78, M = X.M2 || {}, w = nk2W(M), p = M.phase && typeof M.phase === "object" ? M.phase : null, td = todayStr();
     var WD = w && Array.isArray(w.days) && w.days.length ? w.days.slice(-14) : X.L.slice(-14).map(function (o) { return { kg: o.w, ill: o.ill }; });
-    var w14 = WD.filter(function (o) { return mcN(o.kg) && !o.ill; }).length;
+    var w14 = nk2W14(X);   // 15.12: едно броене с лицето
     var nx = w && w.next && /^\d{4}-\d{2}-\d{2}/.test(String(w.next.date || "")) ? mnDm(String(w.next.date).slice(0, 10)) : "—";
     var ev = [[nx, "mzp-ev", 34, "решение"]].concat(p && p.kind === "силен старт" && /^\d{4}-\d{2}-\d{2}/.test(String(p.relax_on || "")) ? [[mnDm(String(p.relax_on).slice(0, 10)), "mzp-ev2", 56, "отпускане"]] : []);
     g += tx("mzp-lb", "Теглото", 0, yW + 3.5) + box("mzp-rw", LB, XT, yW) + tx("mzp-g", w14 + " тегла за 14 дни" + (w14 < 10 ? " · нужни 10" : ""), (LB + XT) / 2, yW + 3.5, "middle");
@@ -13132,7 +13137,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     if (!N.length && X.t && X.t.kc) N.push([X.t.from || td, X.t.kc]);
     var cur = N.length ? N[N.length - 1] : [td, 0], prev = N.length > 1 ? N[N.length - 2] : null, nF = X.from || cur[0], day = X.since || (dayDiff(nF, td) + 1);
     var WD = w && Array.isArray(w.days) && w.days.length ? w.days.slice(-14) : X.L.slice(-14).map(function (o) { return { kg: o.w, ill: o.ill }; });
-    var w14 = WD.filter(function (o) { return mcN(o.kg) && !o.ill; }).length;
+    var w14 = nk2W14(X);   // 15.12: едно броене с лицето
     function tw(t) { try { var cx = (nk2Scale.cv || (nk2Scale.cv = document.createElement("canvas"))).getContext("2d"); cx.font = "500 " + FS.td + "px " + (MN.pff || "sans-serif"); return cx.measureText(t).width; } catch (x) { return t.length * FS.td * 0.56; } }   // кръг 4: не се побира ли в лентата — втората част под нея
     var xn0 = prev ? LB + (XT - LB) * 0.36 : LB, nDn = !!prev || tw(fmtInt(cur[1]) + " ккал · ден " + day) > XT - xn0 - 8;
     var lDn = !!(Lg && !Lg.stop && Lg.s0 > Lg.log0);   // 15.12 (Chris 00:55 — Силвия; черновата 01:18 „пътя е добре сега!“): при прекъсване „от ДД.ММ“ — под зелената лента
@@ -13471,7 +13476,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       if (X.w9 && X.w9.word === "малко данни") z = { w: "малко данни", k: "mid", few: true };
       var WD9 = X.w9 && Array.isArray(X.w9.days) && X.w9.days.length ? X.w9.days : null, WW9 = WD9 ? WD9.filter(function (o) { return !o.ill && mcN(o.kg); }).map(function (o) { return Number(o.kg); }) : W;   // Т259в (3): дните на прозореца на прочита   // Т259а: малко тегла — без посока и на гърба (като лицето)
       h += '<div class="ln-blk mz-blk">' + ldnHr("Теглото", "≈ " + ldnF1(Number(tr.kg)), "кг") + (mcN(live.kc) ? '<div class="ln-cap">' + (NK2 ? "Ядеш средно " + fmtInt(Math.round(Number(live.kc))) + " ккал · за 21 дни" : "при ≈ " + fmtInt(mcR50(live.kc)) + " ккал средно за 21 дни") + "</div>" : "")
-        + (z && z.few ? '<div class="ln-vd ln-mid"><span class="ln-chip">малко данни</span><span>' + X.W.n + " тегления от " + (mcN(X.w9.period) ? X.w9.period : 21) + "</span></div>"
+        + (z && z.few ? '<div class="ln-vd ln-mid"><span class="ln-chip">малко данни</span><span>' + (NK2 ? nk2W14t(X) : X.W.n + " тегления от " + (mcN(X.w9.period) ? X.w9.period : 21)) + "</span></div>"
           : z && mcN(tr.wk) ? '<div class="ln-vd"><span class="ln-chip' + (z.k === "mid" ? "" : " ln-" + z.k) + '">' + (NK2 ? nk2Zw(X) : z.w + (K7.on && (X.w9 && X.w9.lvl ? X.w9.lvl : X.lvl) === "pre" ? " · предварително" : "")) + "</span><span><b>" + mcSg2(Number(tr.wk)) + " кг</b> на седмица" + (X.w9 ? (NK2 ? ' <span class="nk2-sec">· ' + esc(mnWcap(X)) + "</span>" : " · " + esc(mnWcap(X))) : "") + "</span></div>" : "")   // Т259а: и подписът на прозореца
         + (NK2 && nk2Wt(M, X) ? nk2Wt(M, X) : mcWsvg(M) + '<div class="ln-wlg"><span>' + (WD9 ? esc(mnDm(WD9[0].d)) : D.length ? esc(mnDm(D[0].d)) : "") + "</span><span>линията — трендът</span><span>днес " + ldnF1(Number(tr.kg)) + " кг</span></div>"
         + (WW9.length ? ldnCap(WW9.length + (WW9.length === 1 ? " теглене" : " тегления") + " · от " + ldnF1(Math.min.apply(null, WW9)) + " до " + ldnF1(Math.max.apply(null, WW9)) + " кг") : "")) + "</div>";   // Т275ж2: „Теглото“ — водата, изгладеното, ключът, лентата
