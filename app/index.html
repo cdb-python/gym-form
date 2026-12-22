@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="v1.126.7">
+<meta name="version" content="v1.127.0">
 <title>cdb-V</title>
 <!-- Клиентската страница с 4 бутона (08.11.2026). Т57 (09.11.2026): приложението на всеки клиент — tools/me/ и form3L пренасочват тук. -->
 <meta name="theme-color" content="#ededed">
@@ -4963,7 +4963,7 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
       document.addEventListener("click", function (e) {
         var a = e.target.closest && e.target.closest(".now a[data-nk]"); if (!a) return;
         var k = a.getAttribute("data-nk"); SH.nowp[k] = 1; a.classList.remove("shim");
-        if (/^plan_updated\|/.test(k) && !seenOff()) lsSet("app_seen_now_" + KEY_ID, JSON.stringify(SH.nowp));   // „Планът е обновен“ — помни се
+        if (/^(plan_updated|labs)\|/.test(k) && !seenOff()) lsSet("app_seen_now_" + KEY_ID, JSON.stringify(SH.nowp));   // „Планът е обновен“ — помни се
       }, true);
     }
     else {
@@ -5235,6 +5235,8 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var im = intakeNowRow(); if (im) rows.push(im);   // Т58: формата за данни — липсващите
     var news = D.content.filter(function (r) { return r.section === "info" && /какво е новото/i.test(r.title || "") && r.entry_date; })[0];
     if (news && dayDiff(String(news.entry_date).slice(0, 10), todayStr()) <= 14) rows.push(["plan_updated", "Планът е обновен на " + fmtDate(news.entry_date), "nachalo:" + cardKey(news)]);
+    var labl = D.content.filter(function (r) { return HOME_SECTIONS.some(function (s) { return s.key === r.section; }) && /^лист за лабораторията/i.test(r.title || ""); })[0];
+    if (labl) rows.push(["labs", String(labl.title), "nachalo:" + cardKey(labl)]);   // Т279 (Chris 23.12 00:01): картата „Лист за лабораторията“ → постоянен ред (стои, докато картата е на таблото) — листът се отваря направо
     if (anaRowOn()) rows.push(["analysis", "Анализът на храненето ти е готов", "hrana:analysis"]);   // Т93б
     else { var anw = anaNewKeys(); ANA_UPD = !!anw.length; if (anw.length) rows.push(["analysis", "Анализът е обновен", "hrana:" + anw[0].k]); }   // Т257к В2 (б): видян анализ със сменена карта → към първата сменена
     var w = lastWeight();   // Т104: редът за теглото е винаги, и в ден 1 (START) — държи блока „Ново за теб“ (ⓘ + камбанката); „Първи стъпки“ под него — без промяна
@@ -5265,12 +5267,12 @@ window.PWA_BASE = "";   // папката на manifest-а и иконите с�
     var m = document.querySelector('meta[name="version"]'), v = m && m.getAttribute("content");
     return v ? '<p class="appver" id="appVer">cdb-Victus · ' + esc(v) + "</p>" : "";
   }
-  var NOWK = { message: 1, qa: 1, analysis: 1, plan_updated: 1 };   // Т81: редовете „Ново за теб“, които мигат (до натискане)
+  var NOWK = { message: 1, qa: 1, analysis: 1, plan_updated: 1, labs: 1 };   // Т81: редовете „Ново за теб“, които мигат (до натискане)
   function nowHtml(rows) {
     if (!rows.length) return "";
     var html = '<div class="now"><h3>Ново за теб' + infoBtn("now") + (pushAllowed() ? pushBellHtml() : PUSH_RO ? pushRoHtml() : "") + "</h3>";   // Т245 (DEC-0205): „Твоят път ›“ — махнат; вратата е надписът в шапката (#tagBtn)   // Т144   // Т85: камбанката; Т93 огледало: ⓘ и при треньора, камбанката — за преглед
     rows.forEach(function (r) {
-      var nk = COACH && /^(qa|plan_updated|analysis)$/.test(r[0]) ? (r[0] === "analysis" ? "analysis" + AN_K : String(r[2]).split(":").slice(1).join(":")) : "", nsl = nk ? seenLine(nk) : "";   // Т147: видяно ли е мястото, към което води
+      var nk = COACH && /^(qa|plan_updated|analysis|labs)$/.test(r[0]) ? (r[0] === "analysis" ? "analysis" + AN_K : String(r[2]).split(":").slice(1).join(":")) : "", nsl = nk ? seenLine(nk) : "";   // Т147: видяно ли е мястото, към което води
       html += '<a data-go="' + esc(r[2]) + '"' + (r[3] ? ' id="' + r[3] + '"' : "") + (nsl ? ' class="hasr"' : "") + (NOWK[r[0]] ? ' data-nk="' + esc(r[0] + "|" + r[1]) + '"' : "") + ">" + (nsl ? '<span class="seenrow">' + nsl + "</span>" : "") + '<span class="i">' + ic(r[0]) + '</span><span class="x">' + (r[4] || esc(r[1])) + "</span></a>";
     });   // Т135: r[4] — готов HTML (разликата в цвят)
     return html + "</div>";
